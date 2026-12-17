@@ -1,0 +1,34 @@
+main a {
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+main a:focus-visible, #fortschritt:target {
+  outline: .5cqw solid #7339bc;
+  outline-offset: .16cqw;
+}
+main a:active { filter: brightness(.92) }
+@media (hover:hover) {
+  main a:hover { filter: brightness(1.065) }
+}
+
+/* Die ganze Profilkarte ist ein einziges Berührungsziel. */
+.players article { position: relative }
+.players article a::after { content: ""; position: absolute; inset: 0; border-radius: 4cqw }
+main .profile-link, main .change, main .return-menu, main .preview {
+  font-size: 1.95cqw;
+  padding: .82cqw 1.6cqw;
+  min-height: 5cqw;
+  z-index: 2;
+  color: #52218b;
+}
+main .profile-link { display: flex; gap: .6cqw; top: 5%; right: 3% }
+.profile-link .star { font-size: 2.6cqw }
+main .change { top: 4%; left: 11%; font-size: 1.7cqw }
+main .return-menu { top: 4%; right: 2%; font-size: 1.65cqw }
+.preview { bottom: 1.2%; right: 3% }
+.routine .answers { bottom: 12% }
+.routine .preview { bottom: .65% }
+.home nav a { border-radius: 2cqw }
+.home nav a:focus-visible { outline-offset: -.25cqw }

@@ -1,4 +1,4 @@
-﻿.think,.happy,.morning,.cart { bottom:0;left:1%;width:29% }
+.think,.happy,.morning,.cart { bottom:0;left:1%;width:29% }
 .happy { width:31% }
 .math-task .bubble { top:19%;left:17%;width:9%;font-size:6cqw;color:#7030ae;aspect-ratio:1 }
 .sum { top:32%;left:30%;width:64%;font-size:11cqw;font-weight:900;letter-spacing:.2cqw }
@@ -20,7 +20,7 @@
 .profile h1 { top:4%;width:35%;left:32%;padding:1cqw;font-size:3.4cqw }
 .identity { width:30%;left:7%;top:20% }
 .mia,.noah { border-radius:50%;box-shadow:0 0 0 .35cqw #fff,0 .6cqw .55cqw #72578944 }
-.identity .mia { width:75%;margin:0 auto 1.2cqw; border:.85cqw solid #a7daff }
+.identity .art { width:75%;margin:0 auto 1.2cqw; border:.85cqw solid #a7daff }
 .identity p { margin-top:.8cqw }
 .awards { inset:22% 4% 8% 42%; border-radius:4cqw;background:#ffffffcf;padding:1.5cqw }
 .awards h2 { font-size:2.9cqw }
@@ -37,7 +37,7 @@
 .players article { padding:1.6cqw 0;grid-template-rows:56% 21% 23% }
 .players article .art { width:77% }
 .players h2 { font-size:3.85cqw }
-.players article button { width:59%;height:84%;font-size:3.6cqw }
+.players article a { width:59%;height:84%;font-size:3.6cqw }
 .parents { bottom:4%;right:1.6%;padding:1.2cqw 2cqw;color:#48207d }
 .pin section { inset:4% 19% 4% 25%;padding:1.6cqw 7.5cqw;grid-template-rows:14% 12% 14% 60% }
 .pin h1 { font-size:4.8cqw }

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Startseite · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/navigation.js" defer></script>
 </head>
 <body>
   <main class="home" aria-label="Startseite">
@@ -27,16 +28,16 @@
       <i class="flower" style="--x:95%;--size:4cqw"></i>
     </div>
     <nav aria-label="Hauptmenü">
-      <button type="button" disabled class=""><i class="house"></i>Start</button>
-      <button type="button" disabled class=""><i class="bars"></i>Fortschritt</button>
-      <button type="button" disabled class=""><i>⚙︎</i>Einstellungen</button>
-      <button type="button" disabled class=""><i class="star" aria-hidden="true"></i>Profil</button>
+      <a href="index.html" aria-current="page"><i class="house"></i>Start</a>
+      <a href="profil.html#fortschritt"><i class="bars"></i>Fortschritt</a>
+      <a href="eltern.html?von=start"><i>⚙︎</i>Einstellungen</a>
+      <a href="profil.html"><i class="star" aria-hidden="true"></i>Profil</a>
     </nav>
     <header class="brand"><h1>Entdeckerland</h1><p>Spielerisch lernen!</p></header>
     <span class="art castle" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span>
     <span class="art peek" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span>
-    <section class="wood"><h2>Hallo, Entdecker/in!</h2><p>Bereit für ein neues Abenteuer?</p></section>
-    <button type="button" disabled class="action">Los geht’s! ❯</button>
+    <section class="wood"><h2>Hallo, <span data-name>Entdecker/in</span>!</h2><p>Bereit für ein neues Abenteuer?</p></section>
+    <a href="profilauswahl.html" class="action">Los geht’s! ❯</a>
   </main>
 </body>
 </html>
