@@ -1,0 +1,50 @@
+/* Landschaft aus CSS-Flächen und freigestellten Ausschnitten der Vorlagen. */
+.land {
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 52% 65%,#fff8ee 9%,transparent 62%),linear-gradient(#8dd4ff,#dcf1ff 44%,#ffe7f0 74%);
+}
+.land > * { position:absolute }
+.cloud {
+  width:12%; height:5%; border-radius:6cqw; background:#fff;
+  box-shadow:0 .5cqw #ffffff66; opacity:.88;
+}
+.cloud::before,.cloud::after { content:""; position:absolute; bottom:0; left:16%; width:40%; aspect-ratio:1; border-radius:50%; background:inherit }
+.cloud::after { width:55%; left:34% }
+.cloud.one { left:10%; top:18% }
+.cloud.two { right:10%; top:14%; transform:scale(.8) }
+.cloud.three { left:54%; top:32%; transform:scale(.5); opacity:.6 }
+.hill {
+  bottom:-24%; left:-25%; width:110%; height:62%;
+  border-radius: 50% 50% 0 0;
+  background:radial-gradient(ellipse at 40% 3%,#f2f782,#c0e848 36%,#86c440 60%,#62a838);
+  border-top:.35cqw solid #eaff96;
+}
+.hill.far { left:24%; bottom:-18%; transform:rotate(-9deg); background:linear-gradient(#e7f974,#89c842 65%) }
+.hill.near { left:33%; bottom:-44%; transform:rotate(-6deg) }
+.tree {
+  width:5%; height:55%; bottom:20%; left:2%; background:linear-gradient(90deg,#733f39,#b9764a,#683737);
+  transform:rotate(10deg); border-radius:50%;
+}
+.tree::before,.bush {
+  content:""; position:absolute; width:11cqw; height:11cqw; border-radius:50%;
+  background:radial-gradient(circle at 40% 15%,#dded53,#72bd40 53%,#338853 80%);
+  box-shadow:-4cqw 3cqw #489f4a,4cqw 2cqw #86c841,1cqw 5cqw #429654,-3cqw -2cqw #c3dc44;
+}
+.tree::before { left:-4cqw; top:-5cqw }
+.tree.right { left:94%; transform:scaleX(-1) rotate(14deg) }
+.bush { left:-3%; bottom:-10%; transform:scale(1.25); filter:saturate(.85) }
+.bush.right { left:92%; transform:scale(1.45) }
+.flower {
+  bottom:5%; left:var(--x); font-size:var(--size,4cqw); line-height:1; color:white;
+  text-shadow:0 .25cqw .1cqw #407b3d80; transform:rotate(-13deg);
+}
+.flower::before { content:"✿" }
+.flower::after { content:"";position:absolute; width:.28em; height:.28em; border-radius:50%; top:40%;left:36%;background:#ffbd10 }
+.flower:nth-last-child(2n) { bottom:10%; transform:rotate(20deg) scale(.7) }
+.quiz .land::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 54% 62%, #fff2f6 10%,#fff6eddf 40%,transparent 71%) }
+.land .star { top:var(--y);left:var(--x);width:var(--size); transform:rotate(12deg) }
+.art { display:block; position:relative; overflow:hidden; pointer-events:none; flex:none }
+.art img { position:absolute; max-width:none; width:var(--zoom); left:var(--left); top:var(--top); height:auto }

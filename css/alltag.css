@@ -1,0 +1,32 @@
+.intro .brand { left:19%;top:3% }
+.intro .wink { left:2%;bottom:8%;width:34%;z-index:1 }
+.intro .wood { inset:32% 18% 19% 35%;padding:3.5cqw 1cqw 6cqw; border-radius:44% 44% 3cqw 3cqw / 19% 19% 3cqw 3cqw }
+.intro h2 { font-size:5cqw }
+.intro .wood p { font-size:3cqw }
+.intro .action { inset:69% 31% 12% 48%;font-size:5cqw }
+.shop header,.order header { top:4%;left:23%;width:54%;height:17%;padding:.6cqw }
+.shop h1,.order h1 { font-size:3.25cqw }
+.shop header p,.order header p { font-size:2.2cqw }
+.shop .cart { width:39%;z-index:1 }
+.clipboard { inset:28% 35% 10% 37%;border:1.7cqw solid #d18843;border-radius:3cqw;background:#fff6ed;display:grid;grid-template-rows:repeat(3,1fr);padding:2cqw;box-shadow:0 .6cqw #883e21,inset 0 0 .5cqw #b97643 }
+.clipboard::before {content:"";position:absolute;left:29%;width:42%;height:8%;top:-9%;background:linear-gradient(#fff,#878183);border:.45cqw solid #7e593e;border-radius:2cqw .8cqw .3cqw .3cqw}
+.clipboard div { display:flex;align-items:center;justify-content:space-between;min-height:0 }
+.clipboard div::after {content:"";width:5.8cqw;height:5.8cqw;border:.4cqw solid #e6cfc2;border-radius:50% }
+.clipboard img,.clipboard .art { width:7cqw;max-height:100% }
+.food { inset:28% 3% 18% 69%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.5cqw }
+.food .card { border-radius:2.5cqw }
+.food .art { width:79%;max-height:90% }
+.food .juice { width:60% }
+.food .art,.clipboard .art,.order .art { mix-blend-mode:multiply }
+.order .answers { inset:28% 3% 24%;grid-template-columns:repeat(4,1fr);gap:1.2cqw }
+.order button.card { outline:.23cqw dashed #e3c6a8;outline-offset:-1cqw;font-size:2.2cqw;padding:1.5cqw;border-radius:2.8cqw }
+.order .breakfast { width:95% }
+.order .bag { width:65% }
+.order .action { bottom:6%;width:11%;height:15%;font-size:5cqw;left:32% }
+.order .action:last-child { left:57% }
+.reward h1 { left:24%;top:5%;width:53%;padding:1.8cqw 0;background:linear-gradient(#fff8cd,#ffe094);border:.5cqw solid #ffc234;border-radius:40% 40% 12% 12%;transform:rotate(-2deg);font-size:4.9cqw }
+.reward .cup { right:6%;top:6%;width:14%;transform:rotate(14deg) }
+.reward p { left:40%;width:38%;top:31%;font-size:3.3cqw;line-height:1.12 }
+.reward .pill { left:43%;top:55%;width:32%;height:15%;display:flex;justify-content:center;gap:1.5cqw;font-size:3.2cqw;background:#fff0e4 }
+.reward .star { font-size:6cqw }
+.reward .action { left:46%;top:75%;width:28%;height:17%;font-size:3.8cqw }
