@@ -1,4 +1,4 @@
-const version = 'entdeckerland-v2';
+const version = 'entdeckerland-v3';
 const files = [
   "app.webmanifest",
   "css/geraete.css",
@@ -22,6 +22,8 @@ const files = [
   "spielauswahl.html",
   "js/eltern.js",
   "js/family.js",
+  "js/lernlevel.js",
+  "js/logik-level.js",
   "js/lesen.js",
   "js/leserunde.js",
   "js/logik-auswahl.js",

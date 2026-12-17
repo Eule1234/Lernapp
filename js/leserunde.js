@@ -11,10 +11,9 @@ const reading = (() => {
     return copy;
   }
 
-  function wordPool(child) {
-    const birthday = new Date(child.birthday + 'T00:00:00');
-    birthday.setFullYear(birthday.getFullYear() + 6);
-    return Object.keys(words).filter(key => birthday <= new Date() || words[key].length <= 6);
+  function wordPool(skill) {
+    const maxLength = [5, 6, 7, 8, 10][skill - 1];
+    return Object.keys(words).filter(key => words[key].length <= maxLength);
   }
 
   function createRound(child, pool) {
@@ -52,9 +51,10 @@ const reading = (() => {
   function start(childId) {
     return family.updateSelected(childId, child => {
       child.reading ??= {rounds: 0};
-      const pool = wordPool(child);
+      const skill = learning.level(child, 'book');
+      const pool = wordPool(skill);
       if (child.reading.active) refreshQuestions(child.reading.active, pool);
-      else child.reading.active = createRound(child, pool);
+      else child.reading.active = {...createRound(child, pool), skill};
     }).reading.active;
   }
 
@@ -93,6 +93,7 @@ const reading = (() => {
       };
       const shown = round.questions.map(question => question.key).filter(key => words[key]);
       stats.recent = [...(stats.recent || []).filter(key => !shown.includes(key)), ...shown];
+      learning.finish(child, 'book', round);
       stats.rounds++;
       child.stars = (child.stars || 0) + round.stars;
       delete stats.active;

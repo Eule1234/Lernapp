@@ -215,3 +215,10 @@
 
 .math-score { top: 3.5%; right: 6%; height: 8%; width: 12%; grid-template-columns: 1fr 1fr; padding: 0 .9cqw; font-size: 2.5cqw }
 .math-task:has(.math-actions:not([hidden])) .sum { font-size: 7.5cqw; top: 37% }
+
+@media (orientation: landscape) {
+  .odd-game .answers:has(> :nth-child(3):last-child) {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    left:22%; right:22%;
+  }
+}

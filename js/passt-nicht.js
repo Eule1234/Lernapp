@@ -1,3 +1,4 @@
+const oddRound = startLogicRound();
 const questions = [
   { similar: ['kuh', 'elefant', 'clownfisch'], odd: 'auto' },
   { similar: ['apfel', 'banane', 'erdbeere'], odd: 'schluessel' },
@@ -5,6 +6,18 @@ const questions = [
   { similar: ['brot', 'kaese', 'karotte'], odd: 'ball' },
   { similar: ['rucksack', 'bleistift', 'schere'], odd: 'bett' }
 ];
+const hints = ['Tiere', 'Früchte', 'Kleidung', 'Lebensmittel', 'Schulsachen'];
+const trickyQuestions = [
+  { similar: ['apfel', 'banane', 'trauben'], odd: 'karotte' },
+  { similar: ['auto', 'lok', 'ball'], odd: 'buch' },
+  { similar: ['t-shirt', 'muetze', 'schnuerschuhe'], odd: 'rucksack' },
+  { similar: ['kuh', 'elefant', 'clownfisch'], odd: 'pfote' },
+  { similar: ['buch', 'bleistift', 'schere'], odd: 'loeffel' }
+];
+if (oddRound?.skill >= 4) {
+  const count = oddRound.skill === 4 ? 2 : trickyQuestions.length;
+  questions.splice(0, count, ...trickyQuestions.slice(0, count));
+}
 const game = document.querySelector('.odd-game');
 const answers = game.querySelector('.answers');
 const progress = game.querySelector('#odd-progress');
@@ -12,6 +25,8 @@ const track = game.querySelector('.progress .track');
 const feedback = game.querySelector('.odd-feedback');
 const answerDelay = 2000;
 let solved = 0;
+let firstTry = 0;
+let missed = false;
 let waiting = false;
 
 function showProgress() {
@@ -46,13 +61,15 @@ function makeCard(key, oddKey) {
 function showQuestion() {
   const { similar, odd } = questions[solved];
   const options = [...similar, odd];
+  if (oddRound.skill === 1) options.splice(2, 1);
+  missed = false;
   for (let index = options.length - 1; index > 0; index -= 1) {
     const other = Math.floor(Math.random() * (index + 1));
     [options[index], options[other]] = [options[other], options[index]];
   }
 
   waiting = false;
-  feedback.textContent = '';
+  feedback.textContent = oddRound.skill <= 2 ? 'Tipp: ' + hints[solved] : '';
   answers.replaceChildren(...options.map(key => makeCard(key, odd)));
 }
 
@@ -61,14 +78,18 @@ function checkAnswer(card, correct) {
   card.dataset.result = correct ? 'correct' : 'incorrect';
   card.setAttribute('aria-disabled', 'true');
   if (!correct) {
+    missed = true;
     feedback.textContent = 'Versuch’s noch mal!';
     return;
   }
 
   waiting = true;
+  if (!missed) firstTry++;
   solved += 1;
   showProgress();
-  feedback.textContent = 'Richtig!';
+  feedback.textContent = solved === questions.length
+    ? 'Geschafft! +' + oddRound.finish(firstTry, questions.length) + ' Sterne'
+    : 'Richtig!';
   for (const answer of answers.children) answer.setAttribute('aria-disabled', 'true');
   setTimeout(() => {
     if (solved === questions.length) {
@@ -82,13 +103,7 @@ function checkAnswer(card, correct) {
   }, answerDelay);
 }
 
-function startRound() {
-  solved = 0;
+if (oddRound) {
   showProgress();
   showQuestion();
 }
-
-window.addEventListener('pageshow', event => {
-  if (event.persisted && solved === questions.length) startRound();
-});
-startRound();

@@ -40,6 +40,8 @@ window.addEventListener('pageshow', () => {
   if (document.querySelector('.menu')) {
     for (const link of document.querySelectorAll('.subjects a')) {
       const subject = portraits.subjects.find(key => link.classList.contains(key));
+      const badge = link.querySelector('.game-level');
+      if (badge) badge.textContent = 'Level ' + learning.level(child, subject);
       link.onclick = () => {
         try {
           portraits.discover(child.id, subject);

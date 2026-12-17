@@ -7,8 +7,9 @@ const mathProgress = (() => {
       child.math[key] ??= {mode, level, rounds: 0};
       const stats = child.math[key];
       if (!stats.active) {
+        const skill = learning.level(child, 'math');
         stats.active = {
-          id: crypto.randomUUID(), key, questions: makeRound(), index: 0,
+          id: crypto.randomUUID(), key, skill, questions: makeRound(skill), index: 0,
           stars: 0, mistakes: [], revision: 0
         };
       }
@@ -53,6 +54,7 @@ const mathProgress = (() => {
 
       // Nur der Abschluss schreibt die Sterne dem gemeinsamen Profil gut.
       stats.last = {stars: round.stars, total: round.index, mistakes: round.mistakes};
+      learning.finish(child, 'math', round);
       stats.rounds++;
       child.stars = (child.stars || 0) + round.stars;
       delete stats.active;

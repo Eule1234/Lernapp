@@ -40,7 +40,10 @@ function shoppingList(step) {
     const row = document.createElement('div');
     row.className = index < step ? 'checked' : index === step ? 'wanted' : '';
     row.setAttribute('aria-label', knowledge.labels[item.target]);
-    row.append(illustration(item.target));
+    if (current.skill >= 4 && index >= step) {
+      row.textContent = '?';
+      row.setAttribute('aria-label', item.prompt);
+    } else row.append(illustration(item.target));
     list.append(row);
   }
 }
@@ -58,10 +61,11 @@ function draw() {
   points.textContent = current.stars;
   if (shopping) {
     shoppingList(step);
-    instruction = 'Finde auf der rechten Seite: ' + knowledge.labels[question.target];
+    instruction = current.skill >= 4 ? question.prompt : 'Finde auf der rechten Seite: ' + knowledge.labels[question.target];
     daily.querySelector('header p').textContent = instruction;
   } else if (ordering) {
-    instruction = 'Tippe die Bilder der Reihe nach an. Der Fuchs putzt vor dem Frühstück die Zähne.';
+    instruction = question.hint || 'Der Fuchs putzt vor dem Frühstück die Zähne.';
+    daily.querySelector('header p').textContent = instruction;
   } else {
     instruction = question.prompt;
     daily.querySelector('h2').textContent = instruction;
@@ -74,6 +78,7 @@ function draw() {
     const next = group[step + 1];
     next?.options.forEach(illustration);
   }
+  container.dataset.count = question.options.length;
   if (ordering && container.dataset.round === current.id) {
     // Bereits platzierte Karten bleiben gesperrt. Fehlversuche gelten nur für diesen Schritt.
     for (const button of container.querySelectorAll('button')) {

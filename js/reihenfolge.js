@@ -1,4 +1,6 @@
-if (query.get('von') === 'logik') {
+const orderRound = query.get('von') === 'logik' && startLogicRound();
+if (orderRound) {
+  let firstTry;
   const cardGroup = document.querySelector('.order .answers');
   cardGroup.setAttribute('aria-label', 'Bilder in der Reihenfolge von links nach rechts');
   const tasks = [...document.querySelectorAll('template[data-order-task]')];
@@ -55,11 +57,16 @@ if (query.get('von') === 'logik') {
     return Number(card.dataset.order) === index + 1;
   }
 
-  for (let index = cards.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [cards[index], cards[other]] = [cards[other], cards[index]];
-  }
-  if (cards.every(isInOrder)) [cards[0], cards[1]] = [cards[1], cards[0]];
+  // Je höher das Level, desto mehr Karten müssen verschoben werden.
+  const arrangements = [
+    ['2134', '1324', '1243'],
+    ['2314', '3124', '1342', '1423'],
+    ['2143', '3214', '1432'],
+    ['3142', '2413', '3412'],
+    ['4321', '4231', '4312', '3421']
+  ][orderRound.skill - 1];
+  const order = arrangements[Math.floor(Math.random() * arrangements.length)];
+  cards.sort((a, b) => order.indexOf(a.dataset.order) - order.indexOf(b.dataset.order));
 
   for (const card of cards) {
     card.disabled = false;
@@ -166,11 +173,13 @@ if (query.get('von') === 'logik') {
       if (!correct) incorrectPositions.push(index + 1);
     });
     updatePositions();
+    firstTry ??= cards.length - incorrectPositions.length;
     if (incorrectPositions.length) {
       const positions = new Intl.ListFormat('de-CH').format(incorrectPositions.map(String));
       feedback.textContent = `Schau dir die Plätze ${positions} noch einmal an.`;
     } else {
-      feedback.textContent = 'Alles richtig! Super gemacht!';
+      const stars = orderRound.finish(firstTry, cards.length);
+      feedback.textContent = 'Alles richtig! +' + stars + ' Sterne';
       checkButton.disabled = true;
       cards.forEach(card => { card.disabled = true; });
       const resultParams = new URLSearchParams({ aufgabe: task.dataset.orderTask });

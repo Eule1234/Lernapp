@@ -45,3 +45,11 @@
 .daily.reward .again { top:75%; left:76%; width:22%; height:17%; font-size:2.7cqw }
 .daily .card:enabled:active { transform:scale(.97) }
 .daily-score[hidden], .daily-feedback[hidden] {display:none}
+
+.shop .clipboard div { font-size:4cqw; font-weight:900 }
+.shop .food[data-count="2"] { top:40%; bottom:30%; grid-template-rows:1fr }
+.routine .answers[data-count="2"] { left:39%; right:16%; grid-template-columns:repeat(2,1fr) }
+.daily.routine .answers { grid-template-rows:minmax(0,1fr) }
+.daily.routine .answers .art { max-height:100%; max-width:100% }
+.daily.order header { height:22%; top:2% }
+.daily.order header p { line-height:1.1 }
