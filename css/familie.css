@@ -1,0 +1,89 @@
+[hidden] { display: none !important }
+.pin input {
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: .2cqw solid #c7a8eb;
+  border-radius: 1.5cqw;
+  min-width: 0;
+  width: 100%;
+  padding: .55cqw 1cqw;
+}
+.pin button, .players button { cursor: pointer; touch-action: manipulation }
+.pin :focus-visible, .players button:focus-visible { outline: .35cqw solid var(--purple) }
+.pin button:active, .players button:active { filter: brightness(.89) }
+#access {
+  padding: 1.2cqw 6cqw 2cqw;
+  grid-template-rows: 13% 13% 9% 10% 55%;
+}
+#access h1, #manage h1 { font-size: 3.6cqw }
+.username {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1cqw;
+  width: 100%;
+  font: bold 1.8cqw system-ui;
+}
+#step { font-size: 2cqw }
+.error { color: #a32a34 }
+.digits i { width: 2.6cqw; height: 2.6cqw }
+.filled { background: var(--ink) }
+#restart { position: absolute; bottom: 5%; left: 10%; font-size: 1.5cqw; color: #663895 }
+#manage {
+  inset: 4% 8% 4% 12%;
+  z-index: 2;
+  padding: 1.5cqw 3cqw;
+  grid-template-rows: 14% 79% 7%;
+  font-size: 1.8cqw;
+}
+#manage header { display:flex; align-items:center; justify-content:space-between; width:100% }
+#manage h2 { font-size: 2.6cqw }
+#manage .action, #manage button { padding: .9cqw 2cqw; font-size: 2cqw }
+.family-grid { width:100%; height:100%; display:grid; grid-template-columns: 45% 50%; gap:5%; min-height:0 }
+.children { display:flex; flex-direction:column; min-height:0; padding-bottom:3cqw }
+#children { padding:0; list-style:none; overflow:auto; flex:1; overflow-wrap:anywhere }
+#children li { padding:.75cqw; border-bottom:.15cqw solid #eacba2 }
+#new-child { display:grid; text-align:left; gap:.3cqw; min-width:0 }
+#new-child fieldset { padding:0; margin:0; border:0; display:flex; gap:1.4cqw; align-items:center }
+#new-child legend { float:left; margin-right:1cqw }
+#new-child fieldset label { cursor:pointer }
+#new-child input[type=radio] { position:absolute; opacity:0; width:1px }
+#new-child .art { width:5.3cqw }
+#new-child input:checked + .art { outline:.45cqw solid #7937bf }
+#new-child input:focus-visible + .art { outline-offset:.25cqw; outline:.35cqw solid #311557 }
+#feedback { min-height:2.2cqw; font-size:1.5cqw; text-align:center; overflow-wrap:anywhere }
+#empty { grid-template-columns:1fr; padding:4cqw; gap:1cqw; align-content:center }
+#empty p { font-size:3cqw; margin-bottom:2cqw }
+#empty a { padding:1.6cqw 2.5cqw }
+#cards article:only-child { grid-column:1 / -1; width:50%; justify-self:center }
+#cards article { min-width:0; width:100% }
+#cards h2, .identity h2, [data-name] { max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+#cards h2 { max-width:95%; font-size:3.1cqw }
+#previous, #next { top:49% }
+#previous { left:22% }
+#next { right:13% }
+main .profile-link { max-width:18% }
+.home [data-name] { display:inline-block; vertical-align:bottom; max-width:27cqw }
+.awards .badges { filter:grayscale(1); opacity:.55 }
+@media (max-width: 760px) and (orientation:portrait) {
+  main.pin { aspect-ratio:auto; min-height:100dvh; width:100%; overflow:auto }
+  .pin .back { width:12%; font-size:8cqw; top:1% }
+  .pin .parent { display:none }
+  #access, #manage { inset:16cqw 3% auto; padding:4cqw; font-size:4cqw }
+  #access { height:130cqw }
+  #access h1, #manage h1 { font-size:6cqw }
+  .username, #step, .pad button, #manage h2 { font-size:4.5cqw }
+  .digits i { width:5cqw; height:5cqw }
+  #restart { font-size:3cqw; bottom:8%; left:5% }
+  #manage { grid-template-rows:auto; gap:4cqw }
+  .family-grid { grid-template-columns:1fr; gap:3cqw; height:auto }
+  #new-child { gap:2cqw }
+  #new-child .art { width:13cqw }
+  #manage .action, #manage button, .pin input { padding:2cqw; font-size:4cqw }
+  #feedback { font-size:3.6cqw }
+  #children { max-height:22cqw; flex:auto }
+}
+
+#access[hidden] + .parent { display:none }
+#feedback { padding-top:.55cqw }

@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Profilauswahl · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/familie.css">
+  <script src="js/family.js" defer></script>
   <script src="js/navigation.js" defer></script>
+  <script src="js/profilauswahl.js" defer></script>
 </head>
 <body>
   <main class="players" aria-label="Profilauswahl">
@@ -31,8 +34,20 @@
     <h1>Wer spielt heute?</h1>
     <span class="art castle" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span>
     <span class="art wave" aria-hidden="true"><img alt="" src="assets/profile.png"></span>
-    <section><article class="card"><span class="art mia" aria-hidden="true"><img alt="" src="assets/profile.png"></span><h2>Mia</h2><a href="spielauswahl.html?kind=Mia" class="action" aria-label="Mia auswählen">▶</a></article>
-      <article class="card"><span class="art noah" aria-hidden="true"><img alt="" src="assets/profile.png"></span><h2>Noah</h2><a href="spielauswahl.html?kind=Noah" class="action" aria-label="Noah auswählen">▶</a></article></section>
+    <section id="empty" class="card" hidden>
+      <p></p>
+      <a class="action" href="eltern.html">Elternkonto erstellen</a>
+    </section>
+    <section id="cards" aria-label="Kinderprofile" aria-live="polite" hidden></section>
+    <template id="child-card">
+      <article class="card">
+        <span class="art" aria-hidden="true"><img alt="" src="assets/profile.png"></span>
+        <h2></h2>
+        <a href="spielauswahl.html" class="action">▶</a>
+      </article>
+    </template>
+    <button id="previous" class="round" aria-label="Vorherige Profile" hidden>‹</button>
+    <button id="next" class="round" aria-label="Weitere Profile" hidden>›</button>
     <a href="eltern.html" class="pill parents">Für Eltern</a>
   </main>
 </body>

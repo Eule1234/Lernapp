@@ -1,0 +1,161 @@
+const access = document.querySelector('#access');
+const manage = document.querySelector('#manage');
+const username = document.querySelector('#username');
+const step = document.querySelector('#step');
+const restart = document.querySelector('#restart');
+const form = document.querySelector('#new-child');
+const feedback = document.querySelector('#feedback');
+const pad = document.querySelector('.pad');
+const dots = document.querySelectorAll('.digits i');
+const storageError = 'Speichern nicht möglich. Bitte Browser prüfen.';
+let setup, firstPin, digits, busy;
+let session = 0;
+
+function updateDigits(value) {
+  digits = value;
+  dots.forEach((dot, index) => dot.classList.toggle('filled', index < digits.length));
+}
+
+function promptPin(message = '') {
+  updateDigits('');
+  step.classList.toggle('error', Boolean(message));
+  step.textContent = message || (firstPin ? 'PIN wiederholen' :
+    setup ? 'Neue PIN wählen · 4 Ziffern' : 'PIN eingeben · 4 Ziffern');
+  username.readOnly = Boolean(firstPin);
+  restart.hidden = !firstPin;
+}
+
+function lock() {
+  session++;
+  busy = false;
+  firstPin = '';
+  username.value = '';
+  form.reset();
+  feedback.textContent = '';
+  document.querySelector('#children').replaceChildren();
+  manage.hidden = true;
+  access.hidden = false;
+  try {
+    setup = !family.read();
+    document.querySelector('#heading').textContent = setup ? 'Elternkonto erstellen' : 'Für Eltern';
+    promptPin();
+  } catch {
+    promptPin(storageError);
+    busy = true;
+  }
+}
+
+async function unlock() {
+  const name = username.value.trim();
+  if (setup && !firstPin) {
+    firstPin = digits;
+    promptPin();
+    return;
+  }
+  if (setup && firstPin !== digits) {
+    firstPin = '';
+    promptPin('PINs verschieden. Neue PIN wählen.');
+    return;
+  }
+
+  const attempt = session;
+  busy = true;
+  username.readOnly = true;
+  step.textContent = 'Einen Moment …';
+  try {
+    if (setup) await family.create(name, digits);
+    else if (!await family.verify(name, digits)) {
+      if (session === attempt) promptPin('Benutzername oder PIN falsch.');
+      return;
+    }
+    if (session !== attempt) return;
+    firstPin = '';
+    updateDigits('');
+    username.value = '';
+    renderChildren();
+    access.hidden = true;
+    manage.hidden = false;
+    form.elements.childName.focus();
+  } catch {
+    if (session === attempt) promptPin(storageError);
+  } finally {
+    if (session === attempt) busy = false;
+  }
+}
+
+function enter(key) {
+  if (busy || access.hidden) return;
+  if (key === '⌫') {
+    updateDigits(digits.slice(0, -1));
+    return;
+  }
+  if (!username.value.trim()) {
+    promptPin('Bitte Benutzernamen eingeben.');
+    username.focus();
+    return;
+  }
+  username.blur();
+  if (!digits) promptPin();
+  updateDigits(digits + key);
+  if (digits.length === 4) unlock();
+}
+
+pad.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (button) enter(button.textContent);
+});
+document.addEventListener('keydown', event => {
+  if (access.hidden || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.target === username && !username.readOnly) {
+    if (event.key === 'Enter') pad.querySelector('button').focus();
+    return;
+  }
+  if (/^\d$/.test(event.key) || event.key === 'Backspace') {
+    event.preventDefault();
+    if (!event.repeat) enter(event.key === 'Backspace' ? '⌫' : event.key);
+  }
+});
+restart.onclick = () => {
+  if (!busy) {
+    firstPin = '';
+    promptPin();
+  }
+};
+
+function renderChildren() {
+  const list = document.querySelector('#children');
+  list.replaceChildren();
+  const children = family.read().children;
+  if (!children.length) list.textContent = 'Noch kein Profil. Lege das erste Kind an.';
+  for (const child of children) {
+    const row = document.createElement('li');
+    const birth = child.birthday.split('-').reverse().join('.');
+    row.textContent = child.name + ' · ' + birth;
+    list.append(row);
+  }
+}
+
+form.elements.birthday.max = family.today();
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (manage.hidden) return;
+  const data = new FormData(form);
+  const name = data.get('childName').trim();
+  if (!name) {
+    feedback.textContent = 'Bitte einen Namen eingeben.';
+    return;
+  }
+  try {
+    family.addChild(name, data.get('birthday'), data.get('avatar'));
+    form.reset();
+    renderChildren();
+    feedback.textContent = 'Profil für ' + name + ' gespeichert.';
+    form.elements.childName.focus();
+  } catch {
+    feedback.textContent = storageError;
+  }
+});
+
+document.querySelector('#logout').onclick = lock;
+window.addEventListener('pagehide', lock);
+window.addEventListener('pageshow', lock);

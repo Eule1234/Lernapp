@@ -1,0 +1,56 @@
+const cards = document.querySelector('#cards');
+const empty = document.querySelector('#empty');
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+let page = 0;
+
+function render() {
+  cards.replaceChildren();
+  previous.hidden = next.hidden = true;
+  try {
+    const account = family.read();
+    const children = account?.children || [];
+    empty.hidden = children.length > 0;
+    cards.hidden = !children.length;
+    if (!children.length) {
+      empty.querySelector('p').textContent = account
+        ? 'Bitte deine Eltern, dein Profil anzulegen.'
+        : 'Richte mit deinen Eltern die App ein.';
+      empty.querySelector('a').textContent = account ? 'Kind hinzufügen' : 'Elternkonto erstellen';
+      return;
+    }
+
+    const start = page * 2;
+    previous.hidden = page === 0;
+    next.hidden = start + 2 >= children.length;
+    for (const child of children.slice(start, start + 2)) {
+      const card = document.querySelector('#child-card').content.cloneNode(true);
+      card.querySelector('.art').classList.add(child.avatar);
+      card.querySelector('h2').textContent = child.name;
+      const link = card.querySelector('a');
+      link.setAttribute('aria-label', child.name + ' auswählen');
+      link.onclick = event => {
+        try {
+          family.select(child.id);
+        } catch {
+          event.preventDefault();
+          showError();
+        }
+      };
+      cards.append(card);
+    }
+  } catch {
+    showError();
+  }
+}
+
+function showError() {
+  cards.hidden = previous.hidden = next.hidden = true;
+  empty.hidden = false;
+  empty.querySelector('p').textContent = 'Profile nicht verfügbar. Bitte Browserspeicher prüfen.';
+  empty.querySelector('a').hidden = true;
+}
+
+previous.onclick = () => { page--; render(); };
+next.onclick = () => { page++; render(); };
+window.addEventListener('pageshow', render);

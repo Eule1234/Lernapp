@@ -1,35 +1,4 @@
-// Die beiden Profile sind Platzhalter aus dem Entwurf.
 const query = new URLSearchParams(location.search);
-const profiles = ['Mia', 'Noah'];
-const storageKey = 'entdeckerland.auswahl';
-
-function selectedProfile() {
-  const choice = new URLSearchParams(location.search).get('kind');
-  if (profiles.includes(choice)) {
-    try {
-      localStorage.setItem(storageKey, choice);
-    } catch {
-      // Die Navigation funktioniert auch bei deaktiviertem Browserspeicher.
-    }
-    history.replaceState(null, '', location.pathname);
-    return choice;
-  }
-  try {
-    const saved = localStorage.getItem(storageKey);
-    return profiles.includes(saved) ? saved : null;
-  } catch {
-    return null;
-  }
-}
-
-function showProfile(name) {
-  if (!name) return;
-  document.querySelectorAll('[data-name], .identity h2').forEach(label => {
-    label.textContent = name;
-  });
-  const portrait = document.querySelector('.identity .art');
-  if (portrait) portrait.className = 'art ' + name.toLowerCase();
-}
 
 // Nur feste interne Ziele zulassen, auch wenn die Seite direkt geöffnet wurde.
 function configureBackLinks() {
@@ -56,4 +25,21 @@ function configureBackLinks() {
 }
 
 configureBackLinks();
-window.addEventListener('pageshow', () => showProfile(selectedProfile()));
+window.addEventListener('pageshow', () => {
+  if (!document.querySelector('.home, .profile, .menu')) return;
+  let child;
+  try {
+    child = family.selected();
+  } catch {
+    // Die Profilauswahl zeigt den Speicherfehler an.
+  }
+  if (!child && document.querySelector('.profile, .menu')) {
+    location.replace('profilauswahl.html');
+    return;
+  }
+  document.querySelectorAll('[data-name], .identity h2').forEach(label => {
+    label.textContent = child?.name || 'Entdecker/in';
+  });
+  const portrait = document.querySelector('.identity .art');
+  if (portrait && child) portrait.className = 'art ' + child.avatar;
+});
