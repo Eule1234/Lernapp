@@ -16,11 +16,8 @@ function configureBackLinks() {
     document.querySelector('.settings').href = 'eltern.html?von=spielprofil';
   }
   if (document.querySelector('.order') && source === 'logik') {
-    back.href = 'spielauswahl.html';
-    const [previous, next] = document.querySelectorAll('.order .action');
-    previous.href = back.href;
-    next.href = 'erfolg.html';
-    next.setAttribute('aria-label', 'Ergebnis ansehen');
+    back.href = 'logik-auswahl.html';
+    back.setAttribute('aria-label', 'Zurück zu den Logikspielen');
   }
 }
 

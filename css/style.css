@@ -100,6 +100,16 @@ img { object-fit: contain; display: block; min-height: 0; max-width: 100% }
 .progress .track { width:100% }
 .progress .star { position:absolute; left:-2%; font-size:4cqw }
 .progress b { white-space:nowrap }
+.progress-moving .track { position:relative;--value:0% }
+.progress-moving .track .star {
+  top:50%;
+  left:var(--value);
+  transform:translate(-50%,-50%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .progress-moving .track::before { transition:width 420ms ease-out }
+  .progress-moving .track .star { transition:left 420ms ease-out }
+}
 .question { top:16%; left:32%; width:51%; min-height:13%; padding:.7cqw 1cqw; font-size:3cqw }
 
 .overview { width:min(94vw,1080px); padding:2rem 0; text-align:center }

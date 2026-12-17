@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Was passt nicht dazu? · Entdeckerland</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/spielmotive.js" defer></script>
+  <script src="js/passt-nicht.js" defer></script>
+</head>
+<body>
+  <main class="quiz odd-game" aria-labelledby="odd-game-title">
+    <div class="land" aria-hidden="true">
+      <i class="cloud one"></i><i class="cloud two"></i><i class="cloud three"></i>
+      <i class="tree"></i><i class="tree right"></i>
+      <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
+      <i class="bush"></i><i class="bush right"></i>
+    </div>
+    <a href="logik-auswahl.html" class="round back" aria-label="Zurück zu den Logikspielen">←</a>
+    <header><h1 class="pill" id="odd-game-title">Was passt nicht dazu?</h1></header>
+    <div class="pill progress progress-moving">
+      <div class="track" aria-hidden="true"><i class="star"></i></div>
+      <b id="odd-progress"></b>
+    </div>
+    <div class="answers" role="group" aria-label="Wähle ein Bild"></div>
+    <p class="pill odd-feedback" role="status"></p>
+  </main>
+</body>
+</html>

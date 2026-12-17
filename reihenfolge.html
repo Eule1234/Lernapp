@@ -6,6 +6,7 @@
   <title>Reihenfolge · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/navigation.js" defer></script>
+  <script src="js/reihenfolge.js" defer></script>
 </head>
 <body>
   <main class="order quiz" aria-label="Reihenfolge">
@@ -27,17 +28,24 @@
       <i class="flower" style="--x:90%;--size:3cqw"></i>
       <i class="flower" style="--x:95%;--size:4cqw"></i>
     </div>
-    <a href="morgenroutine.html" class="round back" aria-label="Zurück" aria-label="Vorherige Ansicht">←</a>
+    <a href="morgenroutine.html" class="round back" aria-label="Zurück">←</a>
     <button type="button" disabled class="round sound" aria-label="Vorlesen"></button>
-    <header class="pill"><h1>Was machst du zuerst?</h1><p>Bringe die Bilder in die richtige Reihenfolge.</p></header>
-    <div class="answers">
-      <button type="button" disabled class="card"><img src="assets/03-Spielmotive/bett.png" alt="">Aufstehen</button>
-      <button type="button" disabled class="card"><img src="assets/03-Spielmotive/zahnbuerste-und-zahnpasta.png" alt="">Zähne putzen</button>
-      <button type="button" disabled class="card"><span class="art breakfast" aria-hidden="true"><img alt="" src="assets/alltag.jpg"></span>Frühstücken</button>
-      <button type="button" disabled class="card"><span class="art bag" aria-hidden="true"><img alt="" src="assets/alltag.jpg"></span>Zur Schule gehen</button>
-    </div>
-    <a href="morgenroutine.html" class="action" aria-label="Vorherige Ansicht">←</a>
-    <a href="belohnung.html" class="action" aria-label="Belohnung ansehen">→</a>
+    <header class="pill"><h1 id="order-title">Reihenfolge</h1><p id="order-instruction"></p></header>
+    <div class="answers" role="group" aria-label="Bilder in der Reihenfolge von links nach rechts"></div>
+    <template data-order-task="morgen" data-title="Was machst du zuerst?" data-instruction="Schiebe die Bilder in die richtige Reihenfolge.">
+      <button type="button" class="card" data-order="1" aria-pressed="false" disabled><img src="assets/03-Spielmotive/bett.png" alt="">Aufstehen</button>
+      <button type="button" class="card" data-order="2" aria-pressed="false" disabled><img src="assets/03-Spielmotive/zahnbuerste-und-zahnpasta.png" alt="">Zähne putzen</button>
+      <button type="button" class="card" data-order="3" aria-pressed="false" disabled><span class="art breakfast" aria-hidden="true"><img alt="" src="assets/alltag.jpg"></span>Frühstücken</button>
+      <button type="button" class="card" data-order="4" aria-pressed="false" disabled><span class="art bag" aria-hidden="true"><img alt="" src="assets/alltag.jpg"></span>Zur Schule gehen</button>
+    </template>
+    <template data-order-task="tiere" data-title="Wie gross sind die Tiere?" data-instruction="Ordne vom kleinsten zum grössten Tier.">
+      <button type="button" class="card" data-order="1" aria-pressed="false" disabled><img src="assets/03-Spielmotive/clownfisch.png" alt="">Clownfisch</button>
+      <button type="button" class="card" data-order="2" aria-pressed="false" disabled><img src="assets/01-Figuren/avatar-hase.png" alt="">Hase</button>
+      <button type="button" class="card" data-order="3" aria-pressed="false" disabled><img src="assets/03-Spielmotive/kuh.png" alt="">Kuh</button>
+      <button type="button" class="card" data-order="4" aria-pressed="false" disabled><img src="assets/03-Spielmotive/elefant.png" alt="">Elefant</button>
+    </template>
+    <p class="pill order-feedback" role="status"></p>
+    <button type="button" class="action order-check" disabled><span aria-hidden="true">✓</span> Fertig</button>
   </main>
 </body>
 </html>

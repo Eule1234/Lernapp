@@ -7,17 +7,56 @@
 .math-menu .subjects strong { font-size:3.7cqw }
 .math-menu .math-levels a { grid-template-rows:auto auto;place-content:center;gap:1cqw }
 .math-menu .math-levels small { font-size:2.5cqw }
+.logic-menu header { left:22%;width:56% }
+.logic-menu .subjects {
+  inset:31% 19% 20%;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:2.4cqw;
+}
+.logic-menu .subjects a { grid-template-rows:55% 25% 20%;padding:.8cqw 1cqw }
+.logic-menu .subjects img { width:70%;margin:0 }
+.logic-menu .subjects strong { font-size:2.65cqw;line-height:1.1 }
+.logic-menu .subjects b { width:3.8cqw;height:3.8cqw;font-size:3.2cqw }
+:is(.math-task, .odd-game) > .progress { top:21%;left:36% }
+.math-task > .question { top:3.5%;left:24.5%;min-height:11% }
+.odd-game header { inset:3.5% 18% auto }
+.odd-game h1 { padding:1.1cqw }
+.odd-game .answers {
+  inset:36% 13% 25%;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:minmax(0,1fr);
+}
+.odd-game .answers .card { position:relative;padding:.8cqw;touch-action:manipulation }
+.odd-game button:not([aria-disabled]) { cursor:pointer }
+.odd-game button:focus-visible { outline:.4cqw solid var(--purple);outline-offset:.15cqw }
+.odd-picture { display:block;width:min(14.5cqw,100%);aspect-ratio:1;overflow:hidden }
+.odd-picture img { width:100%;height:100% }
+.odd-picture .tile {
+  width:400%;height:400%;max-width:none;
+  transform:translate(calc(-25% * var(--column)),calc(-25% * var(--row)));
+}
+.odd-game .card[data-result="incorrect"] { background:#ffd4d8;border-color:#b54351;color:#a22c3a }
+.odd-game .card[data-result="correct"] { background:#d9f6bc;border-color:#419237;color:#276b36 }
+.odd-game .card[data-result]::after { position:absolute;top:.65cqw;right:1.2cqw;font-size:3cqw }
+.odd-game .card[data-result="incorrect"]::after { content:"×" }
+.odd-game .card[data-result="correct"]::after { content:"✓" }
+.odd-feedback { inset:81% 18% auto;padding:.8cqw 1.5cqw;font-size:2.8cqw }
+.odd-feedback:empty { display:none }
+
+@media (orientation: portrait) {
+  main.odd-game { width:min(100vw,90dvh);aspect-ratio:1 / 1.08 }
+  .odd-game .round { width:11%;font-size:7cqw }
+  .odd-game h1 { font-size:5.3cqw }
+  .odd-game > .progress { top:17%;left:29%;width:42%;font-size:3.6cqw }
+  .odd-game .answers { inset:31% 15% 20%;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4cqw }
+  .odd-picture { width:min(22cqw,100%) }
+  .odd-feedback { inset:85% 12% auto;font-size:4cqw }
+}
 .math-task .bubble {
   top:20%;left:3%;width:25%;min-height:14%;padding:1cqw;
   font-size:2.5cqw;color:#581e80;
 }
 .math-task .bubble:empty,.math-task [hidden],.math-menu [hidden] { display:none }
-.math-task .track { position:relative;--value:0% }
-.math-task .track .star {
-  top:50%;
-  left:var(--value);
-  transform:translate(-50%,-50%);
-}
 .math-fox {
   left:-2.5%;bottom:-4cqw;width:38%;
   pointer-events:none;
@@ -71,7 +110,7 @@
     13.7% 47.5%, 12.1% 45.9%
   );
 }
-.sum { top:32%;left:30%;width:64%;font-size:11cqw;font-weight:900;letter-spacing:.2cqw }
+.sum { top:37%;left:30%;width:64%;font-size:11cqw;font-weight:900;letter-spacing:.2cqw }
 .math-task[data-level="schwer"] .sum { font-size:8cqw }
 .answers { display:grid; gap:1.8cqw }
 .math-task .answers { inset:66% 7% 12% 32%;grid-template-columns:repeat(3,1fr) }
@@ -102,15 +141,6 @@
 .math-task .math-replay:focus-visible { outline:.5cqw solid #7339bc;outline-offset:.16cqw }
 
 @media (prefers-reduced-motion: no-preference) {
-  .math-task .track::before,
-  .math-task .track .star {
-    transition-duration:420ms;
-    transition-timing-function:ease-out;
-  }
-
-  .math-task .track::before { transition-property:width }
-  .math-task .track .star { transition-property:left }
-
   :is(.math-menu, .math-task) a,
   .math-task .math-replay,
   .math-task button.key:not(:disabled):not([aria-disabled]) {
