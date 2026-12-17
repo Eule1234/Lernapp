@@ -187,6 +187,42 @@ function appendMathResult(report, text, mistakes) {
   }
 }
 
+function knowledgeReport(child) {
+  const report = document.createElement('div');
+  report.className = 'math-report';
+  const stats = child.knowledge;
+  const title = document.createElement('strong');
+  title.textContent = 'Wissen · Alltagsspiel';
+  report.append(title);
+
+  function line(text) {
+    const p = document.createElement('p');
+    p.textContent = text;
+    report.append(p);
+  }
+
+  function practice(tasks) {
+    for (const task of tasks) {
+      if (!task.wrong.length) continue;
+      const chosen = task.wrong.map(key => knowledge.labels[key]).join(', ');
+      line(task.prompt + ' · Richtig: ' + knowledge.labels[task.target] + ' · gewählt: ' + chosen);
+    }
+  }
+
+  if (!stats) line('Noch nicht gespielt');
+  if (stats?.active) {
+    line('Laufende Runde: ' + stats.active.index + ' von ' + stats.active.tasks.length + ' gelöst');
+    practice(stats.active.tasks);
+  }
+  if (stats?.last) {
+    const last = stats.last;
+    line('Letzte Runde: ' + last.stars + ' von ' + last.total + ' direkt richtig');
+    if (last.mistakes.length) line('Noch üben');
+    practice(last.mistakes);
+  }
+  return report;
+}
+
 function renderChildren() {
   const list = document.querySelector('#children');
   list.replaceChildren();
@@ -202,7 +238,7 @@ function renderChildren() {
     const total = document.createElement('p');
     total.className = 'star-total';
     total.textContent = '★ ' + stars + (stars === 1 ? ' Stern' : ' Sterne') + ' insgesamt';
-    panel.append(summary, total, readingReport(child), mathReport(child));
+    panel.append(summary, total, readingReport(child), mathReport(child), knowledgeReport(child));
     row.append(panel);
     list.append(row);
   }

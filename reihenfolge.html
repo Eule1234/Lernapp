@@ -6,6 +6,10 @@
   <title>Reihenfolge · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/navigation.js" defer></script>
+  <link rel="stylesheet" href="css/wissen.css">
+  <script src="js/family.js" defer></script>
+  <script src="js/wissen-runde.js" defer></script>
+  <script src="js/wissen.js" defer></script>
 </head>
 <body>
   <main class="order quiz" aria-label="Reihenfolge">
@@ -27,7 +31,9 @@
       <i class="flower" style="--x:90%;--size:3cqw"></i>
       <i class="flower" style="--x:95%;--size:4cqw"></i>
     </div>
-    <a href="morgenroutine.html" class="round back" aria-label="Zurück" aria-label="Vorherige Ansicht">←</a>
+    <a href="morgenroutine.html" class="round back" aria-label="Zurück">←</a>
+    <div class="pill daily-score" hidden><i class="star" aria-hidden="true"></i><b class="daily-stars" aria-label="Sterne">0</b></div>
+    <p class="pill daily-feedback" role="status" hidden></p>
     <button type="button" disabled class="round sound" aria-label="Vorlesen"></button>
     <header class="pill"><h1>Was machst du zuerst?</h1><p>Bringe die Bilder in die richtige Reihenfolge.</p></header>
     <div class="answers">
