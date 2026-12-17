@@ -1,6 +1,15 @@
 // Jede Leserunde enthält zehn verschiedene Motive. Nur der erste Versuch zählt für Sterne.
 const reading = (() => {
+  // Reihenfolge entspricht der Bildtafel, zeilenweise von links nach rechts.
+  const everyday = {
+    banane: 'Banane', karotte: 'Karotte', erdbeere: 'Erdbeere', trauben: 'Trauben',
+    tasse: 'Tasse', loeffel: 'Löffel', brot: 'Brot', kaese: 'Käse',
+    muetze: 'Mütze', rucksack: 'Rucksack', bleistift: 'Bleistift', schere: 'Schere',
+    haus: 'Haus', baum: 'Baum', schluessel: 'Schlüssel', lok: 'Lok'
+  };
+  const tiles = Object.keys(everyday);
   const words = {
+    ...everyday,
     apfel: 'Apfel', auto: 'Auto', ball: 'Ball', bett: 'Bett', buch: 'Buch',
     kuh: 'Kuh', sonne: 'Sonne', pfote: 'Pfote', 't-shirt': 'T-Shirt', globus: 'Globus',
     elefant: 'Elefant', clownfisch: 'Clownfisch', labyrinth: 'Labyrinth',
@@ -20,7 +29,12 @@ const reading = (() => {
     const birthday = new Date(child.birthday + 'T00:00:00');
     birthday.setFullYear(birthday.getFullYear() + 6);
     const pool = Object.keys(words).filter(key => birthday <= new Date() || words[key].length <= 6);
-    const questions = shuffle(pool).slice(0, 10).map(key => {
+    // Neue Bilder zuerst, danach die am längsten nicht mehr gezeigten.
+    const recent = child.reading.recent || [];
+    const unseen = shuffle(pool.filter(key => !recent.includes(key)));
+    const older = recent.filter(key => pool.includes(key));
+    const selected = shuffle([...unseen, ...older].slice(0, 10));
+    const questions = selected.map(key => {
       const others = shuffle(pool.filter(item => item !== key)).slice(0, 2);
       return {key, options: shuffle([key, ...others]), wrong: []};
     });
@@ -67,6 +81,8 @@ const reading = (() => {
         total: round.questions.length,
         practice: round.questions.filter(q => q.wrong.length).map(q => words[q.key])
       };
+      const shown = round.questions.map(question => question.key);
+      stats.recent = [...(stats.recent || []).filter(key => !shown.includes(key)), ...shown];
       stats.rounds++;
       child.stars = (child.stars || 0) + round.stars;
       delete stats.active;
@@ -75,5 +91,5 @@ const reading = (() => {
     return result;
   }
 
-  return {words, start, answer};
+  return {words, tiles, start, answer};
 })();

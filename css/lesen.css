@@ -18,7 +18,20 @@
 .miss::after { content:"×" }
 .right::after { content:"✓" }
 .read-task .object { inset:33% 5% 9% auto; width:32%; height:auto; grid-template-rows:100% }
-#object { width:95%; height:95% }
+.read-task .object { container-type: size }
+.picture-frame {
+  display: block;
+  width: min(95cqw, 95cqh);
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+#object { width: 100%; height: 100% }
+#object.tile {
+  width: 400%;
+  height: 400%;
+  max-width: none;
+  transform: translate(calc(-25% * var(--column)), calc(-25% * var(--row)));
+}
 .read-task .happy { left:42.5%; width:20%; transform:scaleX(-1) }
 .read-task .question { left:20%;width:60%;font-size:2.8cqw }
 .read-task .track::before { background:linear-gradient(#60ccff,#3381f2) }

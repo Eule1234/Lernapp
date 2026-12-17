@@ -32,6 +32,19 @@ function begin() {
   }
 }
 
+function showPicture(key) {
+  const tile = reading.tiles.indexOf(key);
+  picture.classList.toggle('tile', tile >= 0);
+  picture.alt = reading.words[key];
+  if (tile < 0) {
+    picture.src = 'assets/03-Spielmotive/' + key + '.png';
+    return;
+  }
+  picture.style.setProperty('--column', tile % 4);
+  picture.style.setProperty('--row', Math.floor(tile / 4));
+  picture.src = 'assets/03-Spielmotive/alltagsbilder.png';
+}
+
 function drawQuestion() {
   changing = false;
   const question = round.questions[round.index];
@@ -40,8 +53,7 @@ function drawQuestion() {
   game.querySelector('.track').style.setProperty('--value', number / round.questions.length * 100 + '%');
   game.querySelector('#score').textContent = round.stars;
   feedback.textContent = question.wrong.length ? 'Versuch es noch einmal!' : '';
-  picture.src = 'assets/03-Spielmotive/' + question.key + '.png';
-  picture.alt = reading.words[question.key];
+  showPicture(question.key);
   answers.replaceChildren();
   for (const key of question.options) {
     const button = document.createElement('button');
