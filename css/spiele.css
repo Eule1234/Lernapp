@@ -1,10 +1,144 @@
 .think,.happy,.morning,.cart { bottom:0;left:1%;width:29% }
 .happy { width:31% }
-.math-task .bubble { top:19%;left:17%;width:9%;font-size:6cqw;color:#7030ae;aspect-ratio:1 }
+.math-menu header { left:13%;width:74% }
+.math-menu .subjects { grid-template-columns:repeat(3,1fr) }
+.math-menu .subjects a { grid-template-rows:65% 35% }
+.math-menu .subjects span { font-size:9cqw;line-height:1 }
+.math-menu .subjects strong { font-size:3.7cqw }
+.math-menu .math-levels a { grid-template-rows:auto auto;place-content:center;gap:1cqw }
+.math-menu .math-levels small { font-size:2.5cqw }
+.math-task .bubble {
+  top:20%;left:3%;width:25%;min-height:14%;padding:1cqw;
+  font-size:2.5cqw;color:#581e80;
+}
+.math-task .bubble:empty,.math-task [hidden],.math-menu [hidden] { display:none }
+.math-task .track { position:relative;--value:0% }
+.math-task .track .star {
+  top:50%;
+  left:var(--value);
+  transform:translate(-50%,-50%);
+}
+.math-fox {
+  left:-2.5%;bottom:-4cqw;width:38%;
+  pointer-events:none;
+  filter:drop-shadow(0 0 .22cqw #fffdf6) drop-shadow(0 0 .28cqw #fffdf6)
+    drop-shadow(0 .45cqw .45cqw #38234470);
+}
+.math-fox img { width:100%;height:auto }
+.math-fox-thinking {
+  clip-path:polygon(
+    20.1% 27.9%, 20.3% 25.2%, 21.9% 23.8%, 25.6% 23.2%, 29.1% 23.4%,
+    33.4% 24.4%, 37.3% 25.8%, 39.5% 25.4%, 41.0% 21.9%, 43.2% 19.9%,
+    44.3% 20.1%, 44.7% 22.5%, 47.5% 20.5%, 48.2% 17.4%, 49.8% 13.5%,
+    51.6% 10.9%, 53.9% 9.6%, 55.3% 9.6%, 57.2% 11.1%, 59.4% 13.5%,
+    62.1% 17.6%, 64.3% 22.1%, 65.8% 26.8%, 66.4% 29.5%, 68.8% 32.4%,
+    71.5% 34.6%, 73.6% 34.8%, 74.4% 35.7%, 73.6% 37.7%, 74.4% 38.9%,
+    73.6% 42.2%, 72.1% 45.5%, 69.5% 48.4%, 67.0% 50.2%, 69.7% 54.3%,
+    71.5% 59.0%, 72.5% 63.1%, 72.1% 66.2%, 70.5% 68.6%, 67.4% 69.5%,
+    68.4% 71.7%, 69.5% 75.0%, 69.3% 78.1%, 71.3% 78.7%, 73.2% 80.3%,
+    74.0% 82.4%, 73.4% 84.4%, 71.3% 85.5%, 62.3% 85.4%, 59.8% 86.5%,
+    55.5% 87.1%, 50.4% 85.9%, 46.3% 86.9%, 42.0% 87.3%, 37.7% 86.1%,
+    35.0% 84.4%, 31.4% 85.0%, 27.9% 84.6%, 25.0% 83.8%, 22.7% 82.0%,
+    21.1% 79.3%, 20.3% 75.6%, 20.1% 71.5%, 20.7% 67.2%, 22.1% 63.5%,
+    24.2% 59.4%, 27.0% 56.3%, 28.1% 55.7%, 30.3% 58.0%, 33.8% 60.0%,
+    37.1% 61.5%, 40.2% 64.1%, 43.9% 58.4%, 39.1% 58.2%, 35.4% 57.4%,
+    32.4% 56.4%, 31.3% 55.3%, 31.8% 53.7%, 29.5% 53.3%, 28.5% 52.3%,
+    29.3% 51.0%, 31.4% 47.9%, 27.5% 45.5%, 25.0% 42.6%, 22.5% 38.9%,
+    21.1% 35.2%, 20.3% 31.6%
+  );
+}
+.math-fox-cheering {
+  clip-path:polygon(
+    12.1% 44.9%, 12.9% 43.8%, 13.7% 43.4%, 13.1% 42.8%, 13.5% 41.4%,
+    15.0% 40.2%, 16.6% 39.8%, 17.8% 38.7%, 16.8% 36.5%, 16.0% 33.0%,
+    15.4% 29.1%, 15.6% 25.4%, 16.8% 23.8%, 19.3% 22.9%, 22.7% 22.9%,
+    26.4% 23.2%, 30.1% 24.0%, 33.8% 25.4%, 36.7% 25.6%, 37.9% 22.3%,
+    39.8% 19.9%, 41.2% 19.3%, 41.8% 20.5%, 41.6% 22.3%, 44.3% 20.7%,
+    46.1% 15.2%, 48.4% 11.9%, 50.0% 10.5%, 51.4% 10.4%, 53.7% 12.1%,
+    56.8% 15.6%, 58.8% 19.5%, 60.2% 23.4%, 60.9% 27.7%, 63.7% 31.3%,
+    66.0% 33.2%, 68.4% 34.2%, 69.9% 32.6%, 71.3% 32.2%, 72.7% 33.2%,
+    74.0% 32.4%, 75.4% 33.2%, 76.2% 34.8%, 77.3% 35.4%, 77.9% 36.9%,
+    77.5% 39.3%, 76.2% 42.4%, 74.4% 46.1%, 72.5% 49.6%, 69.3% 54.1%,
+    65.6% 57.8%, 61.7% 60.9%, 63.7% 64.6%, 64.8% 68.6%, 66.8% 69.7%,
+    68.4% 72.5%, 69.3% 76.2%, 68.9% 77.7%, 71.5% 78.1%, 73.4% 79.3%,
+    74.8% 81.3%, 74.4% 83.4%, 73.2% 84.8%, 69.3% 85.4%, 62.3% 85.0%,
+    59.2% 84.2%, 56.6% 85.2%, 50.8% 85.0%, 47.1% 86.5%, 42.4% 86.9%,
+    37.1% 86.5%, 34.2% 85.4%, 29.9% 85.5%, 25.2% 85.4%, 21.5% 84.0%,
+    18.2% 82.0%, 15.6% 79.1%, 14.3% 76.0%, 13.5% 72.3%, 13.9% 68.8%,
+    15.0% 65.2%, 17.0% 61.5%, 18.9% 58.6%, 20.1% 58.2%, 22.7% 60.2%,
+    25.8% 61.3%, 29.7% 62.7%, 32.6% 64.8%, 34.8% 67.0%, 36.7% 65.8%,
+    33.0% 62.9%, 28.5% 59.6%, 23.8% 56.4%, 19.9% 53.1%, 16.6% 50.2%,
+    13.7% 47.5%, 12.1% 45.9%
+  );
+}
 .sum { top:32%;left:30%;width:64%;font-size:11cqw;font-weight:900;letter-spacing:.2cqw }
+.math-task[data-level="schwer"] .sum { font-size:8cqw }
 .answers { display:grid; gap:1.8cqw }
 .math-task .answers { inset:66% 7% 12% 32%;grid-template-columns:repeat(3,1fr) }
 .math-task button.key { font-size:5.8cqw }
+.math-task button.key:not(:disabled):not([aria-disabled]) { cursor:pointer;touch-action:manipulation }
+.math-task button.key:focus-visible { outline:.5cqw solid #7339bc;outline-offset:.16cqw }
+.math-task button.key:disabled { opacity:.6 }
+.math-task button.key.correct {
+  color:#173d22;
+  background:linear-gradient(#e2f8b8,#87d969);
+  border-color:#419237;
+  box-shadow:inset 0 .28cqw #fff9,0 .4cqw #418633,0 .7cqw .6cqw #2c702742;
+}
+.math-task button.key.incorrect {
+  color:#581b23;
+  background:linear-gradient(#ffe1e1,#f58f97);
+  border-color:#b54351;
+  box-shadow:inset 0 .28cqw #fff9,0 .4cqw #af4854,0 .7cqw .6cqw #902a3742;
+}
+.math-task .math-actions {
+  inset:66% 7% 12% 32%;
+  grid-template-columns:repeat(2,1fr);
+  gap:1.8cqw;
+}
+.math-task .math-actions:not([hidden]) { display:grid }
+.math-task .math-actions .action { font-size:3cqw }
+.math-task .math-replay { cursor:pointer;touch-action:manipulation }
+.math-task .math-replay:focus-visible { outline:.5cqw solid #7339bc;outline-offset:.16cqw }
+
+@media (prefers-reduced-motion: no-preference) {
+  .math-task .track::before,
+  .math-task .track .star {
+    transition-duration:420ms;
+    transition-timing-function:ease-out;
+  }
+
+  .math-task .track::before { transition-property:width }
+  .math-task .track .star { transition-property:left }
+
+  :is(.math-menu, .math-task) a,
+  .math-task .math-replay,
+  .math-task button.key:not(:disabled):not([aria-disabled]) {
+    transition:scale 140ms ease-out;
+  }
+
+  :is(.math-menu, .math-task) a:active,
+  .math-task .math-replay:active,
+  .math-task button.key:not(:disabled):not([aria-disabled]):active {
+    scale:.95;
+  }
+
+  .math-task button.key.correct { animation:math-bounce 360ms ease-out }
+  .math-task button.key.incorrect { animation:math-shake 260ms ease-in-out }
+}
+
+@keyframes math-bounce {
+  0%,100% { transform:translateY(0) }
+  45% { transform:translateY(-.65cqw) }
+  75% { transform:translateY(.12cqw) }
+}
+
+@keyframes math-shake {
+  0%,100% { transform:translateX(0) }
+  25%,75% { transform:translateX(-.45cqw) }
+  50% { transform:translateX(.45cqw) }
+}
+
 .cheer { left:1%; bottom:-2%; width:36% }
 .win .cup { width:22%;left:41%;top:6% }
 .win header { left:59%;top:34%;width:40% }

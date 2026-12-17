@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mathe · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/navigation.js" defer></script>
+  <script src="js/mathe.js" defer></script>
 </head>
 <body>
   <main class="quiz math-task" aria-label="Mathe">
@@ -27,19 +27,27 @@
       <i class="flower" style="--x:90%;--size:3cqw"></i>
       <i class="flower" style="--x:95%;--size:4cqw"></i>
     </div>
-    <a href="spielauswahl.html" class="round back" aria-label="Zurück">←</a>
-    <div class="pill progress"><i class="star" aria-hidden="true"></i><div class="track" style="--value:10%"></div><b>1 / 10</b></div>
-    <button type="button" disabled class="round sound" aria-label="Vorlesen"></button>
-    <span class="art think" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span>
-    <b class="pill bubble">?</b>
-    <h1 class="pill question">Wie viel ist das?</h1>
-    <p class="sum">5 + 3 = ?</p>
-    <div class="answers">
-      <button type="button" disabled class="key">6</button>
-      <button type="button" disabled class="key">7</button>
-      <button type="button" disabled class="key">8</button>
+    <a href="mathe-auswahl.html" class="round back" aria-label="Zurück zur Schwierigkeit">←</a>
+    <div class="pill progress">
+      <div class="track" aria-hidden="true"><i class="star"></i></div>
+      <b id="math-progress"></b>
     </div>
-    <a class="pill preview" href="erfolg.html">Vorschau ❯</a>
+    <div class="math-fox" aria-hidden="true">
+      <img class="math-fox-thinking" alt="" src="assets/01-Figuren/fuchs-nachdenken.png">
+      <img class="math-fox-cheering" alt="" src="assets/01-Figuren/fuchs-jubel.png" hidden>
+    </div>
+    <p class="pill bubble" id="math-feedback" role="status"></p>
+    <h1 class="pill question" id="math-title" tabindex="-1">Wie viel ist das?</h1>
+    <p class="sum" id="math-sum" aria-live="polite"></p>
+    <div class="answers">
+      <button type="button" disabled class="key"></button>
+      <button type="button" disabled class="key"></button>
+      <button type="button" disabled class="key"></button>
+    </div>
+    <div class="math-actions" hidden>
+      <button type="button" class="action math-replay">Noch einmal</button>
+      <a href="mathe-auswahl.html" class="action">Rechenart wählen</a>
+    </div>
   </main>
 </body>
 </html>

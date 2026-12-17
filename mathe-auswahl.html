@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rechenart wählen · Entdeckerland</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/mathe-auswahl.js" defer></script>
+</head>
+<body>
+  <main class="menu math-menu" aria-labelledby="math-menu-title">
+    <div class="land" aria-hidden="true">
+      <i class="cloud one"></i><i class="cloud two"></i><i class="cloud three"></i>
+      <i class="tree"></i><i class="tree right"></i>
+      <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
+      <i class="bush"></i><i class="bush right"></i>
+      <i class="flower" style="--x:7%;--size:4cqw"></i>
+      <i class="flower" style="--x:16%;--size:5cqw"></i>
+      <i class="flower" style="--x:80%;--size:4cqw"></i>
+      <i class="flower" style="--x:90%;--size:3cqw"></i>
+    </div>
+    <a href="spielauswahl.html" class="round back" aria-label="Zurück zur Spielauswahl">←</a>
+    <header><h1 class="pill" id="math-menu-title">Was möchtest du rechnen?</h1></header>
+    <nav class="subjects" id="math-operations" aria-label="Rechenarten">
+      <a href="mathe-auswahl.html?art=plus" class="math"><span aria-hidden="true">+</span><strong>Plus</strong></a>
+      <a href="mathe-auswahl.html?art=minus" class="book"><span aria-hidden="true">−</span><strong>Minus</strong></a>
+      <a href="mathe-auswahl.html?art=gemischt" class="logic"><span aria-hidden="true">+ / −</span><strong>Gemischt</strong></a>
+    </nav>
+    <nav class="subjects math-levels" id="math-levels" aria-label="Schwierigkeit" hidden>
+      <a class="book" data-level="einfach"><strong>Einfach</strong><small>Bis 10</small></a>
+      <a class="math" data-level="mittel"><strong>Mittel</strong><small>Bis 20</small></a>
+      <a class="logic" data-level="schwer"><strong>Schwer</strong><small>Bis 100</small></a>
+    </nav>
+  </main>
+</body>
+</html>
