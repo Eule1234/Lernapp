@@ -32,6 +32,8 @@
 .daily button[data-number]::after { content:attr(data-number) }
 .daily button.missed::after { content:'×'; background:#b83f30 }
 .daily .sound[hidden] { display:none }
+.daily.routine .milk { width:48% }
+.daily.order .card:disabled { pointer-events:none }
 .daily.routine .bag { width:62% }
 .daily.routine .breakfast { width:94% }
 .daily.routine button.card { font-size:2.25cqw }

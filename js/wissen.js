@@ -16,6 +16,12 @@ function illustration(key) {
   };
   const img = new Image();
   img.alt = '';
+  img.onerror = () => {
+    img.onerror = null;
+    const retry = new URL(img.src);
+    retry.searchParams.set('retry', '1');
+    img.src = retry.href;
+  };
   if (files[key]) {
     img.src = 'assets/03-Spielmotive/' + files[key] + '.png';
     return img;
@@ -64,6 +70,31 @@ function draw() {
   }
 
   const container = daily.querySelector('.answers, .food');
+  if (stage === 'morgenroutine') {
+    const next = group[step + 1];
+    next?.options.forEach(illustration);
+  }
+  if (ordering && container.dataset.round === current.id) {
+    // Bereits platzierte Karten bleiben gesperrt. Fehlversuche gelten nur für diesen Schritt.
+    for (const button of container.querySelectorAll('button')) {
+      if (button.dataset.number) continue;
+      button.classList.remove('missed');
+      button.disabled = false;
+      if (question.wrong.includes(button.value)) markWrong(button);
+    }
+  } else {
+    renderCards(container, question, group, step);
+    container.dataset.round = current.id;
+  }
+  feedback.textContent = question.wrong.length ? 'Versuch’s noch mal!' :
+    ordering ? 'Schritt ' + (step + 1) + ' von 4' :
+    shopping ? 'Einkauf ' + (step + 1) + ' von 3' : 'Schau genau!';
+  locked = false;
+}
+
+function renderCards(container, question, group, step) {
+  const shopping = stage === 'einkaufen';
+  const ordering = stage === 'reihenfolge';
   container.replaceChildren();
   for (const key of question.options) {
     const button = document.createElement('button');
@@ -79,13 +110,9 @@ function draw() {
       if (position >= 0) markStep(button, position + 1);
     }
     if (question.wrong.includes(key)) markWrong(button);
-    button.onclick = () => choose(button, step);
+    button.onclick = () => choose(button);
     container.append(button);
   }
-  feedback.textContent = question.wrong.length ? 'Versuch’s noch mal!' :
-    ordering ? 'Schritt ' + (step + 1) + ' von 4' :
-    shopping ? 'Einkauf ' + (step + 1) + ' von 3' : 'Schau genau!';
-  locked = false;
 }
 
 function markStep(button, number) {
@@ -99,8 +126,9 @@ function markWrong(button) {
   button.classList.add('missed');
 }
 
-function choose(button, step) {
-  if (locked || button.disabled) return;
+function choose(button) {
+  if (locked || button.disabled || button.dataset.number || !button.isConnected) return;
+  const step = current.tasks.slice(0, current.index).filter(task => task.stage === stage).length;
   window.speechSynthesis?.cancel();
   try {
     const result = knowledge.answer(childId, current, button.value);
@@ -149,6 +177,7 @@ function openPage() {
   }
   if (!stats?.active && stage !== 'einkaufen') return location.replace('alltag.html');
   current = knowledge.start(childId);
+  if (stage === 'reihenfolge') delete daily.querySelector('.answers').dataset.round;
   draw();
 }
 
