@@ -142,6 +142,87 @@ function readingReport(child) {
   return report;
 }
 
+function mathReport(child) {
+  const report = document.createElement('div');
+  report.className = 'math-report';
+  const modes = {plus: 'Plus', minus: 'Minus', gemischt: 'Gemischt'};
+  const games = Object.values(child.math || {}).filter(game =>
+    game.last || game.active?.revision);
+  if (!games.length) {
+    report.textContent = 'Mathe · Noch nicht gespielt';
+    return report;
+  }
+
+  for (const game of games) {
+    const heading = document.createElement('strong');
+    heading.textContent = 'Mathe · ' + modes[game.mode] + ' · ' + game.level;
+    report.append(heading);
+    if (game.active?.revision) {
+      const active = game.active;
+      const text = 'Laufende Runde: ' + active.index + ' von ' + active.questions.length + ' gelöst';
+      appendMathResult(report, text, active.mistakes);
+    }
+    if (game.last) {
+      const last = game.last;
+      const text = 'Letzte Runde: ' + last.stars + ' von ' + last.total + ' direkt richtig';
+      appendMathResult(report, text, last.mistakes);
+    }
+  }
+  return report;
+}
+
+function appendMathResult(report, text, mistakes) {
+  const score = document.createElement('p');
+  score.textContent = text;
+  report.append(score);
+  if (!mistakes.length) return;
+  const practice = document.createElement('b');
+  practice.textContent = 'Noch üben';
+  report.append(practice);
+  for (const mistake of mistakes) {
+    const line = document.createElement('p');
+    const solution = mistake.expression.replace('?', String(mistake.solution));
+    line.textContent = solution + ' · gewählt: ' + mistake.choices.join(', ');
+    report.append(line);
+  }
+}
+
+function knowledgeReport(child) {
+  const report = document.createElement('div');
+  report.className = 'math-report';
+  const stats = child.knowledge;
+  const title = document.createElement('strong');
+  title.textContent = 'Wissen · Alltagsspiel';
+  report.append(title);
+
+  function line(text) {
+    const p = document.createElement('p');
+    p.textContent = text;
+    report.append(p);
+  }
+
+  function practice(tasks) {
+    for (const task of tasks) {
+      if (!task.wrong.length) continue;
+      const chosen = task.wrong.map(key => knowledge.labels[key]).join(', ');
+      line(task.prompt + ' · Richtig: ' + knowledge.labels[task.target] + ' · gewählt: ' + chosen);
+    }
+  }
+
+  if (!stats) line('Noch nicht gespielt');
+  if (stats?.active) {
+    line('Laufende Runde: ' + stats.active.index + ' von ' + stats.active.tasks.length + ' gelöst');
+    practice(stats.active.tasks);
+  }
+  if (stats?.last) {
+    const last = stats.last;
+    line('Letzte Runde: ' + last.stars + ' von ' + last.total + ' direkt richtig');
+    if (last.mistakes.length) line('Noch üben');
+    practice(last.mistakes);
+  }
+  return report;
+}
+
 function renderChildren() {
   const list = document.querySelector('#children');
   list.replaceChildren();
@@ -157,7 +238,7 @@ function renderChildren() {
     const total = document.createElement('p');
     total.className = 'star-total';
     total.textContent = '★ ' + stars + (stars === 1 ? ' Stern' : ' Sterne') + ' insgesamt';
-    panel.append(summary, total, readingReport(child));
+    panel.append(summary, total, readingReport(child), mathReport(child), knowledgeReport(child));
     row.append(panel);
     list.append(row);
   }

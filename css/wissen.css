@@ -1,0 +1,47 @@
+.daily-score {
+  left: 11%; top: 4%; width: 10%; height: 8%;
+  display: flex; align-items: center; justify-content: center;
+  gap: .6cqw; font-size: 2.5cqw;
+}
+.daily-feedback { bottom: 3%; padding: .6cqw 1.4cqw; font-size: 2.35cqw }
+.shop .daily-feedback { right: 3%; width: 28%; min-height: 11% }
+.order .daily-feedback { left: 32%; width: 36%; bottom: 6%; min-height: 13% }
+.shop .food { bottom: 17% }
+.shop .food button > img { width: 84%; height: 10.2cqw }
+.shop .food .milk { width: 52% }
+.shop .clipboard .juice { width: 4.8cqw }
+.shop .clipboard { padding: 1.4cqw; gap: .4cqw }
+.shop .clipboard div { padding: .1cqw .6cqw; border-radius: 1.5cqw }
+.clipboard .wanted { background: #fff1ba; box-shadow: 0 0 0 .28cqw #f7a124 }
+.clipboard .wanted::after { border-color: #fa9f18 }
+.clipboard .checked::after {
+  content: '✓'; color: white; font-size: 4cqw; font-weight: 900;
+  display: grid; place-items: center; background: #52ae43; border-color: #32842e;
+}
+.daily button:enabled { cursor: pointer; touch-action: manipulation }
+.daily button:focus-visible { outline: .45cqw solid #6f30b0 }
+.daily button.card { position:relative }
+.daily button.matched { background: #d5f6ab; box-shadow: inset 0 0 0 .5cqw #43a63d }
+.daily button.missed { background: #ffd9cc; box-shadow: inset 0 0 0 .45cqw #d45942 }
+.daily button.missed > :first-child { opacity:.55 }
+.daily button.matched::after, .daily button.missed::after {
+  position:absolute; content:'✓'; right:3%; top:3%; border-radius:50%;
+  display:grid; place-items:center; width:4cqw; height:4cqw;
+  background:#32842e; color:white; font-size:2.8cqw;
+}
+.daily button[data-number]::after { content:attr(data-number) }
+.daily button.missed::after { content:'×'; background:#b83f30 }
+.daily .sound[hidden] { display:none }
+.daily.routine .milk { width:48% }
+.daily.order .card:disabled { pointer-events:none }
+.daily.routine .bag { width:62% }
+.daily.routine .breakfast { width:94% }
+.daily.routine button.card { font-size:2.25cqw }
+.daily.routine h2 { font-size:2.35cqw; padding:0 1.2cqw }
+.daily.order header p { font-size:1.85cqw }
+.daily.order h1 { font-size:2.85cqw }
+.daily.reward p { top:33%; left:38%; width:45%; }
+.daily.reward .pill { width:35%; gap:.5cqw }
+.daily.reward .again { top:75%; left:76%; width:22%; height:17%; font-size:2.7cqw }
+.daily .card:enabled:active { transform:scale(.97) }
+.daily-score[hidden], .daily-feedback[hidden] {display:none}

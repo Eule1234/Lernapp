@@ -19,8 +19,10 @@
 .food .art { width:75%;border-radius:24% }
 .food .juice { width:54% }
 .food .art,.clipboard .art,.order .art { mix-blend-mode:multiply }
-.order .answers { inset:25% 4% 33%;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2cqw }
-.order button.card {
+.order.daily .answers { inset:28% 3% 24%;grid-template-columns:repeat(4,1fr);gap:1.2cqw }
+.order.daily button.card { outline:.23cqw dashed #e3c6a8;outline-offset:-1cqw;font-size:2.2cqw;padding:1.5cqw;border-radius:2.8cqw }
+.order:not(.daily) .answers { inset:25% 4% 33%;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2cqw }
+.order:not(.daily) button.card {
   position:relative;
   grid-template-rows:minmax(0,1fr) auto;
   gap:.6cqw;
@@ -31,13 +33,13 @@
   border-radius:2.8cqw;
 }
 .order button:not(:disabled) { cursor:pointer;touch-action:manipulation }
-.order button.card:not(:disabled) { cursor:grab;touch-action:none;user-select:none }
+.order:not(.daily) button.card:not(:disabled) { cursor:grab;touch-action:none;user-select:none }
 .order button.card.dragging { z-index:1;cursor:grabbing;box-shadow:0 1cqw 1.8cqw #38234466 }
 @media (prefers-reduced-motion: no-preference) {
   .order .answers.sorting .card:not(.dragging) { transition:translate 150ms ease-out }
 }
 .order button:focus-visible { outline:.4cqw solid #32134e;outline-offset:.24cqw }
-.order button.card::before,.order button.card[data-result]::after {
+.order button.card[data-position]::before,.order button.card[data-result]::after {
   position:absolute;
   top:.95cqw;
   display:grid;
@@ -48,7 +50,7 @@
   color:white;
   font-size:1.85cqw;
 }
-.order button.card::before { left:1cqw;background:#7037b7;content:attr(data-position) }
+.order button.card[data-position]::before { left:1cqw;background:#7037b7;content:attr(data-position) }
 .order button.card[data-result]::after { right:1cqw }
 .order button.card[data-result="correct"] { border-color:#359344;background:#e8f7db }
 .order button.card[data-result="correct"]::after { content:"✓";background:#297436 }

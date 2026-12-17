@@ -8,7 +8,13 @@
   <link rel="stylesheet" href="css/familie.css">
   <script src="js/family.js" defer></script>
   <script src="js/navigation.js" defer></script>
+  <script src="js/wissen-runde.js" defer></script>
   <script src="js/eltern.js" defer></script>
+  <meta name="theme-color" content="#7134b3">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="css/geraete.css">
+  <script src="js/pwa.js" defer></script>
 </head>
 <body>
   <main class="pin" aria-label="Für Eltern">
@@ -56,7 +62,7 @@
     </section>
     <span class="art parent" aria-hidden="true"><img alt="" src="assets/profile.png"></span>
     <section id="manage" class="card" hidden>
-      <header><h1>Für Eltern</h1><button id="logout" class="pill">Abmelden</button></header>
+      <header><h1>Für Eltern</h1><button type="button" class="action" id="install-app" hidden>App installieren</button><button id="logout" class="pill">Abmelden</button></header>
       <div class="family-grid">
         <div class="children">
           <h2>Kinderprofile</h2>
@@ -80,5 +86,17 @@
       <small>Alle Profile bleiben in diesem Browser auf diesem Gerät.</small>
     </section>
   </main>
+  <dialog id="install-help" aria-labelledby="install-title">
+    <img src="assets/icon-192.png" alt="" width="72" height="72">
+    <h2 id="install-title">Entdeckerland installieren</h2>
+    <p id="install-apple">Öffne die Startseite in Safari. Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Aktiviere „Als Web-App öffnen“, falls angezeigt, und tippe auf „Hinzufügen“.</p>
+    <p id="install-browser">Öffne das Browsermenü (⋮ oder …) und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“. Falls der Eintrag fehlt, öffne die Startseite in Chrome oder Edge und prüfe, ob die App bereits installiert ist.</p>
+    <p>Profile und Sterne werden lokal gespeichert. Die installierte App kann einen eigenen Speicher haben.</p>
+    <form method="dialog">
+      <button type="button" id="install-now" hidden>Installieren</button>
+      <a href="index.html">Zur Startseite</a>
+      <button>Schliessen</button>
+    </form>
+  </dialog>
 </body>
 </html>

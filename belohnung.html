@@ -6,9 +6,18 @@
   <title>Belohnung · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/navigation.js" defer></script>
+  <link rel="stylesheet" href="css/wissen.css">
+  <script src="js/family.js" defer></script>
+  <script src="js/wissen-runde.js" defer></script>
+  <script src="js/wissen.js" defer></script>
+  <meta name="theme-color" content="#7134b3">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="css/geraete.css">
+  <script src="js/pwa.js" defer></script>
 </head>
 <body>
-  <main class="quiz reward" aria-label="Belohnung">
+  <main class="daily quiz reward" aria-label="Belohnung">
     <div class="land" aria-hidden="true">
       <i class="cloud one"></i><i class="cloud two"></i><i class="cloud three"></i>
       <i class="tree"></i><i class="tree right"></i>
@@ -35,7 +44,8 @@
     <span class="art cup" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span>
     <h1>Super gemacht!</h1>
     <p>Du hast das<br>Alltagsspiel erfolgreich<br>gespielt!</p>
-    <strong class="pill"><i class="star" aria-hidden="true"></i> + 10 Sterne</strong>
+    <strong class="pill"><i class="star" aria-hidden="true"></i> <span id="reward-text"></span></strong>
+    <a href="alltag.html" class="action again">Noch einmal</a>
     <a href="spielauswahl.html" class="action orange">Weiter ❯</a>
   </main>
 </body>

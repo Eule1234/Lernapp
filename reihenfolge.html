@@ -6,7 +6,16 @@
   <title>Reihenfolge · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/navigation.js" defer></script>
+  <link rel="stylesheet" href="css/wissen.css">
+  <script src="js/family.js" defer></script>
+  <script src="js/wissen-runde.js" defer></script>
+  <script src="js/wissen.js" defer></script>
   <script src="js/reihenfolge.js" defer></script>
+  <meta name="theme-color" content="#7134b3">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="css/geraete.css">
+  <script src="js/pwa.js" defer></script>
 </head>
 <body>
   <main class="order quiz" aria-label="Reihenfolge">
@@ -29,9 +38,11 @@
       <i class="flower" style="--x:95%;--size:4cqw"></i>
     </div>
     <a href="morgenroutine.html" class="round back" aria-label="Zurück">←</a>
+    <div class="pill daily-score" hidden><i class="star" aria-hidden="true"></i><b class="daily-stars" aria-label="Sterne">0</b></div>
+    <p class="pill daily-feedback" role="status" hidden></p>
     <button type="button" disabled class="round sound" aria-label="Vorlesen"></button>
     <header class="pill"><h1 id="order-title">Reihenfolge</h1><p id="order-instruction"></p></header>
-    <div class="answers" role="group" aria-label="Bilder in der Reihenfolge von links nach rechts"></div>
+    <div class="answers" role="group" aria-label="Bilder zur Auswahl"></div>
     <template data-order-task="morgen" data-title="Was machst du zuerst?" data-instruction="Schiebe die Bilder in die richtige Reihenfolge.">
       <button type="button" class="card" data-order="1" aria-pressed="false" disabled><img src="assets/03-Spielmotive/bett.png" alt="">Aufstehen</button>
       <button type="button" class="card" data-order="2" aria-pressed="false" disabled><img src="assets/03-Spielmotive/zahnbuerste-und-zahnpasta.png" alt="">Zähne putzen</button>
