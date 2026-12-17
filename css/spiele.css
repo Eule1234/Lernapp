@@ -182,3 +182,6 @@
 .routine .answers { inset:42% 2.5% 8% 27%;grid-template-columns:repeat(3,1fr);gap:1.5cqw }
 .routine button.card,.order button.card { grid-template-rows:76% 24%;padding:.7cqw;font-size:2.5cqw }
 .answers > button > img { height:100%;width:100% }
+
+.math-score { top: 3.5%; right: 6%; height: 8%; width: 12%; grid-template-columns: 1fr 1fr; padding: 0 .9cqw; font-size: 2.5cqw }
+.math-task:has(.math-actions:not([hidden])) .sum { font-size: 7.5cqw; top: 37% }

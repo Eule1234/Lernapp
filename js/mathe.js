@@ -58,22 +58,25 @@ function makeRound() {
   return shuffled([...plus, ...minus]);
 }
 
-let questions;
-let questionIndex;
+let childId;
+let round;
+let timer;
+const starCount = quiz.querySelector('#math-stars');
 
 function showProgress(solved) {
   progress.textContent = `${solved} / ${roundLength}`;
   track.style.setProperty('--value', `${solved / roundLength * 100}%`);
+  starCount.textContent = round.stars;
 }
 
 function showQuestion() {
-  const question = questions[questionIndex];
+  const question = round.questions[round.index];
   const nearbyNumbers = Array.from({ length: max + 1 }, (_, number) => number)
     .filter(number => number !== question.answer && Math.abs(number - question.answer) <= 3);
   const alternatives = shuffled(nearbyNumbers).slice(0, 2);
   const choices = shuffled([question.answer, ...alternatives]);
 
-  showProgress(questionIndex);
+  showProgress(round.index);
   sum.textContent = question.expression;
   feedback.textContent = '';
   thinkingFox.hidden = false;
@@ -86,67 +89,77 @@ function showQuestion() {
   });
 }
 
+function showError() {
+  for (const button of answerButtons) button.disabled = true;
+  feedback.textContent = 'Öffne Mathe bitte erneut über dein Profil.';
+}
+
 function startRound() {
-  questions = makeRound();
-  questionIndex = 0;
-  title.textContent = questionTitle;
-  roundActions.hidden = true;
-  answerGroup.hidden = false;
-  showQuestion();
+  clearTimeout(timer);
+  try {
+    const child = family.selected();
+    if (!child) return location.replace('profilauswahl.html');
+    childId = child.id;
+    round = mathProgress.start(childId, mode, level, makeRound);
+    title.textContent = questionTitle;
+    roundActions.hidden = true;
+    answerGroup.hidden = false;
+    showQuestion();
+  } catch {
+    showError();
+  }
 }
 
 function advanceRound() {
-  questionIndex += 1;
-  if (questionIndex < questions.length) {
-    showQuestion();
-    return;
-  }
-
-  feedback.textContent = '';
-  title.textContent = 'Super gemacht!';
-  sum.textContent = `${roundLength} / ${roundLength}`;
+  if (round.index < round.questions.length) return showQuestion();
+  feedback.textContent = 'Alle Aufgaben gelöst!';
+  title.textContent = round.stars + ' von ' + roundLength + ' direkt richtig';
+  sum.textContent = '+' + round.stars + (round.stars === 1 ? ' Stern' : ' Sterne');
   answerGroup.hidden = true;
   roundActions.hidden = false;
   replay.focus();
 }
 
-function replaceQuestion() {
-  const { operator } = questions[questionIndex];
-  const roundExpressions = new Set(questions.map(question => question.expression));
-  questions[questionIndex] = makeQuestions(operator).find(question => !roundExpressions.has(question.expression));
-  showQuestion();
+function replacementFor(question) {
+  const used = new Set(round.questions.map(item => item.expression));
+  return makeQuestions(question.operator).find(item => !used.has(item.expression));
 }
 
 function pauseAfterAnswer(showNextQuestion) {
-  for (const answerButton of answerButtons) {
-    answerButton.setAttribute('aria-disabled', 'true');
-  }
-  setTimeout(showNextQuestion, answerDelay);
+  for (const button of answerButtons) button.setAttribute('aria-disabled', 'true');
+  timer = setTimeout(showNextQuestion, answerDelay);
 }
 
-answerButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    if (button.hasAttribute('aria-disabled')) return;
-
-    if (Number(button.textContent) !== questions[questionIndex].answer) {
+function checkAnswer(button) {
+  if (button.disabled || button.hasAttribute('aria-disabled')) return;
+  const value = Number(button.textContent);
+  const question = round.questions[round.index];
+  const replace = level === 'schwer' && value !== question.answer;
+  try {
+    const result = mathProgress.answer(childId, round, value, replace ? replacementFor(question) : null);
+    round = result.round;
+    if (!result.correct) {
       button.classList.add('incorrect');
-      feedback.textContent = 'Schau genau. Versuch’s noch mal!';
-      if (level === 'schwer') pauseAfterAnswer(replaceQuestion);
+      button.setAttribute('aria-disabled', 'true');
+      feedback.textContent = replace ? 'Weiter mit einer neuen Aufgabe!' : 'Schau genau. Versuch’s noch mal!';
+      if (replace) pauseAfterAnswer(showQuestion);
       return;
     }
-
     button.classList.add('correct');
-    feedback.textContent = 'Richtig!';
-    showProgress(questionIndex + 1);
+    feedback.textContent = result.earned ? 'Richtig! +1 Stern' : 'Jetzt stimmt’s!';
+    showProgress(round.index);
     thinkingFox.hidden = true;
     cheeringFox.hidden = false;
     pauseAfterAnswer(advanceRound);
-  });
-});
+  } catch {
+    showError();
+  }
+}
 
-replay.addEventListener('click', () => {
+for (const button of answerButtons) button.onclick = () => checkAnswer(button);
+replay.onclick = () => {
   startRound();
   title.focus();
-});
-
-startRound();
+};
+window.addEventListener('pagehide', () => clearTimeout(timer));
+window.addEventListener('pageshow', startRound);

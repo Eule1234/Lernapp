@@ -142,6 +142,51 @@ function readingReport(child) {
   return report;
 }
 
+function mathReport(child) {
+  const report = document.createElement('div');
+  report.className = 'math-report';
+  const modes = {plus: 'Plus', minus: 'Minus', gemischt: 'Gemischt'};
+  const games = Object.values(child.math || {}).filter(game =>
+    game.last || game.active?.revision);
+  if (!games.length) {
+    report.textContent = 'Mathe · Noch nicht gespielt';
+    return report;
+  }
+
+  for (const game of games) {
+    const heading = document.createElement('strong');
+    heading.textContent = 'Mathe · ' + modes[game.mode] + ' · ' + game.level;
+    report.append(heading);
+    if (game.active?.revision) {
+      const active = game.active;
+      const text = 'Laufende Runde: ' + active.index + ' von ' + active.questions.length + ' gelöst';
+      appendMathResult(report, text, active.mistakes);
+    }
+    if (game.last) {
+      const last = game.last;
+      const text = 'Letzte Runde: ' + last.stars + ' von ' + last.total + ' direkt richtig';
+      appendMathResult(report, text, last.mistakes);
+    }
+  }
+  return report;
+}
+
+function appendMathResult(report, text, mistakes) {
+  const score = document.createElement('p');
+  score.textContent = text;
+  report.append(score);
+  if (!mistakes.length) return;
+  const practice = document.createElement('b');
+  practice.textContent = 'Noch üben';
+  report.append(practice);
+  for (const mistake of mistakes) {
+    const line = document.createElement('p');
+    const solution = mistake.expression.replace('?', String(mistake.solution));
+    line.textContent = solution + ' · gewählt: ' + mistake.choices.join(', ');
+    report.append(line);
+  }
+}
+
 function renderChildren() {
   const list = document.querySelector('#children');
   list.replaceChildren();
@@ -157,7 +202,7 @@ function renderChildren() {
     const total = document.createElement('p');
     total.className = 'star-total';
     total.textContent = '★ ' + stars + (stars === 1 ? ' Stern' : ' Sterne') + ' insgesamt';
-    panel.append(summary, total, readingReport(child));
+    panel.append(summary, total, readingReport(child), mathReport(child));
     row.append(panel);
     list.append(row);
   }
