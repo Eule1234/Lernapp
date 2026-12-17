@@ -1,3 +1,19 @@
+/* Nur Listen, Dialoge und die mobile Elternansicht scrollen innerhalb der App. */
+html, body {
+  height:100%;
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+body {
+  height:100dvh;
+  min-height:0;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+}
+main { max-width:100%; max-height:100% }
+@media (orientation:portrait) and (max-width:760px) {
+  main.pin { height:100%; min-height:0; overflow:auto }
+}
+
 #install-help {
   color:var(--ink); width:min(92vw,29rem); padding:1.4rem;
   background:#fff6e8; border:3px solid white; border-radius:2rem;
@@ -20,7 +36,7 @@
 
 /* Das Spielfeld wächst auf Tablets bis zum Verhältnis 4:3. */
 @media (orientation:landscape) and (max-aspect-ratio:192/100) {
-  main { aspect-ratio:auto; height:min(100dvh,75vw); border-radius:0 }
+  main { aspect-ratio:auto; height:min(100%,75vw); border-radius:0 }
   .home .peek { top:auto; bottom:calc(36% - 5.4cqw) }
   .home .wood { align-content:center; gap:.7cqw; padding-block:1cqw 3cqw }
   .home nav a { font-size:2cqw }
