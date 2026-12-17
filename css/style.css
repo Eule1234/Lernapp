@@ -1,0 +1,83 @@
+/* Statische Vorschau – alle Ausschnitte stammen aus den drei Designvorlagen. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #d6e7ff;
+  color: #321551;
+  font: bold 1rem system-ui, sans-serif;
+}
+
+.start {
+  width: min(98vw, 185dvh);
+  aspect-ratio: 710 / 369;
+  display: grid;
+  grid-template-columns: 109fr 601fr;
+  border-radius: 3% / 6%;
+  overflow: hidden;
+  box-shadow: 0 .6vw 1.6vw #39287038;
+}
+
+/* Die Menüleiste und die Illustration teilen sich die erste Bildtafel. */
+nav, section, button {
+  background-image: url("../assets/lernen.jpg");
+  background-repeat: no-repeat;
+}
+
+nav {
+  display: grid;
+  grid-template-rows: 30% 23% 22% 25%;
+  background-size: 1328.44% 294.31%;
+  background-position: .598% 1.116%;
+}
+
+section {
+  position: relative;
+  background-size: 240.932% 294.31%;
+  background-position: 13.813% 1.116%;
+}
+
+button:disabled {
+  padding: 0;
+  border: none;
+  opacity: 1;
+  background: transparent;
+}
+
+section button {
+  position: absolute;
+  left: 36.44%;
+  top: 84.28%;
+  width: 25.3%;
+  height: 12.2%;
+  border-radius: 100px;
+  background: url("../assets/lernen.jpg") 25.926% 30.644% / 952.63% 2413.33% no-repeat;
+}
+
+/* Die übrigen Vorlagen werden getrennt von der Startseite gezeigt. */
+.gallery {
+  width: min(96vw, 1050px);
+  padding-block: 2rem;
+}
+
+figure { margin: 0 0 2rem }
+figcaption { padding: .6rem 0 }
+.frame {
+  overflow: hidden;
+  aspect-ratio: var(--w) / var(--h);
+  border-radius: 3% / 6%;
+}
+.frame img {
+  display: block;
+  width: calc(100% * var(--sheet) / var(--w));
+  margin-left: calc(-100% * var(--x) / var(--w));
+  margin-top: calc(-100% * var(--y) / var(--w));
+}
+.motifs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 1rem;
+}
+.motifs img { width: 100% }
