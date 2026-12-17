@@ -1,6 +1,8 @@
 const game = document.querySelector('.read-task');
 const answers = game.querySelector('.answers');
-const picture = document.querySelector('#object');
+const frame = game.querySelector('.picture-frame');
+let preloaded;
+let generation = 0;
 const feedback = document.querySelector('#hint');
 const resultScreen = document.querySelector('#reading-result');
 const sound = game.querySelector('.sound');
@@ -16,6 +18,10 @@ function showError() {
 
 function begin() {
   clearTimeout(timer);
+  preloaded = null;
+  answers.replaceChildren();
+  frame.replaceChildren();
+  feedback.textContent = '';
   try {
     const child = family.selected();
     if (!child) {
@@ -32,28 +38,67 @@ function begin() {
   }
 }
 
-function showPicture(key) {
+// Die Grafik ausserhalb der sichtbaren Karte vorbereiten. So wechselt auch
+// der Ausschnitt der Bildtafel erst zusammen mit den neuen Antwortwörtern.
+async function preparePicture(key, retry = false) {
+  const image = new Image();
   const tile = reading.tiles.indexOf(key);
-  picture.classList.toggle('tile', tile >= 0);
-  picture.alt = reading.words[key];
-  if (tile < 0) {
-    picture.src = 'assets/03-Spielmotive/' + key + '.png';
-    return;
+  const file = tile < 0 ? key : 'alltagsbilder';
+  image.id = 'object';
+  image.alt = reading.words[key];
+  if (tile >= 0) {
+    image.className = 'tile';
+    image.style.setProperty('--column', tile % 4);
+    image.style.setProperty('--row', Math.floor(tile / 4));
   }
-  picture.style.setProperty('--column', tile % 4);
-  picture.style.setProperty('--row', Math.floor(tile / 4));
-  picture.src = 'assets/03-Spielmotive/alltagsbilder.png';
+  image.src = 'assets/03-Spielmotive/' + file + '.png' + (retry ? '?retry=' + Date.now() : '');
+  try {
+    await image.decode();
+    return image;
+  } catch {
+    return null;
+  }
 }
 
-function drawQuestion() {
-  changing = false;
+async function drawQuestion(retry = false) {
+  const request = ++generation;
+  changing = true;
+  sound.disabled = true;
   const question = round.questions[round.index];
+  const pending = preloaded || preparePicture(question.key, retry);
+  preloaded = null;
+  const loading = setTimeout(() => {
+    if (request === generation) feedback.textContent = 'Bild lädt …';
+  }, 250);
+  const picture = await pending;
+  clearTimeout(loading);
+  if (request !== generation) return;
+  if (!picture) {
+    answers.replaceChildren();
+    frame.replaceChildren();
+    const reload = document.createElement('button');
+    reload.type = 'button';
+    reload.className = 'action retry';
+    reload.textContent = 'Bild neu laden';
+    reload.onclick = () => {
+      reload.disabled = true;
+      drawQuestion(true);
+    };
+    frame.append(reload);
+    feedback.textContent = 'Das Bild fehlt.';
+    return;
+  }
+
+  frame.replaceChildren(picture);
+  const next = round.questions[round.index + 1];
+  if (next) preloaded = preparePicture(next.key);
+  changing = false;
+  sound.disabled = false;
   const number = round.index + 1;
   game.querySelector('.progress b').textContent = number + ' / ' + round.questions.length;
   game.querySelector('.track').style.setProperty('--value', number / round.questions.length * 100 + '%');
   game.querySelector('#score').textContent = round.stars;
   feedback.textContent = question.wrong.length ? 'Versuch es noch einmal!' : '';
-  showPicture(question.key);
   answers.replaceChildren();
   for (const key of question.options) {
     const button = document.createElement('button');
@@ -68,7 +113,7 @@ function drawQuestion() {
 }
 
 function checkAnswer(key, button) {
-  if (changing || button.disabled || !picture.naturalWidth) return;
+  if (changing || button.disabled) return;
   window.speechSynthesis?.cancel();
   try {
     const result = reading.answer(childId, round, key);
@@ -80,6 +125,7 @@ function checkAnswer(key, button) {
       return;
     }
     changing = true;
+    sound.disabled = true;
     button.classList.add('right');
     for (const answer of answers.children) answer.disabled = true;
     feedback.textContent = result.earned ? 'Richtig! +1 Stern' : 'Jetzt stimmt’s!';
@@ -114,10 +160,12 @@ sound.onclick = () => {
   speechSynthesis.cancel();
   speechSynthesis.speak(voice);
 };
-picture.onerror = () => { feedback.textContent = 'Bild fehlt. Bitte lade die Seite neu.'; };
+
 document.querySelector('#again').onclick = begin;
 window.addEventListener('pageshow', begin);
 window.addEventListener('pagehide', () => {
+  generation++;
+  preloaded = null;
   clearTimeout(timer);
   window.speechSynthesis?.cancel();
 });
