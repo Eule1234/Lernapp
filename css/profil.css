@@ -1,0 +1,96 @@
+.motif-portrait {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(#fff, #bde6ff);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 .35cqw white, 0 .6cqw .55cqw #72578944;
+}
+.motif-portrait img { width: 84%; height: auto }
+#cards .motif-portrait { width: 74% }
+#change-picture { width: 100%; cursor: pointer }
+#change-picture > :first-child {
+  width: 68%;
+  margin: auto;
+  border: .5cqw solid #a7daff;
+}
+#change-picture .action {
+  width: 72%;
+  margin: -.6cqw auto .95cqw;
+  padding: .8cqw;
+  position: relative;
+  font-size: 2.15cqw;
+}
+.profile .identity { top: 21% }
+.profile .awards { bottom: 5% }
+.badges figure:not(.earned) { filter: grayscale(1); opacity: .56 }
+.earned figcaption::before { content: "✓ "; color: #26743d }
+#reward-hint { margin: 1.2cqw auto 0; font-size: 1.7cqw }
+main #pictures {
+  position: fixed;
+  margin: auto;
+  width: 89cqw;
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 1.4cqw 2cqw;
+  color: var(--ink);
+  border: .4cqw solid white;
+  border-radius: 4cqw;
+  background: linear-gradient(#e1f4ff, #fff9ed);
+  box-shadow: 0 1cqw 3cqw #28175255;
+}
+#pictures::backdrop { background: #25184c88 }
+#pictures button:enabled { cursor: pointer; touch-action: manipulation }
+#pictures .close {
+  position: absolute;
+  top: 1.3cqw;
+  right: 1.5cqw;
+  width: 5cqw;
+  height: 5cqw;
+  font-size: 3.8cqw;
+}
+#choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25cqw;
+  margin: 1.6cqw 0 1.2cqw;
+}
+#choices .card {
+  grid-template-rows: 8.3cqw 2.6cqw 3.2cqw;
+  width: 18.6%;
+  padding: .35cqw .25cqw;
+  font-size: 2cqw;
+  border-radius: 2.4cqw;
+}
+#choices span { width: 8cqw }
+#choices small { font-size: 1.4cqw; font-weight: bold }
+#choices button:disabled { background: #ece9f5; color: #55476b }
+#choices button:disabled span { filter: grayscale(1); opacity: .55 }
+#choices [aria-pressed=true] { outline: .5cqw solid #7e40c9; background: #eee1ff }
+#choices [aria-pressed=true] small::before { content: "✓ " }
+#pictures button:focus-visible, #change-picture:focus-visible {
+  outline: .35cqw dashed #441469;
+  outline-offset: .55cqw;
+}
+#save-picture { margin: .6cqw auto .4cqw; padding: .6cqw 4cqw }
+#picture-status { font-size: 2cqw }
+@media (orientation: portrait) {
+  #choices { gap: 2cqw }
+  #choices .card { width: 31%; grid-template-rows: 16cqw 5cqw 10cqw; font-size: 3.5cqw }
+  #choices span { width: 15cqw }
+  #choices small, #picture-status { font-size: 3cqw }
+  #pictures h2, #save-picture { font-size: 4.5cqw }
+  #pictures .close { width: 8cqw; height: 8cqw; font-size: 6cqw }
+  #save-picture { padding: 2cqw 5cqw }
+}
+.art.animal {
+  --zoom: 200%;
+  --left: 0%;
+  --top: 0%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 .3cqw white, 0 .4cqw .4cqw #72578944;
+}
+.animal.loewe, .animal.baer { --left: -100% }
+.animal.panda, .animal.baer { --top: -100% }

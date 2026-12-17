@@ -40,6 +40,18 @@ window.addEventListener('pageshow', () => {
   document.querySelectorAll('[data-name], .identity h2').forEach(label => {
     label.textContent = child?.name || 'Entdecker/in';
   });
-  const portrait = document.querySelector('.identity .art');
-  if (portrait && child) portrait.className = 'art ' + child.avatar;
+  if (document.querySelector('.menu')) {
+    for (const link of document.querySelectorAll('.subjects a')) {
+      const subject = portraits.subjects.find(key => link.classList.contains(key));
+      link.onclick = () => {
+        try {
+          portraits.discover(child.id, subject);
+        } catch {
+          // Bei einem Profilwechsel im zweiten Tab keine fremden Erfolge speichern.
+          location.replace('profilauswahl.html');
+          return false;
+        }
+      };
+    }
+  }
 });

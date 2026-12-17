@@ -9,6 +9,13 @@ const family = (() => {
     if (data && (!Array.isArray(data.children) || !data.hash || !data.salt)) {
       throw new Error('Ungültige Kontodaten');
     }
+    // Die früher gewählte Sonne wird durch das neue Tierbild ersetzt.
+    for (const child of data?.children || []) {
+      if (child.avatar === 'sonne') {
+        child.avatar = 'hase';
+        child.chosePortrait = true;
+      }
+    }
     return data;
   }
 
@@ -66,5 +73,16 @@ const family = (() => {
     localStorage.setItem(selectionKey, id);
   }
 
-  return {read, create, verify, addChild, select, selected, today};
+  function updateSelected(id, change) {
+    const account = read();
+    const child = account?.children.find(item => item.id === id);
+    if (!child || localStorage.getItem(selectionKey) !== id) {
+      throw new Error('Das aktive Profil hat sich geändert');
+    }
+    change(child);
+    localStorage.setItem(accountKey, JSON.stringify(account));
+    return child;
+  }
+
+  return {read, create, verify, addChild, select, selected, today, updateSelected};
 })();

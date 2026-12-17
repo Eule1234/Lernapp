@@ -25,7 +25,7 @@ function render() {
     next.hidden = start + 2 >= children.length;
     for (const child of children.slice(start, start + 2)) {
       const card = document.querySelector('#child-card').content.cloneNode(true);
-      card.querySelector('.art').classList.add(child.avatar);
+      portraits.paint(card.querySelector('.art'), child.avatar);
       card.querySelector('h2').textContent = child.name;
       const link = card.querySelector('a');
       link.setAttribute('aria-label', child.name + ' auswählen');

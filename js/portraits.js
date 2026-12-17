@@ -1,0 +1,68 @@
+// Ein Besuch zählt pro Kind und Fach nur einmal. Es gibt dafür keine Spielpunkte.
+const portraits = (() => {
+  const subjects = ['math', 'book', 'logic', 'world'];
+  const choices = [
+    { id: 'fox', label: 'Fuchs' },
+    { id: 'owl', label: 'Eule' },
+    { id: 'hase', label: 'Hase', goal: 'Wähle dein erstes Bild' },
+    { id: 'kuh', label: 'Kuh', goal: 'Besuche 1 Fach', required: 1 },
+    { id: 'clownfisch', label: 'Clownfisch', goal: 'Besuche 2 Fächer', required: 2 },
+    { id: 'panda', label: 'Panda', goal: 'Besuche 3 Fächer', required: 3 },
+    { id: 'elefant', label: 'Elefant', goal: 'Besuche alle 4 Fächer', required: 4 },
+    { id: 'baer', label: 'Bär', goal: 'Löse 1 Aufgabe', solved: 1 },
+    { id: 'loewe', label: 'Löwe', goal: 'Löse 5 Aufgaben', solved: 5 }
+  ];
+
+  function discoveries(child) {
+    return subjects.filter(subject => child.discovered?.includes(subject));
+  }
+
+  function available(child, id) {
+    const choice = choices.find(item => item.id === id);
+    if (!choice) return false;
+    if (id === 'hase') return Boolean(child.chosePortrait);
+    if (choice.solved) return new Set(child.solvedTasks || []).size >= choice.solved;
+    return discoveries(child).length >= (choice.required || 0);
+  }
+
+  function paint(element, id) {
+    const img = element.querySelector('img');
+    if (['hase', 'panda', 'baer', 'loewe'].includes(id)) {
+      element.className = 'art animal ' + id;
+      img.src = 'assets/tiere.png';
+      return;
+    }
+    const original = id === 'fox' || id === 'owl';
+    element.className = original ? 'art ' + id : 'motif-portrait';
+    img.src = original ? 'assets/profile.png' : 'assets/03-Spielmotive/' + id + '.png';
+  }
+
+  function choose(childId, id) {
+    return family.updateSelected(childId, child => {
+      if (!available(child, id)) throw new Error('Profilbild gesperrt');
+      child.avatar = id;
+      child.chosePortrait = true;
+    });
+  }
+
+  function discover(childId, subject) {
+    if (!subjects.includes(subject)) return;
+    family.updateSelected(childId, child => {
+      const visited = discoveries(child);
+      if (visited.includes(subject)) return;
+      child.discovered = [...visited, subject];
+    });
+  }
+
+  // Nur von der späteren Aufgabenprüfung nach einer richtigen Lösung aufrufen.
+  function recordSolvedTask(childId, taskId) {
+    if (typeof taskId !== 'string' || !taskId.trim()) throw new Error('Aufgaben-ID fehlt');
+    return family.updateSelected(childId, child => {
+      const solved = new Set(child.solvedTasks || []);
+      solved.add(taskId.trim());
+      child.solvedTasks = [...solved];
+    });
+  }
+
+  return { recordSolvedTask, choices, subjects, discoveries, available, paint, choose, discover };
+})();

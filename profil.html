@@ -7,7 +7,10 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/familie.css">
   <script src="js/family.js" defer></script>
+  <link rel="stylesheet" href="css/profil.css">
+  <script src="js/portraits.js" defer></script>
   <script src="js/navigation.js" defer></script>
+  <script src="js/profil.js" defer></script>
 </head>
 <body>
   <main class="profile" aria-label="Mein Profil">
@@ -32,13 +35,34 @@
     <a href="index.html" class="round back" aria-label="Zurück">←</a>
     <h1 class="pill">Mein Profil</h1>
     <a href="eltern.html?von=profil" class="round settings" aria-label="Einstellungen">⚙︎</a>
-    <section class="identity"><span class="art fox" aria-hidden="true"><img alt="" src="assets/profile.png"></span><h2></h2><p><i class="star" aria-hidden="true"></i> 0 Sterne</p></section>
-    <section class="awards"><h2>Meine Erfolge</h2><div class="badges">
-      <figure><span class="art medal" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span><figcaption>Top<br>Mathe</figcaption></figure>
-      <figure><span class="art reader" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span><figcaption>Lese-Profi</figcaption></figure>
-      <figure><span class="art riddle" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span><figcaption>Rätsel-<br>Meister</figcaption></figure>
-      <figure><span class="art award" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span><figcaption>Wissen-<br>Entdecker</figcaption></figure>
-    </div><footer id="fortschritt" tabindex="-1">Mein Fortschritt<br><div class="track" style="--value:0%"></div> 0 %</footer></section>
+    <section class="identity">
+      <button type="button" id="change-picture" aria-haspopup="dialog">
+        <span class="art fox" aria-hidden="true"><img alt="" src="assets/profile.png"></span>
+        <span class="action">Bild ändern</span>
+      </button>
+      <h2></h2>
+    </section>
+    <section class="awards">
+      <h2>Meine Entdeckungen</h2>
+      <div class="badges">
+        <figure data-subject="math"><span class="art medal" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span><figcaption>Mathe</figcaption></figure>
+        <figure data-subject="book"><span class="art reader" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span><figcaption>Lesen</figcaption></figure>
+        <figure data-subject="logic"><span class="art riddle" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span><figcaption>Logik</figcaption></figure>
+        <figure data-subject="world"><span class="art award" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span><figcaption>Wissen</figcaption></figure>
+      </div>
+      <footer id="fortschritt" tabindex="-1">
+        Entdeckerfortschritt
+        <div><div class="track" style="--value:0%"></div> <span id="count"></span></div>
+      </footer>
+      <p id="reward-hint" role="status"></p>
+    </section>
+    <dialog id="pictures" aria-labelledby="picture-heading">
+      <h2 id="picture-heading">Wähle dein Profilbild</h2>
+      <button type="button" class="pill close" aria-label="Schliessen">×</button>
+      <div id="choices"></div>
+      <p role="status" id="picture-status"></p>
+      <button type="button" class="action" id="save-picture">Speichern</button>
+    </dialog>
     <a class="pill change" href="profilauswahl.html">Profil wechseln</a>
   </main>
 </body>
