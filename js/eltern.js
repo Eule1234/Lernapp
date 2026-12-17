@@ -122,6 +122,26 @@ restart.onclick = () => {
   }
 };
 
+function readingReport(child) {
+  const stats = child.reading;
+  const report = document.createElement('div');
+  report.className = 'reading-report';
+  const title = document.createElement('strong');
+  const detail = document.createElement('p');
+  const last = stats?.last;
+  title.textContent = 'Lesen · ' + (last ? last.stars + ' von ' + last.total + ' direkt richtig' : 'Noch keine fertige Runde');
+  if (last) {
+    detail.textContent = last.practice.length
+      ? 'Noch üben: ' + last.practice.join(', ')
+      : 'Alle Wörter auf Anhieb erkannt!';
+  }
+  if (stats?.active) {
+    detail.textContent += ' Laufende Runde: ' + stats.active.index + ' von ' + stats.active.questions.length + ' gelöst.';
+  }
+  report.append(title, detail);
+  return report;
+}
+
 function renderChildren() {
   const list = document.querySelector('#children');
   list.replaceChildren();
@@ -130,7 +150,15 @@ function renderChildren() {
   for (const child of children) {
     const row = document.createElement('li');
     const birth = child.birthday.split('-').reverse().join('.');
-    row.textContent = child.name + ' · ' + birth;
+    const panel = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = child.name + ' · ' + birth;
+    const stars = child.stars || 0;
+    const total = document.createElement('p');
+    total.className = 'star-total';
+    total.textContent = '★ ' + stars + (stars === 1 ? ' Stern' : ' Sterne') + ' insgesamt';
+    panel.append(summary, total, readingReport(child));
+    row.append(panel);
     list.append(row);
   }
 }

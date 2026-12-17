@@ -82,8 +82,40 @@ main .profile-link { max-width:18% }
   #new-child .art { width:13cqw }
   #manage .action, #manage button, .pin input { padding:2cqw; font-size:4cqw }
   #feedback { font-size:3.6cqw }
-  #children { max-height:22cqw; flex:auto }
+  #children { max-height:45cqw; flex:auto }
 }
 
 #access[hidden] + .parent { display:none }
 #feedback { padding-top:.55cqw }
+
+.reading-report { background:#fff9ed; border-radius:1cqw; padding:.7cqw; margin-top:.4cqw; font-size:.89em }
+.reading-report p { font-size:1em; font-weight:500; line-height:1.3 }
+.reading-report p:empty { display:none }
+
+#children summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6em;
+  padding: .6em .8em;
+  border-radius: 1em;
+  text-align: left;
+  background: #fffaf0;
+  cursor: pointer;
+  list-style: none;
+  touch-action: manipulation;
+}
+#children summary::-webkit-details-marker { display: none }
+#children summary::after {
+  content: "";
+  flex: none;
+  width: .48em;
+  height: .48em;
+  border: solid var(--purple);
+  border-width: 0 .16em .16em 0;
+  transform: rotate(45deg);
+}
+#children details[open] summary { background: #f0e4ff }
+#children details[open] summary::after { transform: rotate(225deg) }
+#children summary:focus-visible { outline-offset: -.2em }
+#children .star-total { color: #80420c; font-size: .95em; margin-top: .45em }

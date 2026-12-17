@@ -6,6 +6,8 @@ let selection;
 
 function renderProfile(child) {
   currentChild = child;
+  const stars = child.stars || 0;
+  document.querySelector('#total-stars').textContent = stars + (stars === 1 ? ' Stern' : ' Sterne');
   portraits.paint(document.querySelector('#change-picture span'), child.avatar);
   const found = portraits.discoveries(child);
   document.querySelectorAll('[data-subject]').forEach(badge => {

@@ -1,0 +1,79 @@
+// Jede Leserunde enthält zehn verschiedene Motive. Nur der erste Versuch zählt für Sterne.
+const reading = (() => {
+  const words = {
+    apfel: 'Apfel', auto: 'Auto', ball: 'Ball', bett: 'Bett', buch: 'Buch',
+    kuh: 'Kuh', sonne: 'Sonne', pfote: 'Pfote', 't-shirt': 'T-Shirt', globus: 'Globus',
+    elefant: 'Elefant', clownfisch: 'Clownfisch', labyrinth: 'Labyrinth',
+    schnuerschuhe: 'Schuhe', puzzleteile: 'Puzzle'
+  };
+
+  function shuffle(items) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function createRound(child) {
+    const birthday = new Date(child.birthday + 'T00:00:00');
+    birthday.setFullYear(birthday.getFullYear() + 6);
+    const pool = Object.keys(words).filter(key => birthday <= new Date() || words[key].length <= 6);
+    const questions = shuffle(pool).slice(0, 10).map(key => {
+      const others = shuffle(pool.filter(item => item !== key)).slice(0, 2);
+      return {key, options: shuffle([key, ...others]), wrong: []};
+    });
+    return {id: crypto.randomUUID(), questions, index: 0, stars: 0};
+  }
+
+  function start(childId) {
+    return family.updateSelected(childId, child => {
+      child.reading ??= {rounds: 0};
+      child.reading.active ??= createRound(child);
+    }).reading.active;
+  }
+
+  function answer(childId, current, choice) {
+    let result;
+    family.updateSelected(childId, child => {
+      const stats = child.reading;
+      const round = stats?.active;
+      if (!round || round.id !== current.id || round.index !== current.index) {
+        throw new Error('Runde wurde bereits fortgesetzt.');
+      }
+      const question = round.questions[round.index];
+      if (!question.options.includes(choice) || question.wrong.includes(choice)) {
+        throw new Error('Ungültige Auswahl.');
+      }
+      const correct = choice === question.key;
+      const earned = correct && !question.wrong.length;
+      result = {correct, earned, round};
+      if (!correct) {
+        question.wrong.push(choice);
+        return;
+      }
+
+      const task = 'lesen:' + question.key;
+      child.solvedTasks ??= [];
+      if (!child.solvedTasks.includes(task)) child.solvedTasks.push(task);
+      if (earned) round.stars++;
+      round.index++;
+      if (round.index < round.questions.length) return;
+
+      // Abschluss und Gutschrift zusammen speichern, damit Neuladen keine Sterne verdoppelt.
+      stats.last = {
+        stars: round.stars,
+        total: round.questions.length,
+        practice: round.questions.filter(q => q.wrong.length).map(q => words[q.key])
+      };
+      stats.rounds++;
+      child.stars = (child.stars || 0) + round.stars;
+      delete stats.active;
+      result.summary = stats.last;
+    });
+    return result;
+  }
+
+  return {words, start, answer};
+})();

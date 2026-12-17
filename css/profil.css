@@ -94,3 +94,6 @@ main #pictures {
 }
 .animal.loewe, .animal.baer { --left: -100% }
 .animal.panda, .animal.baer { --top: -100% }
+
+.progress-title { display:flex; justify-content:space-around; align-items:center; gap:1cqw }
+.progress-title span { white-space:nowrap; color:#783d11 }

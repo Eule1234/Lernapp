@@ -1,0 +1,48 @@
+[hidden] { display:none !important }
+.read-task .answers {
+  inset: 34% 58% 9% 5%;
+  grid-template-rows: repeat(3,1fr);
+  gap: 1.6cqw;
+}
+.read-task .answers button {
+  position: relative;
+  font-size: 3.65cqw;
+  color: #582038;
+  touch-action: manipulation;
+}
+.read-task button:enabled, #again { cursor:pointer }
+.read-task button:focus-visible, #again:focus-visible { outline:.45cqw solid var(--purple) }
+.read-task .answers .miss { background:#ffe1d7; color:#994539 }
+.read-task .answers .right { background:#c3f691; color:#28571a }
+.miss::after, .right::after { position:absolute; right:6%; font-size:3cqw }
+.miss::after { content:"×" }
+.right::after { content:"✓" }
+.read-task .object { inset:33% 5% 9% auto; width:32%; height:auto; grid-template-rows:100% }
+#object { width:95%; height:95% }
+.read-task .happy { left:42.5%; width:20%; transform:scaleX(-1) }
+.read-task .question { left:20%;width:60%;font-size:2.8cqw }
+.read-task .track::before { background:linear-gradient(#60ccff,#3381f2) }
+.read-task .round { display:grid }
+.round[hidden] { display:none !important }
+.score { top:4%; left:70%; font-size:2.7cqw; display:flex; gap:.8cqw; align-items:center }
+#hint { top:38%; left:43%; width:19%; font-size:2.18cqw; line-height:1.16 }
+#reading-result header { inset:23% 3% auto 51%; width:auto }
+#reading-result h1 { font-size:4cqw; outline:none }
+#reading-result .cup { width:17%; left:32%; top:8% }
+#reading-result p { margin:1.6cqw auto; font-size:2.2cqw }
+#reading-result strong { font-size:3.9cqw; display:block }
+#reading-result .action { top:70%; width:25%; height:14%; font-size:2.6cqw }
+#reading-result #again { left:40% }
+#reading-result a.action { left:68% }
+@media (orientation: portrait) {
+  main.read-task { aspect-ratio: 1 / 1.18 }
+  .read-task .round { width:12%; font-size:8cqw }
+  .read-task .question { left:4%; width:92%; font-size:4.6cqw }
+  .read-task .progress { width:38%; left:23%; font-size:4cqw }
+  .read-task .score { font-size:5cqw; top:5%; left:65% }
+  .read-task .answers { inset:34% 52% 29% 3%; gap:3cqw }
+  .read-task .answers button { font-size:5.3cqw }
+  .read-task .object { inset:34% 3% 29% auto; width:45% }
+  .read-task .happy { left:12%; width:29% }
+  #hint { top:79%; left:44%; width:50%; font-size:4.9cqw }
+}

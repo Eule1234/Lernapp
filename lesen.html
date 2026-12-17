@@ -6,6 +6,10 @@
   <title>Lesen · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/navigation.js" defer></script>
+  <link rel="stylesheet" href="css/lesen.css">
+  <script src="js/family.js" defer></script>
+  <script src="js/leserunde.js" defer></script>
+  <script src="js/lesen.js" defer></script>
 </head>
 <body>
   <main class="quiz read-task" aria-label="Lesen">
@@ -28,17 +32,32 @@
       <i class="flower" style="--x:95%;--size:4cqw"></i>
     </div>
     <a href="spielauswahl.html" class="round back" aria-label="Zurück">←</a>
-    <div class="pill progress"><i class="star" aria-hidden="true"></i><div class="track" style="--value:20%"></div><b>2 / 10</b></div>
-    <button type="button" disabled class="round sound" aria-label="Vorlesen"></button>
-    <h1 class="pill question">Finde das passende Wort zum Bild!</h1>
-    <span class="art happy" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span>
-    <div class="card"><img src="assets/03-Spielmotive/apfel.png" alt=""></div>
-    <div class="answers">
-      <button type="button" disabled class="card">Apfel</button>
-      <button type="button" disabled class="card">Auto</button>
-      <button type="button" disabled class="card">Ball</button>
+    <div class="pill progress">
+      <i class="star" aria-hidden="true"></i>
+      <div class="track"></div><b></b>
     </div>
-    <a class="pill preview" href="erfolg.html">Vorschau ❯</a>
+    <div class="score"><i class="star" aria-hidden="true"></i><b id="score" aria-label="Sterne"></b></div>
+    <button type="button" class="round sound" aria-label="Aufgabe und Wörter vorlesen"></button>
+    <h1 class="pill question">Welches Wort passt zum Bild?</h1>
+    <div class="answers" aria-label="Wörter"></div>
+    <div class="card object"><img id="object" alt=""></div>
+    <span class="art happy" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span>
+    <p id="hint" role="status"></p>
+  </main>
+  <main id="reading-result" class="quiz win" aria-label="Lesen – Ergebnis" hidden>
+    <div class="land" aria-hidden="true">
+      <i class="cloud one"></i><i class="cloud two"></i>
+      <i class="hill far"></i><i class="hill"></i>
+    </div>
+    <span class="art cheer" aria-hidden="true"><img alt="" src="assets/alltag.jpg"></span>
+    <span class="art cup" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span>
+    <header>
+      <h1 tabindex="-1"></h1>
+      <p id="first-try"></p>
+      <strong><i class="star" aria-hidden="true"></i> <span id="reward"></span></strong>
+    </header>
+    <button type="button" class="action" id="again">Noch einmal</button>
+    <a class="action orange" href="spielauswahl.html">Weiter ❯</a>
   </main>
 </body>
 </html>
