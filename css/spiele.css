@@ -9,8 +9,8 @@
 .math-menu .math-levels small { font-size:2.5cqw }
 .logic-menu header { left:22%;width:56% }
 .logic-menu .subjects {
-  inset:31% 19% 20%;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  inset:31% 5% 16%;
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:2.4cqw;
 }
 .logic-menu .subjects a { grid-template-rows:55% 25% 20%;padding:.8cqw 1cqw }

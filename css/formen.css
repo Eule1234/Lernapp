@@ -1,0 +1,11 @@
+.shape-game #question { inset:3% 13% auto 24%; height:13%; font-size:3.2cqw }
+.shape-grid { inset:21% 9% 18% 17%; display:grid; grid-template-columns:46% 49%; gap:5% }
+#model { grid-template-rows:100%; min-height:0 }
+.shape-grid svg { width:85%;height:85%;min-height:0;pointer-events:none }
+#choices { display:grid; grid-template-rows:repeat(3,minmax(0,1fr)); gap:1.5cqw; min-height:0 }
+#choices button { grid-template-rows:100%; border-radius:2.5cqw; font-size:3cqw; min-height:0 }
+#choices button.right { background:#b3f4a3; border-color:#238444 }
+#choices button.miss { background:#ffd4d4; border-color:#be3456 }
+.shape-game [role=status] { inset:auto 18% 3%;height:10% }
+.shape-game #done { inset:35% 25%;font-size:3cqw }
+.shape-game [hidden] { display:none }

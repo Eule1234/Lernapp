@@ -1,5 +1,6 @@
 const version = 'entdeckerland-v14';
 const files = [
+  "formen.html", "css/formen.css", "js/formen.js",
   "js/vorlesen.js",
   "assets/sterntiere.webp",
   "css/fuchs.css",

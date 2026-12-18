@@ -8,7 +8,8 @@ window.addEventListener('pageshow', () => {
     math: math.length > 0,
     book: child.reading?.active,
     world: child.knowledge?.active,
-    logic: games.order || games.odd,
+    logic: games.order || games.odd || games.shapes,
+    shapes: games.shapes,
     order: games.order,
     odd: games.odd
   };

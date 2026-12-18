@@ -35,7 +35,7 @@ function exerciseCard(task) {
   button.className = 'card exercise';
   const red = task.errors >= attempts.limit;
   button.dataset.status = red ? 'red' : 'orange';
-  const names = {mathe:'Mathe', lesen:'Lesen', odd:'Logik', order:'Logik', einkaufen:'Einkaufen',
+  const names = {shapes:'Formen', mathe:'Mathe', lesen:'Lesen', odd:'Logik', order:'Logik', einkaufen:'Einkaufen',
     morgenroutine:'Morgenroutine', reihenfolge:'Wissen'};
   const preview = document.createElement('div');
   preview.className = 'preview-task';
@@ -80,6 +80,10 @@ function overview() {
 }
 
 function startExercise(task) {
+  if (task.kind === 'shapes') {
+    location.assign('formen.html?ueben=' + encodeURIComponent(task.id));
+    return;
+  }
   if (task.kind === 'order') {
     location.assign('reihenfolge.html?von=logik&ueben=' + encodeURIComponent(task.target));
     return;
