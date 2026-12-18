@@ -1,4 +1,4 @@
-const version = 'entdeckerland-v5';
+const version = 'entdeckerland-v6';
 const files = [
   "js/weitermachen.js",
   "ueben.html",
@@ -87,6 +87,7 @@ const files = [
   "assets/03-Spielmotive/zahnbuerste-und-zahnpasta.png",
   "assets/01-Figuren/avatar-hase.png",
   "assets/01-Figuren/fuchs-nachdenken.png",
+  "assets/01-Figuren/fuchs-begruessung.png",
   "assets/01-Figuren/fuchs-jubel.png"
 ];
 

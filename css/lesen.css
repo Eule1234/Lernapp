@@ -33,7 +33,7 @@
   max-width: none;
   transform: translate(calc(-25% * var(--column)), calc(-25% * var(--row)));
 }
-.read-task .happy { left:42.5%; width:20%; transform:scaleX(-1) }
+.read-task .happy { left:39%; bottom:-1cqw; width:25%; transform:scaleX(-1) }
 .read-task .question { left:20%;width:60%;font-size:2.8cqw }
 .read-task .track::before { background:linear-gradient(#60ccff,#3381f2) }
 .read-task .round { display:grid }

@@ -12,7 +12,8 @@
 }
 
 .order:not(.daily) .answers { grid-template-rows:minmax(0,1fr) }
-.order:not(.daily) .answers .art { max-height:100%; max-width:100% }
+.order:not(.daily) .breakfast { width:min(95%, 17cqw) }
+.order:not(.daily) .bag { width:min(65%, 13cqw) }
 .order:not(.daily) .order-feedback { top:69%; padding:.45cqw; font-size:2cqw }
 .lives[hidden] { display:none }
 
