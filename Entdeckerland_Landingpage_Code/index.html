@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ff">
+  <meta name="description" content="Entdeckerland ist eine Kinderlernapp mit vier Lernwelten. Hier findest du die App, das Werbevideo, den Flyer und den Instagram-Post.">
+  <title>Entdeckerland – Spielerisch lernen</title>
+  <link rel="icon" href="media/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="shell top">
+    <a class="brand" href="#start"><img src="media/icon.png" width="40" height="40" alt="">Entdeckerland</a>
+    <nav aria-label="Hauptnavigation">
+      <a class="nav-media" href="#medien">Medien</a>
+      <a class="button button-small" href="https://lernapp-production-3ffcb0e2.up.railway.app/">Zur Lernapp</a>
+    </nav>
+  </header>
+  <main id="start" class="shell">
+    <section class="hero" aria-labelledby="intro">
+      <div class="hero-copy">
+        <h1 id="intro">Entdecken.<br>Spielen.<br><span>Lernen.</span></h1>
+        <p>In Entdeckerland warten Zahlenrätsel, Wörter, Knobelaufgaben und Spiele rund um den Alltag auf dich.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://lernapp-production-3ffcb0e2.up.railway.app/">App öffnen</a>
+          <a class="button button-secondary" data-video href="#werbevideo"><span class="play-icon" aria-hidden="true"></span> <span data-video-label>Zum Video</span></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+        <div class="tile tile-math"><img src="media/math.webp" alt="" width="70" height="70"></div>
+        <div class="tile tile-read"><img src="media/read.webp" alt="" width="70" height="70"></div>
+        <div class="tile tile-logic"><img src="media/logic.webp" alt="" width="70" height="70"></div>
+        <div class="tile tile-world"><img src="media/world.webp" alt="" width="70" height="70"></div>
+        <i class="dot dot-one"></i><i class="dot dot-two"></i><i class="dot dot-three"></i>
+        <img class="fox" src="media/fox.webp" width="540" height="540" alt="">
+      </div>
+    </section>
+    <ul class="worlds" aria-label="Lernwelten">
+      <li><img src="media/math.webp" width="34" height="34" alt="">Mathe</li>
+      <li><img src="media/read.webp" width="34" height="34" alt="">Lesen</li>
+      <li><img src="media/logic.webp" width="34" height="34" alt="">Logik</li>
+      <li><img src="media/world.webp" width="34" height="34" alt="">Wissen</li>
+    </ul>
+    <section class="media-section" id="medien" aria-labelledby="media-title">
+      <h2 id="media-title">Video, Flyer &amp; Instagram</h2>
+      <div class="media-grid">
+        <!-- Video einbinden: MP4 in media/ ablegen und den relativen Pfad in data-video-src eintragen. -->
+        <article class="card" id="werbevideo" data-video-src="media/Entdeckerland_Spot_mit_Anna.mp4">
+          <a class="card-art art-video" data-video href="media/Entdeckerland_Spot_mit_Anna.mp4" aria-label="Werbevideo abspielen"><span class="play-circle" aria-hidden="true"><span class="play-icon"></span></span></a>
+          <div class="card-copy">
+            <h3>Werbevideo</h3>
+            <p data-video-status>Hier kommt das neue Werbevideo hin.</p>
+            <a class="card-button" data-video href="#werbevideo" hidden>Video abspielen</a>
+          </div>
+        </article>
+        <article class="card">
+          <a class="card-art art-flyer" href="media/Entdeckerland_Falzflyer_A4.pdf" target="_blank" rel="noopener" aria-label="Flyer als PDF öffnen"><img src="media/flyer-vorschau.webp" width="620" height="390" loading="lazy" alt=""></a>
+          <div class="card-copy">
+            <h3>Falzflyer</h3>
+            <p>Der A4-Flyer zum Lesen und Ausdrucken.</p>
+            <a class="card-button" href="media/Entdeckerland_Falzflyer_A4.pdf" target="_blank" rel="noopener">Flyer öffnen</a>
+          </div>
+        </article>
+        <article class="card">
+          <a class="card-art art-instagram" href="media/Entdeckerland_Instagram_Post.png" target="_blank" rel="noopener" aria-label="Instagram-Post in voller Grösse öffnen"><img src="media/instagram-vorschau.webp" width="360" height="360" loading="lazy" alt=""></a>
+          <div class="card-copy">
+            <h3>Instagram-Post</h3>
+            <p>Das Motiv in voller Grösse anschauen.</p>
+            <a class="card-button" href="media/Entdeckerland_Instagram_Post.png" target="_blank" rel="noopener">Post ansehen</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <a class="brand" href="#start"><img src="media/icon.png" width="32" height="32" alt="">Entdeckerland</a>
+    <span>Spielerisch lernen</span>
+  </footer>
+  <dialog class="video-dialog" id="video-dialog" aria-labelledby="video-title">
+    <div class="dialog-top"><h2 id="video-title">Entdeckerland im Video</h2><form method="dialog"><button type="submit" aria-label="Video schliessen" autofocus>×</button></form></div>
+    <video controls playsinline preload="metadata"></video>
+    <a class="video-direct" target="_blank" rel="noopener">MP4 separat öffnen</a>
+  </dialog>
+</body>
+</html>
