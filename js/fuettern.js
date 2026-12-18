@@ -49,9 +49,11 @@
     const child = family.selected();
     if (!child) return location.replace('profilauswahl.html');
     const animal = portraits.choices.find(a => a.id === child.avatar) || portraits.choices[0];
-    for (const node of pet.querySelectorAll('#portrait, #jaw')) portraits.paint(node, animal.id);
+    for (const node of pet.querySelectorAll('#portrait, #muzzle')) portraits.paint(node, animal.id);
     pet.setAttribute('aria-label', animal.label);
     const [x,y] = mouths[animal.id] || [50,60];
+    const small = ['kuh', 'elefant', 'clownfisch', 'owl'].includes(animal.id);
+    pet.dataset.small = String(small);
     pet.style.setProperty('--x', x + '%');
     pet.style.setProperty('--y', y + '%');
     display(child);
