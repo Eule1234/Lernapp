@@ -136,7 +136,7 @@ function readingReport(child) {
       : 'Alle Wörter auf Anhieb erkannt!';
   }
   if (stats?.active) {
-    detail.textContent += ' Laufende Runde: ' + stats.active.index + ' von ' + stats.active.questions.length + ' gelöst.';
+    detail.textContent += ' Laufende Runde: ' + stats.active.index + ' von ' + stats.active.questions.length + ' bearbeitet.';
   }
   report.append(title, detail);
   return report;
@@ -159,7 +159,7 @@ function mathReport(child) {
     report.append(heading);
     if (game.active?.revision) {
       const active = game.active;
-      const text = 'Laufende Runde: ' + active.index + ' von ' + active.questions.length + ' gelöst';
+      const text = 'Laufende Runde: ' + active.index + ' von ' + active.questions.length + ' bearbeitet';
       appendMathResult(report, text, active.mistakes);
     }
     if (game.last) {
@@ -204,14 +204,14 @@ function knowledgeReport(child) {
   function practice(tasks) {
     for (const task of tasks) {
       if (!task.wrong.length) continue;
-      const chosen = task.wrong.map(key => knowledge.labels[key]).join(', ');
+      const chosen = [...new Set(task.wrong)].map(key => knowledge.labels[key]).join(', ');
       line(task.prompt + ' · Richtig: ' + knowledge.labels[task.target] + ' · gewählt: ' + chosen);
     }
   }
 
   if (!stats) line('Noch nicht gespielt');
   if (stats?.active) {
-    line('Laufende Runde: ' + stats.active.index + ' von ' + stats.active.tasks.length + ' gelöst');
+    line('Laufende Runde: ' + stats.active.index + ' von ' + stats.active.tasks.length + ' bearbeitet');
     practice(stats.active.tasks);
   }
   if (stats?.last) {
@@ -219,6 +219,23 @@ function knowledgeReport(child) {
     line('Letzte Runde: ' + last.stars + ' von ' + last.total + ' direkt richtig');
     if (last.mistakes.length) line('Noch üben');
     practice(last.mistakes);
+  }
+  return report;
+}
+
+function logicReport(child) {
+  const report = document.createElement('details');
+  report.className = 'math-report';
+  const summary = document.createElement('summary');
+  const errors = Object.values(child.logicErrors || {}).sort((a, b) => b.saved - a.saved);
+  summary.textContent = 'Logik · ' + (errors.length ? 'Fehler ansehen (' + errors.length + ')' : 'Keine Fehler gespeichert');
+  report.append(summary);
+  for (const item of errors) {
+    const title = document.createElement('strong');
+    title.textContent = item.title;
+    const line = document.createElement('p');
+    line.textContent = 'Richtig: ' + item.solution + ' · gewählt: ' + [...new Set(item.wrong)].join(' / ');
+    report.append(title, line);
   }
   return report;
 }
@@ -238,7 +255,7 @@ function renderChildren() {
     const total = document.createElement('p');
     total.className = 'star-total';
     total.textContent = '★ ' + stars + (stars === 1 ? ' Stern' : ' Sterne') + ' insgesamt';
-    panel.append(summary, total, readingReport(child), mathReport(child), knowledgeReport(child));
+    panel.append(summary, total, readingReport(child), mathReport(child), logicReport(child), knowledgeReport(child));
     row.append(panel);
     list.append(row);
   }

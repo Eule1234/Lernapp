@@ -77,6 +77,7 @@ function showQuestion() {
   const alternatives = shuffled(nearbyNumbers).slice(0, 2);
   const choices = shuffled([question.answer, ...alternatives]);
 
+  attempts.show(round.lostHearts);
   showProgress(round.index);
   sum.textContent = question.expression;
   feedback.textContent = '';
@@ -113,17 +114,13 @@ function startRound() {
 
 function advanceRound() {
   if (round.index < round.questions.length) return showQuestion();
-  feedback.textContent = 'Alle Aufgaben gelöst!';
+  quiz.querySelector('.lives').hidden = true;
+  feedback.textContent = 'Runde geschafft!';
   title.textContent = round.stars + ' von ' + roundLength + ' direkt richtig';
   sum.textContent = '+' + round.stars + (round.stars === 1 ? ' Stern' : ' Sterne');
   answerGroup.hidden = true;
   roundActions.hidden = false;
   replay.focus();
-}
-
-function replacementFor(question) {
-  const used = new Set(round.questions.map(item => item.expression));
-  return makeQuestions(question.operator, round.skill).find(item => !used.has(item.expression));
 }
 
 function pauseAfterAnswer(showNextQuestion) {
@@ -132,25 +129,29 @@ function pauseAfterAnswer(showNextQuestion) {
 }
 
 function checkAnswer(button) {
-  if (button.disabled || button.hasAttribute('aria-disabled')) return;
+  if (answerGroup.inert || button.disabled || button.hasAttribute('aria-disabled')) return;
   const value = Number(button.textContent);
   const question = round.questions[round.index];
-  const replace = level === 'schwer' && value !== question.answer;
+  const options = answerButtons.map(item => Number(item.textContent));
   try {
-    const result = mathProgress.answer(childId, round, value, replace ? replacementFor(question) : null);
+    const result = mathProgress.answer(childId, round, value, options);
     round = result.round;
+    if (result.lost) {
+      for (const item of answerButtons) item.disabled = true;
+      return attempts.gameOver(round.stars);
+    }
+    attempts.show(round.lostHearts);
     if (!result.correct) {
       button.classList.add('incorrect');
-      button.setAttribute('aria-disabled', 'true');
-      feedback.textContent = replace ? 'Weiter mit einer neuen Aufgabe!' : 'Schau genau. Versuch’s noch mal!';
-      if (replace) pauseAfterAnswer(showQuestion);
+      feedback.textContent = 'Versuch’s noch mal!';
+      attempts.retry(answerGroup, () => button.classList.remove('incorrect'));
       return;
     }
-    button.classList.add('correct');
+    answerButtons.find(item => Number(item.textContent) === question.answer).classList.add('correct');
     feedback.textContent = result.earned ? 'Richtig! +1 Stern' : 'Jetzt stimmt’s!';
     showProgress(round.index);
-    thinkingFox.hidden = true;
-    cheeringFox.hidden = false;
+    thinkingFox.hidden = result.correct;
+    cheeringFox.hidden = !result.correct;
     pauseAfterAnswer(advanceRound);
   } catch {
     showError();

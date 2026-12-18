@@ -17,7 +17,7 @@ const mathProgress = (() => {
     return child.math[key].active;
   }
 
-  function answer(childId, current, value, replacement) {
+  function answer(childId, current, value, options) {
     let result;
     family.updateSelected(childId, child => {
       const stats = child.math?.[current.key];
@@ -28,7 +28,9 @@ const mathProgress = (() => {
       const question = round.questions[round.index];
       const correct = value === question.answer;
       const earned = correct && !round.mistakes.some(item => item.index === round.index);
-      result = {round, correct, earned};
+      question.errors ??= round.mistakes.find(item => item.index === round.index)?.choices.length || 0;
+      if (!correct) question.errors++;
+      result = {round, correct, earned, lost: attempts.count(round, correct)};
       round.revision++;
       if (!correct) {
         let mistake = round.mistakes.find(item =>
@@ -41,16 +43,21 @@ const mathProgress = (() => {
           round.mistakes.push(mistake);
         }
         if (!mistake.choices.includes(value)) mistake.choices.push(value);
-        if (replacement) round.questions[round.index] = replacement;
-        return;
+        if (!result.lost) return;
       }
 
-      const task = 'mathe:' + question.expression;
-      child.solvedTasks ??= [];
-      if (!child.solvedTasks.includes(task)) child.solvedTasks.push(task);
+      const task = {
+        id: 'mathe:' + question.expression, kind: 'mathe', title: question.expression,
+        prompt: question.expression, target: question.answer, options
+      };
+      attempts.mark(child, task, result.lost ? attempts.limit : question.errors);
+      if (correct) {
+        child.solvedTasks ??= [];
+        if (!child.solvedTasks.includes(task.id)) child.solvedTasks.push(task.id);
+      }
       if (earned) round.stars++;
       round.index++;
-      if (round.index < round.questions.length) return;
+      if (!result.lost && round.index < round.questions.length) return;
 
       // Nur der Abschluss schreibt die Sterne dem gemeinsamen Profil gut.
       stats.last = {stars: round.stars, total: round.index, mistakes: round.mistakes};

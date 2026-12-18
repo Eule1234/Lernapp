@@ -26,7 +26,8 @@ const feedback = game.querySelector('.odd-feedback');
 const answerDelay = 2000;
 let solved = 0;
 let firstTry = 0;
-let missed = false;
+let wrong;
+let practiceTask;
 let waiting = false;
 
 function showProgress() {
@@ -37,6 +38,7 @@ function showProgress() {
 function makeCard(key, oddKey) {
   const card = document.createElement('button');
   card.type = 'button';
+  card.value = key;
   card.className = 'card';
   card.setAttribute('aria-label', spielmotive.words[key]);
 
@@ -62,34 +64,45 @@ function showQuestion() {
   const { similar, odd } = questions[solved];
   const options = [...similar, odd];
   if (oddRound.skill === 1) options.splice(2, 1);
-  missed = false;
+  wrong = [];
+  attempts.show(oddRound.lostHearts);
   for (let index = options.length - 1; index > 0; index -= 1) {
     const other = Math.floor(Math.random() * (index + 1));
     [options[index], options[other]] = [options[other], options[index]];
   }
 
+  practiceTask = {
+    id: 'logik:odd:' + odd + ':' + similar.join('-'), kind: 'odd',
+    title: 'Was passt nicht dazu?', prompt: 'Was passt nicht dazu?',
+    target: odd, solution: spielmotive.words[odd], options
+  };
   waiting = false;
   feedback.textContent = oddRound.skill <= 2 ? 'Tipp: ' + hints[solved] : '';
   answers.replaceChildren(...options.map(key => makeCard(key, odd)));
 }
 
 function checkAnswer(card, correct) {
-  if (waiting || card.hasAttribute('aria-disabled')) return;
+  if (waiting || answers.inert || card.hasAttribute('aria-disabled')) return;
+  if (!correct) wrong.push(spielmotive.words[card.value]);
+  const lost = attempts.count(oddRound, correct);
+  attempts.logic(oddRound.childId, practiceTask, wrong, correct || lost, lost);
+  if (lost) {
+    waiting = true;
+    return attempts.gameOver(oddRound.finish(firstTry, questions.length));
+  }
+  attempts.show(oddRound.lostHearts);
   card.dataset.result = correct ? 'correct' : 'incorrect';
-  card.setAttribute('aria-disabled', 'true');
   if (!correct) {
-    missed = true;
     feedback.textContent = 'Versuch’s noch mal!';
+    attempts.retry(answers, () => delete card.dataset.result);
     return;
   }
-
   waiting = true;
-  if (!missed) firstTry++;
+  if (!wrong.length) firstTry++;
   solved += 1;
   showProgress();
-  feedback.textContent = solved === questions.length
-    ? 'Geschafft! +' + oddRound.finish(firstTry, questions.length) + ' Sterne'
-    : 'Richtig!';
+  const stars = solved === questions.length ? oddRound.finish(firstTry, questions.length) : null;
+  feedback.textContent = 'Richtig!' + (stars === null ? '' : ' +' + stars + ' Sterne');
   for (const answer of answers.children) answer.setAttribute('aria-disabled', 'true');
   setTimeout(() => {
     if (solved === questions.length) {

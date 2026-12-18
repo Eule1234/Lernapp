@@ -98,6 +98,7 @@ async function drawQuestion(retry = false) {
   game.querySelector('.progress b').textContent = number + ' / ' + round.questions.length;
   game.querySelector('.track').style.setProperty('--value', number / round.questions.length * 100 + '%');
   game.querySelector('#score').textContent = round.stars;
+  attempts.show(round.lostHearts);
   feedback.textContent = question.wrong.length ? 'Versuch es noch einmal!' : '';
   answers.replaceChildren();
   for (const key of question.options) {
@@ -105,28 +106,33 @@ async function drawQuestion(retry = false) {
     button.type = 'button';
     button.className = 'card';
     button.textContent = reading.words[key];
-    button.disabled = question.wrong.includes(key);
-    button.classList.toggle('miss', button.disabled);
+    button.value = key;
     button.onclick = () => checkAnswer(key, button);
     answers.append(button);
   }
 }
 
 function checkAnswer(key, button) {
-  if (changing || button.disabled) return;
+  if (changing || answers.inert || button.disabled) return;
   window.speechSynthesis?.cancel();
   try {
     const result = reading.answer(childId, round, key);
     round = result.round;
+    if (result.lost) {
+      changing = true;
+      return attempts.gameOver(round.stars);
+    }
+    attempts.show(round.lostHearts);
     if (!result.correct) {
       button.classList.add('miss');
-      button.disabled = true;
+      attempts.retry(answers, () => button.classList.remove('miss'));
       feedback.textContent = 'Versuch es noch einmal!';
       return;
     }
     changing = true;
     sound.disabled = true;
-    button.classList.add('right');
+    const target = round.questions[round.index - 1].key;
+    [...answers.children].find(item => item.value === target).classList.add('right');
     for (const answer of answers.children) answer.disabled = true;
     feedback.textContent = result.earned ? 'Richtig! +1 Stern' : 'Jetzt stimmt’s!';
     game.querySelector('#score').textContent = round.stars;

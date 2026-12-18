@@ -90,27 +90,36 @@ const knowledge = (() => {
       const question = round.tasks[round.index];
       const placed = round.tasks.slice(0, round.index).some(item =>
         item.stage === 'reihenfolge' && item.target === choice);
-      if (!question.options.includes(choice) || question.wrong.includes(choice) || placed) {
+      if (!question.options.includes(choice) || placed) {
         throw new Error('Diese Karte ist nicht verfügbar.');
       }
       const correct = choice === question.target;
       const earned = correct && question.wrong.length === 0;
-      result = {round, correct, earned};
-      if (!correct) {
-        question.wrong.push(choice);
-        return;
-      }
+      if (!correct) question.wrong.push(choice);
+      const errors = question.wrong.length;
+      result = {correct, earned, round, lost: attempts.count(round, correct)};
+      if (!correct && !result.lost) return;
 
-      const taskId = 'wissen:' + question.stage + ':' + question.target;
-      child.solvedTasks ??= [];
-      if (!child.solvedTasks.includes(taskId)) child.solvedTasks.push(taskId);
+      const task = {
+        id: 'wissen:' + question.stage + ':' + question.target, kind: question.stage,
+        title: question.stage === 'einkaufen' ? 'Einkauf · ' + labels[question.target] : question.prompt,
+        prompt: question.stage === 'einkaufen' && !(round.skill >= 4) ? 'Finde: ' + labels[question.target]
+          : question.hint ? question.prompt + ' · ' + question.hint : question.prompt,
+        target: question.target, options: question.options.filter(key =>
+          !round.tasks.slice(0, round.index).some(t => t.stage === 'reihenfolge' && t.target === key))
+      };
+      attempts.mark(child, task, result.lost ? attempts.limit : errors);
+      if (correct) {
+        child.solvedTasks ??= [];
+        if (!child.solvedTasks.includes(task.id)) child.solvedTasks.push(task.id);
+      }
       if (earned) round.stars++;
       round.index++;
-      if (round.index < round.tasks.length) return;
+      if (!result.lost && round.index < round.tasks.length) return;
 
       stats.last = {
         stars: round.stars,
-        total: round.tasks.length,
+        total: round.index,
         mistakes: round.tasks.filter(item => item.wrong.length)
       };
       learning.finish(child, 'world', round);

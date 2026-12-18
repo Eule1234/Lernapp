@@ -21,12 +21,16 @@ const learning = (() => {
     const previous = state(child, subject);
     // Eine schon früher begonnene Runde nicht gegen ein neues Niveau werten.
     if (round.skill && round.skill !== previous.level) return;
-    const direction = round.stars >= 9 ? 1 : round.stars <= 4 ? -1 : 0;
-    const change = direction !== 0 && previous.streak === direction;
+    // Auch eine Runde mit vielen Sternen kann am letzten Herz scheitern.
+    const lost = round.lostHearts >= 3;
+    const direction = lost ? 0 : round.stars >= 9 ? 1 : round.stars <= 4 ? -1 : 0;
+    const change = lost && previous.lost ? -1
+      : direction === previous.streak ? direction : 0;
     child.learning ??= {};
     child.learning[subject] = {
       age: previous.age,
-      level: clamp(previous.level + (change ? direction : 0)),
+      level: clamp(previous.level + change),
+      lost: lost && !change,
       streak: change ? 0 : direction
     };
   }

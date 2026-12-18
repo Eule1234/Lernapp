@@ -1,5 +1,11 @@
-const version = 'entdeckerland-v3';
+const version = 'entdeckerland-v4';
 const files = [
+  "ueben.html",
+  "js/ueben.js",
+  "js/versuche.js",
+  "css/versuche.css",
+  "css/ueben.css",
+  "js/alltagsbilder.js",
   "app.webmanifest",
   "css/geraete.css",
   "alltag.html",

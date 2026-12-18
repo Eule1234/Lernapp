@@ -1,0 +1,29 @@
+[hidden] { display:none !important }
+.review header { left:23%; width:64%; top:4% }
+.review h1 { font-size:3cqw; padding:.9cqw 2cqw; min-height:6cqw }
+.review.practising h1 { font-size:2.35cqw }
+.review p { margin-top:1cqw; font-size:2cqw }
+#practice-list { inset:29% 6% 17%; display:flex; align-items:center; justify-content:center; gap:2cqw }
+#practice-list button { height:100%; min-width:0; cursor:pointer; touch-action:manipulation }
+#practice-list button:focus-visible, #practice-pages button:focus-visible { outline:.5cqw solid var(--purple) }
+.exercise { width:31%; padding:1.4cqw; grid-template-rows:18% 62% 20%; font-size:2.4cqw;
+  border:.42cqw solid var(--accent); background:linear-gradient(#fffef6,var(--tint)) }
+.exercise[data-status="red"] { --accent:#ce3046; --tint:#ffe1de; --label:#a41532 }
+.exercise[data-status="orange"] { --accent:#f08b19; --tint:#ffeac0; --label:#8f4200 }
+.exercise > span:last-child { color:var(--label); font-size:2cqw }
+.preview-task { display:flex; justify-content:center; align-items:center; width:100%; height:100%; font-size:2.25cqw }
+.preview-task .odd-picture { width:14cqw }
+.preview-task.samples { display:grid; grid-template-columns:repeat(2,7cqw); align-content:center; gap:.5cqw }
+.samples .odd-picture { width:7cqw }
+.review .art { width:12cqw; mix-blend-mode:multiply }
+.review :is(.milk,.juice,.bag) { width:8cqw }
+.empty-fox { width:20cqw; border-radius:50% }
+#practice-pages { inset:auto 30% 2%; display:flex; align-items:center; justify-content:space-evenly; font-size:2.3cqw; font-weight:bold }
+#practice-pages button { width:6cqw; height:6cqw; font-size:3.7cqw; cursor:pointer }
+#practice-pages button:disabled { opacity:.5 }
+.review.practising #practice-list { inset:36% 4% 12% }
+.option { flex:1; max-width:26cqw; padding:1cqw; font-size:2.45cqw }
+.option > img { width:13cqw; height:14cqw }
+.option > span:last-child:not(.odd-picture) { font-size:2cqw }
+.option.right { background:#cdf6af; border-color:#358d34 }
+.option.miss { background:#ffcdc9; border-color:#ca3543 }
