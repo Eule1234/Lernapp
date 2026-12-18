@@ -1,4 +1,16 @@
 const query = new URLSearchParams(location.search);
+const gameMenu = document.querySelector('[data-game-menu]');
+
+function readGameMenu() {
+  const prompt = gameMenu.querySelector('header p').textContent;
+  const choices = [...gameMenu.querySelectorAll('.subjects a')].map(element => ({
+    element,
+    text: element.querySelector('strong').textContent
+  }));
+  vorlesen.speak([{ text: prompt }, ...choices]);
+}
+
+if (gameMenu) vorlesen.connect(gameMenu.querySelector('.sound'), readGameMenu);
 
 // Nur feste interne Ziele zulassen, auch wenn die Seite direkt geöffnet wurde.
 function configureBackLinks() {
@@ -51,4 +63,5 @@ window.addEventListener('pageshow', () => {
       };
     }
   }
+  if (gameMenu) readGameMenu();
 });

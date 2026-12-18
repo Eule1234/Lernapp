@@ -2,7 +2,17 @@ const cards = document.querySelector('#cards');
 const empty = document.querySelector('#empty');
 const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
+const heading = document.querySelector('.players h1');
+const sound = document.querySelector('.players .sound');
 let page = 0;
+
+function readProfiles() {
+  const profiles = cards.hidden ? [] : [...cards.children].map(element => ({
+    element,
+    text: element.querySelector('h2').textContent
+  }));
+  vorlesen.speak([{ text: heading.textContent }, ...profiles]);
+}
 
 function render() {
   cards.replaceChildren();
@@ -45,12 +55,19 @@ function render() {
 }
 
 function showError() {
+  vorlesen.stop();
   cards.hidden = previous.hidden = next.hidden = true;
   empty.hidden = false;
   empty.querySelector('p').textContent = 'Profile nicht verfügbar. Bitte Browserspeicher prüfen.';
   empty.querySelector('a').hidden = true;
 }
 
-previous.onclick = () => { page--; render(); };
-next.onclick = () => { page++; render(); };
-window.addEventListener('pageshow', render);
+function renderAndRead() {
+  render();
+  readProfiles();
+}
+
+vorlesen.connect(sound, readProfiles);
+previous.onclick = () => { page--; renderAndRead(); };
+next.onclick = () => { page++; renderAndRead(); };
+window.addEventListener('pageshow', renderAndRead);

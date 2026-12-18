@@ -10,6 +10,9 @@ const answers = game.querySelector('.answers');
 const progress = game.querySelector('#odd-progress');
 const track = game.querySelector('.progress .track');
 const feedback = game.querySelector('.odd-feedback');
+const fox = game.querySelector('.logic-fox');
+const sound = game.querySelector('.sound');
+const questionText = game.querySelector('h1').textContent;
 const answerDelay = 2000;
 let solved = 0;
 let waiting = false;
@@ -52,23 +55,29 @@ function showQuestion() {
   }
 
   waiting = false;
+  fox.classList.remove('cheering');
   feedback.textContent = '';
   answers.replaceChildren(...options.map(key => makeCard(key, odd)));
+  readQuestion();
 }
 
 function checkAnswer(card, correct) {
   if (waiting || card.hasAttribute('aria-disabled')) return;
+  vorlesen.stop();
   card.dataset.result = correct ? 'correct' : 'incorrect';
   card.setAttribute('aria-disabled', 'true');
   if (!correct) {
-    feedback.textContent = 'Versuch’s noch mal!';
+    feedback.textContent = 'Das ist noch nicht richtig. Versuch’s noch mal!';
+    vorlesen.speak(feedback.textContent);
     return;
   }
 
   waiting = true;
+  fox.classList.add('cheering');
   solved += 1;
   showProgress();
-  feedback.textContent = 'Richtig!';
+  feedback.textContent = solved === questions.length ? 'Super gemacht!' : 'Richtig!';
+  vorlesen.speak(feedback.textContent);
   for (const answer of answers.children) answer.setAttribute('aria-disabled', 'true');
   setTimeout(() => {
     if (solved === questions.length) {
@@ -91,4 +100,13 @@ function startRound() {
 window.addEventListener('pageshow', event => {
   if (event.persisted && solved === questions.length) startRound();
 });
+function readQuestion() {
+  if (waiting) return;
+  const options = [...answers.children]
+    .filter(element => !element.hasAttribute('aria-disabled'))
+    .map(element => ({ element, text: element.getAttribute('aria-label') }));
+  vorlesen.speak([{ text: questionText }, ...options]);
+}
+
+vorlesen.connect(sound, readQuestion);
 startRound();

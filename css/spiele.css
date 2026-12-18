@@ -50,7 +50,7 @@
   .odd-game > .progress { top:17%;left:29%;width:42%;font-size:3.6cqw }
   .odd-game .answers { inset:31% 15% 20%;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4cqw }
   .odd-picture { width:min(22cqw,100%) }
-  .odd-feedback { inset:85% 12% auto;font-size:4cqw }
+  .odd-feedback { inset:85% 16% auto;font-size:4cqw }
 }
 .math-task .bubble {
   top:20%;left:3%;width:25%;min-height:14%;padding:1cqw;
@@ -59,12 +59,20 @@
 .math-task .bubble:empty,.math-task [hidden],.math-menu [hidden] { display:none }
 .math-fox {
   left:-2.5%;bottom:-4cqw;width:38%;
+}
+.logic-fox {
+  left:-1%;bottom:-1.25cqw;width:18%;
+  z-index:-1;
+}
+.math-fox,.logic-fox {
   pointer-events:none;
   filter:drop-shadow(0 0 .22cqw #fffdf6) drop-shadow(0 0 .28cqw #fffdf6)
     drop-shadow(0 .45cqw .45cqw #38234470);
 }
-.math-fox img { width:100%;height:auto }
-.math-fox-thinking {
+:is(.math-fox,.logic-fox) img { width:100%;height:auto }
+.logic-fox[hidden],.logic-fox-cheering,.logic-fox.cheering .logic-fox-thinking { display:none }
+.logic-fox.cheering .logic-fox-cheering { display:block }
+:is(.math-fox-thinking,.logic-fox-thinking) {
   clip-path:polygon(
     20.1% 27.9%, 20.3% 25.2%, 21.9% 23.8%, 25.6% 23.2%, 29.1% 23.4%,
     33.4% 24.4%, 37.3% 25.8%, 39.5% 25.4%, 41.0% 21.9%, 43.2% 19.9%,
@@ -86,7 +94,7 @@
     21.1% 35.2%, 20.3% 31.6%
   );
 }
-.math-fox-cheering {
+:is(.math-fox-cheering,.logic-fox-cheering) {
   clip-path:polygon(
     12.1% 44.9%, 12.9% 43.8%, 13.7% 43.4%, 13.1% 42.8%, 13.5% 41.4%,
     15.0% 40.2%, 16.6% 39.8%, 17.8% 38.7%, 16.8% 36.5%, 16.0% 33.0%,
@@ -213,5 +221,5 @@
 .routine button.card,.order button.card { grid-template-rows:76% 24%;padding:.7cqw;font-size:2.5cqw }
 .answers > button > img { height:100%;width:100% }
 
-.math-score { top: 3.5%; right: 6%; height: 8%; width: 12%; grid-template-columns: 1fr 1fr; padding: 0 .9cqw; font-size: 2.5cqw }
+.math-score { top: 3.5%; right: 12%; height: 8%; width: 12%; grid-template-columns: 1fr 1fr; padding: 0 .9cqw; font-size: 2.5cqw }
 .math-task:has(.math-actions:not([hidden])) .sum { font-size: 7.5cqw; top: 37% }

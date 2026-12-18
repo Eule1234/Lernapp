@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/family.js" defer></script>
   <script src="js/mathe-fortschritt.js" defer></script>
+  <script src="js/vorlesen.js" defer></script>
   <script src="js/mathe.js" defer></script>
   <meta name="theme-color" content="#7134b3">
   <link rel="manifest" href="app.webmanifest">
@@ -35,6 +36,7 @@
       <i class="flower" style="--x:95%;--size:4cqw"></i>
     </div>
     <a href="mathe-auswahl.html" class="round back" aria-label="Zurück zur Schwierigkeit">←</a>
+    <button type="button" class="round sound" aria-label="Audio stummschalten" hidden></button>
     <h1 class="pill question" id="math-title" tabindex="-1">Wie viel ist das?</h1>
     <div class="pill progress progress-moving">
       <div class="track" aria-hidden="true"><i class="star"></i></div>
@@ -53,8 +55,8 @@
       <button type="button" disabled class="key"></button>
     </div>
     <div class="math-actions" hidden>
-      <button type="button" class="action math-replay">Noch einmal</button>
-      <a href="mathe-auswahl.html" class="action">Rechenart wählen</a>
+      <button type="button" class="action math-replay" data-round-choice>Noch einmal</button>
+      <a href="mathe-auswahl.html" class="action" data-round-choice>Weiter</a>
     </div>
   </main>
 </body>

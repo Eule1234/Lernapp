@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rechenart wählen · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/vorlesen.js" defer></script>
   <script src="js/mathe-auswahl.js" defer></script>
   <meta name="theme-color" content="#7134b3">
   <link rel="manifest" href="app.webmanifest">
@@ -25,6 +26,7 @@
       <i class="flower" style="--x:90%;--size:3cqw"></i>
     </div>
     <a href="spielauswahl.html" class="round back" aria-label="Zurück zur Spielauswahl">←</a>
+    <button type="button" class="round sound" aria-label="Audio stummschalten" hidden></button>
     <header><h1 class="pill" id="math-menu-title">Was möchtest du rechnen?</h1></header>
     <nav class="subjects" id="math-operations" aria-label="Rechenarten">
       <a href="mathe-auswahl.html?art=plus" class="math"><span aria-hidden="true">+</span><strong>Plus</strong></a>

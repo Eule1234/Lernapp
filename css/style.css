@@ -65,8 +65,19 @@ img { object-fit: contain; display: block; min-height: 0; max-width: 100% }
 .round { top: 3%; width: 7.3%; aspect-ratio: 1; color: #6529a6; font-size: 5cqw; line-height:1 }
 .back { left: 2.2% }
 .sound,.settings { right: 2.2% }
+.sound[hidden] { display:none }
+.sound:not(:disabled) { cursor:pointer;touch-action:manipulation }
+.sound:focus-visible { outline:.4cqw solid var(--purple);outline-offset:.15cqw }
 .sound::before { content:""; width: 2.4cqw; height:3cqw; background:currentColor; clip-path:polygon(0 32%,40% 32%,100% 0,100% 100%,40% 68%,0 68%); margin-right:1.8cqw }
 .sound::after { content: "))"; position:absolute; left:55%; font: bold 2.75cqw Arial; transform:scaleX(.7) }
+.sound[aria-pressed="true"]::after { content:"×"; transform:none }
+main :is(.subjects a,.answers .card,.answers .key,.players article,.action[data-round-choice])[data-speaking] {
+  background: #d2f3ff;
+  color: #163850;
+  outline: .4cqw solid #156d9e;
+  outline-offset: -.4cqw;
+}
+.action[data-round-choice][data-speaking] { text-shadow:none }
 .action {
   background:linear-gradient(#b57cf0,#7c46ce);
   color:white;

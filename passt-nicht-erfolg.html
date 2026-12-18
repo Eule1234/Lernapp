@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Was passt nicht dazu? Geschafft! · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/vorlesen.js" defer></script>
   <meta name="theme-color" content="#7134b3">
   <link rel="manifest" href="app.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -12,7 +13,7 @@
   <script src="js/pwa.js" defer></script>
 </head>
 <body>
-  <main class="quiz win" aria-labelledby="odd-win-title">
+  <main class="quiz win" aria-labelledby="odd-win-title" data-announce-round-end>
     <div class="land" aria-hidden="true">
       <i class="cloud one"></i><i class="cloud two"></i><i class="cloud three"></i>
       <i class="tree"></i><i class="tree right"></i>
@@ -22,6 +23,7 @@
       <i class="star" style="--x:36%;--y:24%;--size:3cqw"></i>
       <i class="star" style="--x:78%;--y:12%;--size:4cqw"></i>
     </div>
+    <button type="button" class="round sound" aria-label="Audio stummschalten" hidden></button>
     <span class="art cheer" aria-hidden="true"><img src="assets/alltag.jpg" alt=""></span>
     <span class="art cup" aria-hidden="true"><img src="assets/lernen.jpg" alt=""></span>
     <header>
@@ -29,8 +31,8 @@
       <p>Du hast alle fünf Aufgaben gelöst.</p>
     </header>
     <nav class="logic-win-actions" aria-label="Nach der Runde">
-      <a href="passt-nicht.html" class="action orange">Noch einmal</a>
-      <a href="logik-auswahl.html" class="action">Zurück</a>
+      <a href="passt-nicht.html" class="action orange" data-round-choice>Noch einmal</a>
+      <a href="logik-auswahl.html" class="action" data-round-choice>Weiter</a>
     </nav>
   </main>
 </body>

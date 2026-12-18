@@ -1,4 +1,4 @@
-const version = 'entdeckerland-v2';
+const version = 'entdeckerland-v12';
 const files = [
   "app.webmanifest",
   "css/geraete.css",
@@ -37,6 +37,7 @@ const files = [
   "js/reihenfolge-erfolg.js",
   "js/reihenfolge.js",
   "js/spielmotive.js",
+  "js/vorlesen.js",
   "js/wissen-runde.js",
   "js/wissen.js",
   "css/alltag.css",
@@ -96,6 +97,7 @@ self.addEventListener('activate', event => {
 });
 
 const paths = new Set(files.map(file => new URL(file, self.registration.scope).pathname));
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
@@ -115,9 +117,10 @@ self.addEventListener('fetch', event => {
     }
     const cache = await caches.open(version);
     if (response?.ok) {
-      await cache.put(path, response.clone()).catch(() => {});
+      if (response.status === 200) await cache.put(path, response.clone()).catch(() => {});
       return response;
     }
-    return await cache.match(path) || response || Response.error();
+    const cached = await cache.match(path);
+    return cached || response || Response.error();
   })());
 });

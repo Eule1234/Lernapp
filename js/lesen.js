@@ -18,6 +18,7 @@ function showError() {
 
 function begin() {
   clearTimeout(timer);
+  vorlesen.stop();
   preloaded = null;
   answers.replaceChildren();
   frame.replaceChildren();
@@ -63,7 +64,6 @@ async function preparePicture(key, retry = false) {
 async function drawQuestion(retry = false) {
   const request = ++generation;
   changing = true;
-  sound.disabled = true;
   const question = round.questions[round.index];
   const pending = preloaded || preparePicture(question.key, retry);
   preloaded = null;
@@ -93,7 +93,6 @@ async function drawQuestion(retry = false) {
   const next = round.questions[round.index + 1];
   if (next) preloaded = preparePicture(next.key);
   changing = false;
-  sound.disabled = false;
   const number = round.index + 1;
   game.querySelector('.progress b').textContent = number + ' / ' + round.questions.length;
   game.querySelector('.track').style.setProperty('--value', number / round.questions.length * 100 + '%');
@@ -110,11 +109,12 @@ async function drawQuestion(retry = false) {
     button.onclick = () => checkAnswer(key, button);
     answers.append(button);
   }
+  readQuestion();
 }
 
 function checkAnswer(key, button) {
   if (changing || button.disabled) return;
-  window.speechSynthesis?.cancel();
+  vorlesen.stop();
   try {
     const result = reading.answer(childId, round, key);
     round = result.round;
@@ -122,44 +122,60 @@ function checkAnswer(key, button) {
       button.classList.add('miss');
       button.disabled = true;
       feedback.textContent = 'Versuch es noch einmal!';
+      vorlesen.speak(feedback.textContent);
       return;
     }
     changing = true;
-    sound.disabled = true;
     button.classList.add('right');
     for (const answer of answers.children) answer.disabled = true;
     feedback.textContent = result.earned ? 'Richtig! +1 Stern' : 'Jetzt stimmt’s!';
     game.querySelector('#score').textContent = round.stars;
-    timer = setTimeout(() => {
+    const advance = () => {
       if (result.summary) showResult(result.summary);
       else drawQuestion();
-    }, 750);
+    };
+    if (result.summary) {
+      timer = setTimeout(advance, 750);
+    } else {
+      timer = setTimeout(advance, 2500);
+      vorlesen.speak('Richtig!', {
+        onFinish() {
+          clearTimeout(timer);
+          timer = setTimeout(advance, 500);
+        }
+      });
+    }
   } catch {
     showError();
   }
 }
 
+function resultHeading(summary) {
+  if (summary.stars === summary.total) return 'Alles richtig!';
+  return summary.stars >= 5 ? 'Super gemacht!' : 'Gut durchgehalten!';
+}
+
 function showResult(summary) {
   game.hidden = true;
   resultScreen.hidden = false;
-  resultScreen.querySelector('h1').textContent = summary.stars === summary.total
-    ? 'Alles richtig!' : summary.stars >= 5 ? 'Super gemacht!' : 'Gut durchgehalten!';
+  resultScreen.querySelector('h1').textContent = resultHeading(summary);
   resultScreen.querySelector('#first-try').textContent =
     summary.stars + ' von ' + summary.total + ' auf Anhieb richtig';
   resultScreen.querySelector('#reward').textContent =
     '+' + summary.stars + (summary.stars === 1 ? ' Stern' : ' Sterne');
   resultScreen.querySelector('h1').focus();
+  vorlesen.readRoundEnd(resultScreen, resultHeading(summary));
 }
 
-sound.hidden = !('speechSynthesis' in window);
-sound.onclick = () => {
-  const text = 'Welches Wort passt zum Bild? ' + [...answers.children].map(b => b.textContent).join('. ');
-  const voice = new SpeechSynthesisUtterance(text);
-  voice.lang = 'de-DE';
-  voice.rate = 0.8;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(voice);
-};
+function readQuestion() {
+  if (changing) return;
+  const choices = [...answers.children].filter(element => !element.disabled)
+    .map(element => ({ element, text: element.textContent }));
+  vorlesen.speak([{ text: 'Welches Wort passt zum Bild?' }, ...choices]);
+}
+
+vorlesen.connect(sound, readQuestion);
+vorlesen.connect(resultScreen.querySelector('.sound'), () => vorlesen.readRoundEnd(resultScreen));
 
 document.querySelector('#again').onclick = begin;
 window.addEventListener('pageshow', begin);
@@ -167,5 +183,4 @@ window.addEventListener('pagehide', () => {
   generation++;
   preloaded = null;
   clearTimeout(timer);
-  window.speechSynthesis?.cancel();
 });

@@ -45,6 +45,18 @@ function shoppingList(step) {
   }
 }
 
+function readKnowledgeQuestion() {
+  if (locked || !instruction) return;
+  if (stage === 'einkaufen') {
+    vorlesen.speak(instruction);
+    return;
+  }
+
+  const choices = [...daily.querySelectorAll('.answers button:not(:disabled)')]
+    .map(element => ({ element, text: knowledge.labels[element.value] }));
+  vorlesen.speak([{ text: instruction }, ...choices]);
+}
+
 function draw() {
   const question = current.tasks[current.index];
   if (!question || question.stage !== stage) {
@@ -90,6 +102,7 @@ function draw() {
     ordering ? 'Schritt ' + (step + 1) + ' von 4' :
     shopping ? 'Einkauf ' + (step + 1) + ' von 3' : 'Schau genau!';
   locked = false;
+  readKnowledgeQuestion();
 }
 
 function renderCards(container, question, group, step) {
@@ -129,13 +142,15 @@ function markWrong(button) {
 function choose(button) {
   if (locked || button.disabled || button.dataset.number || !button.isConnected) return;
   const step = current.tasks.slice(0, current.index).filter(task => task.stage === stage).length;
-  window.speechSynthesis?.cancel();
+  const announcement = stage === 'einkaufen' ? [] : [{ element: button, text: knowledge.labels[button.value] }];
+  vorlesen.stop();
   try {
     const result = knowledge.answer(childId, current, button.value);
     current = result.round;
     if (!result.correct) {
       markWrong(button);
       feedback.textContent = 'Versuch’s noch mal!';
+      vorlesen.speak([...announcement, { text: feedback.textContent }]);
       return;
     }
     locked = true;
@@ -144,7 +159,21 @@ function choose(button) {
     if (stage === 'einkaufen') shoppingList(step + 1);
     points.textContent = current.stars;
     feedback.textContent = result.earned ? 'Richtig! +1 Stern' : 'Jetzt stimmt’s!';
-    timer = setTimeout(draw, 850);
+    if (current.index === current.tasks.length) {
+      announcement.push({ text: 'Super gemacht! Du hast alle Aufgaben gelöst!' });
+    }
+    if (announcement.length) {
+      // Wenn der Browser die Ansage unterdrückt, kann die Runde trotzdem weitergehen.
+      timer = setTimeout(draw, 6500);
+      vorlesen.speak(announcement, {
+        onFinish() {
+          clearTimeout(timer);
+          timer = setTimeout(draw, 450);
+        }
+      });
+    } else {
+      timer = setTimeout(draw, 850);
+    }
   } catch {
     locked = true;
     feedback.textContent = 'Öffne Wissen bitte erneut.';
@@ -173,6 +202,7 @@ function openPage() {
     const {stars, total} = stats.last;
     daily.querySelector('p').textContent = stars + ' von ' + total + ' Aufgaben direkt richtig!';
     daily.querySelector('#reward-text').textContent = '+' + stars + (stars === 1 ? ' Stern' : ' Sterne');
+    vorlesen.readRoundEnd(daily);
     return;
   }
   if (!stats?.active && stage !== 'einkaufen') return location.replace('alltag.html');
@@ -192,23 +222,15 @@ if (!logicPreview && stage === 'reihenfolge') {
   feedback.hidden = false;
 }
 if (soundButton && !logicPreview) {
-  soundButton.disabled = false;
-  soundButton.hidden = !('speechSynthesis' in window);
-  soundButton.onclick = () => {
-    if (locked) return;
-    speechSynthesis.cancel();
-    const labels = current.tasks[current.index].options.map(key => knowledge.labels[key]);
-    const speech = new SpeechSynthesisUtterance(instruction + '. ' + labels.join('. '));
-    speech.lang = 'de-DE';
-    speech.rate = .82;
-    speechSynthesis.speak(speech);
-  };
+  vorlesen.connect(soundButton, () => {
+    if (stage === 'belohnung') vorlesen.readRoundEnd(daily);
+    else readKnowledgeQuestion();
+  });
 }
 
 if (!logicPreview) {
   window.addEventListener('pageshow', openPage);
   window.addEventListener('pagehide', () => {
     clearTimeout(timer);
-    window.speechSynthesis?.cancel();
   });
 }

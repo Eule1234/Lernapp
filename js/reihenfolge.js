@@ -7,7 +7,9 @@ if (query.get('von') === 'logik') {
   const task = availableTasks[Math.floor(Math.random() * availableTasks.length)];
   const cards = [...task.content.querySelectorAll('.card')].map(card => card.cloneNode(true));
   const feedback = document.querySelector('.order-feedback');
+  const fox = document.querySelector('.order .logic-fox');
   const checkButton = document.querySelector('.order-check');
+  const sound = document.querySelector('.order .sound');
   const cardNames = new Map(cards.map(card => [card, card.textContent.trim()]));
   const successDelay = 2000;
   let selectedCard;
@@ -17,6 +19,12 @@ if (query.get('von') === 'logik') {
 
   document.querySelector('#order-title').textContent = task.dataset.title;
   document.querySelector('#order-instruction').textContent = task.dataset.instruction;
+
+  function readQuestion() {
+    if (successTimer !== undefined) return;
+    const choices = cards.map(element => ({ element, text: cardNames.get(element) }));
+    vorlesen.speak([{ text: `${task.dataset.title} ${task.dataset.instruction}` }, ...choices]);
+  }
 
   function updatePositions() {
     cards.forEach((card, index) => {
@@ -158,6 +166,7 @@ if (query.get('von') === 'logik') {
 
   checkButton.addEventListener('click', () => {
     if (drag?.active || successTimer !== undefined) return;
+    vorlesen.stop();
     clearSelection();
     const incorrectPositions = [];
     cards.forEach((card, index) => {
@@ -168,25 +177,33 @@ if (query.get('von') === 'logik') {
     updatePositions();
     if (incorrectPositions.length) {
       const positions = new Intl.ListFormat('de-CH').format(incorrectPositions.map(String));
-      feedback.textContent = `Schau dir die Plätze ${positions} noch einmal an.`;
+      feedback.textContent = incorrectPositions.length === 1
+        ? `Platz ${positions} ist noch falsch.`
+        : `Die Plätze ${positions} sind noch falsch.`;
     } else {
       feedback.textContent = 'Alles richtig! Super gemacht!';
+      fox.classList.add('cheering');
       checkButton.disabled = true;
       cards.forEach(card => { card.disabled = true; });
       const resultParams = new URLSearchParams({ aufgabe: task.dataset.orderTask });
       resultParams.set('von', 'logik');
       successTimer = setTimeout(() => location.assign('reihenfolge-erfolg.html?' + resultParams), successDelay);
     }
+    vorlesen.speak(incorrectPositions.length ? feedback.textContent : 'Alles richtig!');
   });
 
   window.addEventListener('pagehide', () => {
     if (successTimer === undefined) return;
     clearTimeout(successTimer);
     successTimer = undefined;
+    fox.classList.remove('cheering');
     checkButton.disabled = false;
     cards.forEach(card => { card.disabled = false; });
   });
 
   showCards();
+  fox.hidden = false;
   checkButton.disabled = false;
+  vorlesen.connect(sound, readQuestion);
+  readQuestion();
 }

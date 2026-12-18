@@ -21,6 +21,7 @@ const questionTitle = title.textContent;
 const sum = quiz.querySelector('#math-sum');
 const answerGroup = quiz.querySelector('.answers');
 const answerButtons = [...answerGroup.querySelectorAll('button')];
+const sound = quiz.querySelector('.sound');
 const roundActions = quiz.querySelector('.math-actions');
 const replay = roundActions.querySelector('.math-replay');
 
@@ -96,6 +97,8 @@ function showError() {
 
 function startRound() {
   clearTimeout(timer);
+  vorlesen.stop();
+  sound.hidden = true;
   try {
     const child = family.selected();
     if (!child) return location.replace('profilauswahl.html');
@@ -117,7 +120,9 @@ function advanceRound() {
   sum.textContent = '+' + round.stars + (round.stars === 1 ? ' Stern' : ' Sterne');
   answerGroup.hidden = true;
   roundActions.hidden = false;
+  sound.hidden = !soundAvailable;
   replay.focus();
+  vorlesen.readRoundEnd(roundActions, 'Super gemacht!');
 }
 
 function replacementFor(question) {
@@ -157,6 +162,9 @@ function checkAnswer(button) {
 }
 
 for (const button of answerButtons) button.onclick = () => checkAnswer(button);
+vorlesen.connect(sound, () => vorlesen.readRoundEnd(roundActions));
+const soundAvailable = !sound.hidden;
+sound.hidden = true;
 replay.onclick = () => {
   startRound();
   title.focus();
