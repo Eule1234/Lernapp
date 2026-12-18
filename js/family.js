@@ -2,6 +2,8 @@
 const family = (() => {
   const accountKey = 'entdeckerland.familie';
   const selectionKey = 'entdeckerland.auswahl';
+  const retryKey = 'entdeckerland.pinPause';
+  const newPinLength = 6;
   const avatars = ['fox', 'owl'];
 
   function read() {
@@ -29,18 +31,47 @@ const family = (() => {
   }
 
   async function create(username, pin) {
-    if (!username.trim() || !/^\d{4}$/.test(pin)) throw new Error('Unvollständige Anmeldung');
+    if (!username.trim() || username.length > 24 || !/^\d{6}$/.test(pin)) throw new Error('Unvollständige Anmeldung');
     const salt = crypto.randomUUID();
     const hash = await fingerprint(pin, salt);
     if (localStorage.getItem(accountKey) !== null) throw new Error('Konto existiert bereits');
-    localStorage.setItem(accountKey, JSON.stringify({username, salt, hash, children: []}));
+    localStorage.setItem(accountKey, JSON.stringify({username: username.trim(), salt, hash, pinLength: newPinLength, children: []}));
+  }
+
+  // Die Pause wird lokal gespeichert. Sie gilt auch nach einem Neuladen.
+  function retryState() {
+    const state = JSON.parse(localStorage.getItem(retryKey));
+    if (!Number.isInteger(state?.failures) || !Number.isFinite(state.until)) {
+      return {failures: 0, until: 0};
+    }
+    return state;
+  }
+
+  function waitSeconds() {
+    return Math.max(0, Math.ceil((retryState().until - Date.now()) / 1000));
+  }
+
+  async function checkPin(username, pin) {
+    const account = read();
+    if (!account || waitSeconds()) return false;
+    const hash = await fingerprint(pin, account.salt);
+    if (read()?.salt !== account.salt || waitSeconds()) return false;
+    if (hash === account.hash && username === account.username) {
+      localStorage.removeItem(retryKey);
+      return true;
+    }
+    const failures = Math.min(10, retryState().failures + 1);
+    const seconds = failures < 5 ? 0 : Math.min(900, 30 * 2 ** (failures - 5));
+    localStorage.setItem(retryKey, JSON.stringify({failures, until: Date.now() + seconds * 1000}));
+    return false;
   }
 
   async function verify(username, pin) {
-    const account = read();
-    if (!account) return false;
-    const hash = await fingerprint(pin, account.salt);
-    return hash === account.hash && username === account.username;
+    // Bei mehreren offenen Tabs immer nur eine Anmeldung gleichzeitig prüfen.
+    if (globalThis.navigator?.locks) {
+      return navigator.locks.request('entdeckerland.pin', () => checkPin(username, pin));
+    }
+    return checkPin(username, pin);
   }
 
   function today() {
@@ -51,11 +82,11 @@ const family = (() => {
   function addChild(name, birthday, avatar) {
     const account = read();
     const date = new Date(birthday);
-    if (!name.trim() || !avatars.includes(avatar) || !Number.isFinite(date.getTime()) ||
+    if (!name.trim() || name.length > 20 || birthday < '1900-01-01' || !avatars.includes(avatar) || !Number.isFinite(date.getTime()) ||
         birthday > today() || date.toISOString().slice(0,10) !== birthday) {
       throw new Error('Ungültiges Kinderprofil');
     }
-    const child = {id: crypto.randomUUID(), name, birthday, avatar};
+    const child = {id: crypto.randomUUID(), name: name.trim(), birthday, avatar};
     account.children.push(child);
     localStorage.setItem(accountKey, JSON.stringify(account));
     return child;
@@ -84,5 +115,5 @@ const family = (() => {
     return child;
   }
 
-  return {read, create, verify, addChild, select, selected, today, updateSelected};
+  return {read, create, verify, waitSeconds, newPinLength, addChild, select, selected, today, updateSelected};
 })();

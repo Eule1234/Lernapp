@@ -1,4 +1,4 @@
-const version = 'entdeckerland-v9';
+const version = 'entdeckerland-v11';
 const files = [
   "css/fuchs.css",
   "js/fuchs.js",
@@ -95,7 +95,11 @@ const files = [
 
 // Nur statische App-Dateien speichern. Profile bleiben im lokalen Familienspeicher.
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(version).then(cache => cache.addAll(files)));
+  event.waitUntil(caches.open(version).then(cache => Promise.all(files.map(async file => {
+    const response = await fetch(file, {credentials:'omit', mode:'same-origin'});
+    if (!response.ok) throw new Error('App-Datei nicht verfügbar: ' + file);
+    if (!response.redirected && !noStore(response)) await cache.put(file, response);
+  }))));
 });
 
 self.addEventListener('activate', event => {
@@ -106,6 +110,10 @@ self.addEventListener('activate', event => {
     await self.clients.claim();
   })());
 });
+
+function noStore(response) {
+  return /\bno-store\b/i.test(response.headers.get('Cache-Control') || '');
+}
 
 const paths = new Set(files.map(file => new URL(file, self.registration.scope).pathname));
 self.addEventListener('fetch', event => {
@@ -126,6 +134,12 @@ self.addEventListener('fetch', event => {
       // Ohne Verbindung die zuletzt gespeicherte Version öffnen.
     }
     const cache = await caches.open(version);
+    // Keine Umleitungen oder ausdrücklich nicht speicherbaren Antworten ablegen.
+    if (response?.redirected) return response;
+    if (response && noStore(response)) {
+      await cache.delete(path);
+      return response;
+    }
     if (response?.ok) {
       await cache.put(path, response.clone()).catch(() => {});
       return response;

@@ -119,3 +119,31 @@ img { object-fit: contain; display: block; min-height: 0; max-width: 100% }
 .overview a { background:#fff8ee; color:inherit; text-decoration:none; padding:1rem; border-radius:2rem; font-weight:800; box-shadow:0 4px #dda866 }
 .overview a:hover { background:#fff }
 .overview img { width:85px; margin:auto auto .5rem }
+
+/* Positionen der Dekoration und Anfangswerte der Fortschrittsbalken */
+.flower.flower-16-5 { --x:16%;--size:5cqw }
+.flower.flower-20-3 { --x:20%;--size:3cqw }
+.flower.flower-3-3 { --x:3%;--size:3cqw }
+.flower.flower-7-4 { --x:7%;--size:4cqw }
+.flower.flower-75-4 { --x:75%;--size:4cqw }
+.flower.flower-80-4 { --x:80%;--size:4cqw }
+.flower.flower-80-5 { --x:80%;--size:5cqw }
+.flower.flower-90-3 { --x:90%;--size:3cqw }
+.flower.flower-95-4 { --x:95%;--size:4cqw }
+.star.star-13-4 { --x:13%;--y:12%;--size:4cqw }
+.star.star-14-3 { --x:14%;--y:6%;--size:3cqw }
+.star.star-23-3 { --x:23%;--y:7%;--size:3cqw }
+.star.star-24-4 { --x:24%;--y:13%;--size:4cqw }
+.star.star-27-1_8 { --x:27%;--y:15%;--size:1.8cqw }
+.star.star-33-3 { --x:33%;--y:5%;--size:3cqw }
+.star.star-36-3 { --x:36%;--y:24%;--size:3cqw }
+.star.star-40-5 { --x:40%;--y:62%;--size:5cqw }
+.star.star-54-5 { --x:54%;--y:68%;--size:5cqw }
+.star.star-6-5 { --x:6%;--y:10%;--size:5cqw }
+.star.star-65-3 { --x:65%;--y:23%;--size:3cqw }
+.star.star-74-5 { --x:74%;--y:5%;--size:5cqw }
+.star.star-78-4 { --x:78%;--y:12%;--size:4cqw }
+.star.star-81-2_6 { --x:81%;--y:12%;--size:2.6cqw }
+.star.star-92-6 { --x:92%;--y:15%;--size:6cqw }
+.track.track-empty { --value:0% }
+.track.track-third { --value:33.33333333333333% }
