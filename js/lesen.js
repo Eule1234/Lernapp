@@ -149,7 +149,7 @@ function checkAnswer(key, button) {
 function showResult(summary) {
   game.hidden = true;
   resultScreen.hidden = false;
-  foxMotion.celebrate(resultScreen, 1600);
+  foxMotion.finishRound(resultScreen);
   resultScreen.querySelector('h1').textContent = summary.stars === summary.total
     ? 'Alles richtig!' : summary.stars >= 5 ? 'Super gemacht!' : 'Gut durchgehalten!';
   resultScreen.querySelector('#first-try').textContent =
@@ -169,7 +169,10 @@ sound.onclick = () => {
   speechSynthesis.speak(voice);
 };
 
-document.querySelector('#again').onclick = begin;
+document.querySelector('#again').onclick = () => {
+  foxMotion.stop();
+  begin();
+};
 window.addEventListener('pageshow', begin);
 window.addEventListener('pagehide', () => {
   generation++;

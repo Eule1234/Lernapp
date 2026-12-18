@@ -91,7 +91,7 @@ const foxMotion = (() => {
     shake.onfinish = clear;
   }
 
-  function celebrate(board, duration = 1000) {
+  function celebrate(board, duration = 1000, finale = false) {
     clear?.();
     if (!board || reduced.matches || !Element.prototype.animate) return;
     const existing = board.querySelector('.cheer, .happy, .math-fox-cheering');
@@ -113,16 +113,32 @@ const foxMotion = (() => {
       {translate:'0 0', scale:'1', rotate:'0deg'}
     ], {duration:jumpDuration});
     const delay = jumpDuration * .22;
-    const launch = setTimeout(() => scatter(layer, fox, duration - delay, duration > 1200 ? 58 : 32), delay);
+    const launch = setTimeout(() => {
+      scatter(layer, fox, finale ? 1650 : duration - delay, finale ? 54 : 32);
+    }, delay);
+    const encore = finale && setTimeout(() => scatter(layer, fox, 1450, 34), 900);
+    const trophy = finale && board.querySelector('.cup')?.animate([
+      {scale:'.82', rotate:'-6deg'},
+      {scale:'1.08', rotate:'3deg', offset:.48},
+      {scale:'1', rotate:'0deg'}
+    ], {duration:850, easing:'ease-in-out'});
     const end = setTimeout(() => clear?.(), duration);
     clear = () => {
       clearTimeout(launch);
+      if (finale) {
+        clearTimeout(encore);
+        trophy?.cancel();
+      }
       clearTimeout(end);
       jump.cancel();
       layer.remove();
       remove?.();
       clear = undefined;
     };
+  }
+
+  function finishRound(board) {
+    celebrate(board, 2400, true);
   }
 
   greeting?.addEventListener('click', wave);
@@ -134,9 +150,9 @@ const foxMotion = (() => {
   window.addEventListener('pageshow', () => {
     wave();
     const result = document.querySelector('main.win:not([hidden]), main.reward');
-    if (result) celebrate(result, 1600);
+    if (result) finishRound(result);
   });
   window.addEventListener('pagehide', () => clear?.());
   reduced.addEventListener('change', () => clear?.());
-  return {celebrate, encourage};
+  return {celebrate, encourage, finishRound, stop: () => clear?.()};
 })();

@@ -121,6 +121,7 @@ function advanceRound() {
   answerGroup.hidden = true;
   roundActions.hidden = false;
   replay.focus();
+  foxMotion.finishRound(quiz);
 }
 
 function pauseAfterAnswer(showNextQuestion) {
@@ -161,6 +162,7 @@ function checkAnswer(button) {
 
 for (const button of answerButtons) button.onclick = () => checkAnswer(button);
 replay.onclick = () => {
+  foxMotion.stop();
   startRound();
   title.focus();
 };
