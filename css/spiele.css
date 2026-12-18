@@ -10,13 +10,20 @@
 .math-menu .math-levels small { font-size:2.5cqw }
 :is(.logic-menu,.deutsch-menu) header { left:22%;width:56% }
 :is(.logic-menu,.deutsch-menu) .subjects {
+  gap:2.4cqw;
+}
+.logic-menu .subjects {
+  inset:31% 3% 14%;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.deutsch-menu .subjects {
   inset:31% 19% 20%;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:2.4cqw;
 }
 :is(.logic-menu,.deutsch-menu) .subjects a { grid-template-rows:55% 25% 20%;padding:.8cqw 1cqw }
 :is(.logic-menu,.deutsch-menu) .subjects img { width:70%;margin:0 }
 :is(.logic-menu,.deutsch-menu) .subjects strong { font-size:2.65cqw;line-height:1.1 }
+.logic-menu .subjects strong { font-size:2.35cqw }
 :is(.logic-menu,.deutsch-menu) .subjects b { width:3.8cqw;height:3.8cqw;font-size:3.2cqw }
 .deutsch-menu .letter-icon { color:#275d48;font-size:11cqw;font-weight:900;line-height:1 }
 .trace-menu .letter-icon.thin { font-weight:400 }
@@ -180,4 +187,13 @@
     grid-template-columns:repeat(3,minmax(0,1fr));
     left:22%; right:22%;
   }
+}
+
+.matrix-icon {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:.55cqw;
+  width:11cqw; aspect-ratio:1; transform:rotate(-6deg);
+}
+.matrix-icon i { background:#7947be; border-radius:.8cqw; box-shadow:0 .24cqw #482789 }
+.matrix-icon :is(:first-child,:nth-child(5),:nth-child(7),:last-child) {
+  background:#ffdc52; box-shadow:0 .24cqw #da841a,inset 0 0 0 .22cqw #fff8b6;
 }

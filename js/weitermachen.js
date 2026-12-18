@@ -7,8 +7,12 @@ window.addEventListener('pageshow', () => {
   const active = {
     math: math.length > 0,
     book: child.reading?.active,
-    world: child.knowledge?.active,
-    logic: games.order || games.odd,
+    world: child.knowledge?.active || child.quiz?.active,
+    daily: child.knowledge?.active,
+    quiz: child.quiz?.active,
+    logic: games.order || games.odd || games.shapes || games.matrix,
+    matrix: games.matrix,
+    shapes: games.shapes,
     order: games.order,
     odd: games.odd
   };

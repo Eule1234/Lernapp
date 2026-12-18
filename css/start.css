@@ -21,13 +21,17 @@
   box-shadow:inset 1.2cqw 0 #c0713259,inset -1.2cqw 0 #c071324a,0 .65cqw #a25c27,0 .95cqw .8cqw #44270745;
   border:.42cqw solid #c87a34;border-radius:2.5cqw;transform:rotate(-2deg);
 }
-.home .wood { width:49%; left:45%;top:58%;height:27%;padding:2.7cqw .6cqw 2.3cqw }
-.home .wood h2 { font-size:2.95cqw }
-.home .wood p { font-size:2.28cqw }
-.home .action { width:21%;height:11%;left:59%;top:78%;transform:rotate(-2deg) }
+.home .wood { width:49%; left:45%; top:56%; height:29%; align-content:center; gap:.65cqw; padding:0 1cqw 3.2cqw;
+  background:linear-gradient(#efad61,#ffe1af 12%,#ffebc8 44%,#ffdb9d 73%,#c17a39 76%,#ffe4b4 79%,#edaa59);
+}
+.home .wood h2 { font-size:3.25cqw; line-height:1.12 }
+.home .wood p { font-size:2.35cqw; line-height:1.2 }
+.home .action { width:24%;height:12%;left:57.5%;top:79%;transform:rotate(-2deg) }
 .menu header { top:4%;left:29%;width:42% }
 .menu header h1 { padding:1.1cqw 0; font-size:3.7cqw }
 .menu header p { margin-top:1.15cqw }
+.menu:is(.knowledge-menu,:has(> .game-menu-controls)) header { left:31%;width:38% }
+.knowledge-menu > .sound { left:70.3%;right:auto }
 .game-menu-controls {
   top:5%; right:3%; max-width:26%; z-index:2;
   display:flex; align-items:center; gap:1cqw;

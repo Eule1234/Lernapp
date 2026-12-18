@@ -100,15 +100,15 @@ main :is(.subjects a,.answers .card,.answers .key,.players article,.action[data-
   .players #cards > article:has(a:active) { scale:.97 }
 
   :where(.subjects > a,.answers > .card,.food > .card,.players #cards > article)
-    > :is(img,.art,.letter-icon,.operation-icons,.odd-picture) { transition:translate 180ms ease-out }
+    > :is(img,.art,.letter-icon,.operation-icons,.odd-picture,.matrix-icon,.quiz-icon) { transition:translate 180ms ease-out }
 
   :where(.subjects > a,.answers > .card,.food > .card,.players #cards > article):not(.dragging):is(:focus-visible,[data-speaking],:has(> a:focus-visible))
-    > :is(img,.art,.letter-icon,.operation-icons,.odd-picture) { translate:0 -.7cqw }
+    > :is(img,.art,.letter-icon,.operation-icons,.odd-picture,.matrix-icon,.quiz-icon) { translate:0 -.7cqw }
 }
 
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   :where(.subjects > a,.answers > .card,.food > .card,.players #cards > article):not(:disabled,.dragging):hover
-    > :is(img,.art,.letter-icon,.operation-icons,.odd-picture) { translate:0 -.7cqw }
+    > :is(img,.art,.letter-icon,.operation-icons,.odd-picture,.matrix-icon,.quiz-icon) { translate:0 -.7cqw }
 }
 
 .action {

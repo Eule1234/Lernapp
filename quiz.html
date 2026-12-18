@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <title>Wahr oder falsch? · Entdeckerland</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/family.js" defer></script>
+  <link rel="stylesheet" href="css/versuche.css">
+  <link rel="stylesheet" href="css/fuchs.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <meta name="theme-color" content="#7134b3">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="css/geraete.css">
+  <script src="js/pwa.js" defer></script>
+  <script src="js/lernlevel.js" defer></script>
+  <script src="js/wissen-runde.js" defer></script>
+  <script src="js/versuche.js" defer></script>
+  <script src="js/fuchs.js" defer></script>
+  <script src="js/vorlesen.js" defer></script>
+  <script src="js/aussagen.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+</head>
+<body>
+  <main class="quiz-game" aria-labelledby="question">
+    <div class="land" aria-hidden="true">
+      <i class="cloud one"></i><i class="cloud two"></i><i class="cloud three"></i>
+      <i class="tree"></i><i class="tree right"></i>
+      <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
+      <i class="bush"></i><i class="bush right"></i>
+      <i class="flower flower-7-4"></i>
+      <i class="flower flower-16-5"></i>
+      <i class="flower flower-80-4"></i>
+      <i class="flower flower-90-3"></i>
+    </div>
+    <a href="wissen-auswahl.html" class="round back" aria-label="Zurück">←</a>
+    <h1 class="pill" id="question">Wahr oder falsch?</h1>
+    <button class="round sound" aria-label="Ton" hidden></button>
+    <section class="quiz-panel">
+      <div class="card" id="statement"></div>
+      <div id="answers" inert>
+        <button value="yes">✓ Wahr</button>
+        <button value="no">✕ Falsch</button>
+      </div>
+      <p class="pill" role="status"></p>
+    </section>
+    <a class="pill" id="done" href="wissen-auswahl.html" hidden>Zur Wissensauswahl ›</a>
+  </main>
+</body>
+</html>

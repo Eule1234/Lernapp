@@ -1,0 +1,26 @@
+.matrix-game #question { inset:3% 19% auto 24%; height:13%; font-size:3.2cqw }
+#matrix-level { inset:4% 2% auto auto; width:15%; height:10% }
+#tiles {
+  inset:20% auto auto 21%; width:39cqw; aspect-ratio:1;
+  display:grid; gap:.8cqw; padding:1cqw; background:#452678;
+  grid-template-columns:repeat(var(--size),1fr); grid-auto-rows:1fr;
+  border-radius:2.5cqw; box-shadow:0 .6cqw #301b56,var(--shadow);
+  touch-action:manipulation; user-select:none;
+}
+#tiles[data-size="3"] { --size:3 }
+#tiles[data-size="4"] { --size:4 }
+#tiles[data-size="5"] { --size:5 }
+#tiles button {
+  background:linear-gradient(#bc9afa,#9463dd); border-radius:1.5cqw;
+  box-shadow:inset 0 -.45cqw #713bbb,inset 0 .22cqw #ebdeff;
+  font-size:4cqw; color:#452678; cursor:pointer;
+}
+#tiles .lit { background:#ffdc4b; color:#a45309; box-shadow:0 0 1cqw #ffd84a,inset 0 0 0 .35cqw #fff7b2 }
+#tiles .found { background:#77efb4; color:#075b47; box-shadow:inset 0 -.4cqw #31bf90 }
+#tiles .miss { background:#ffb7ac; color:#932447 }
+.matrix-info { inset:32% 6% auto auto; width:29%; height:48%; padding:2cqw 1cqw }
+#counter { font-size:5cqw; color:#6435ac }
+.matrix-game #done { inset:54% 30% 24%; font-size:3cqw }
+.matrix-game.finished .matrix-info { inset:20% 25% auto; width:50%; height:30%; padding:.5cqw }
+.matrix-game.finished #step:empty { display:none }
+.matrix-game [hidden] { display:none }

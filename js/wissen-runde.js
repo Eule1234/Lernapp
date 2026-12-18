@@ -3,6 +3,7 @@ const knowledge = (() => {
   const products = ['apple', 'cheese', 'milk', 'banana', 'broccoli', 'bread', 'juice'];
   const sequence = ['wake', 'brush', 'breakfast', 'school'];
   const labels = {
+    yes: 'Wahr', no: 'Falsch',
     apple: 'Apfel', cheese: 'Käse', milk: 'Milch', banana: 'Banane',
     broccoli: 'Brokkoli', bread: 'Brot', juice: 'Saft',
     wake: 'Aufstehen', brush: 'Zähne putzen', breakfast: 'Frühstücken',
@@ -69,20 +70,24 @@ const knowledge = (() => {
     return [...shopping, ...morning, ...orderTasks(skill)];
   }
 
-  function start(childId) {
+  function start(childId, quiz = false) {
+    const key = quiz ? "quiz" : "knowledge";
     return family.updateSelected(childId, child => {
-      child.knowledge ??= {rounds: 0};
-      if (child.knowledge.active) return;
+      child[key] ??= {rounds: 0};
+      if (child[key].active) return;
       const skill = learning.level(child, 'world');
-      const tasks = createKnowledge(skill);
-      child.knowledge.active = {id: crypto.randomUUID(), index: 0, stars: 0, skill, tasks};
-    }).knowledge.active;
+      const tasks = quiz
+        ? shuffle(statements[skill - 1]).slice(0, 10).map(([prompt, truth]) =>
+          task('quiz', prompt, truth ? 'yes' : 'no', ['yes', 'no']))
+        : createKnowledge(skill);
+      child[key].active = {id: crypto.randomUUID(), index: 0, stars: 0, skill, tasks};
+    })[key].active;
   }
 
   function answer(childId, current, choice) {
     let result;
     family.updateSelected(childId, child => {
-      const stats = child.knowledge;
+      const stats = current.tasks[current.index]?.stage === 'quiz' ? child.quiz : child.knowledge;
       const round = stats?.active;
       if (!round || round.id !== current.id || round.index !== current.index) {
         throw new Error('Die Runde wurde bereits fortgesetzt.');
@@ -101,7 +106,7 @@ const knowledge = (() => {
       if (!correct && !result.lost) return;
 
       const task = {
-        id: 'wissen:' + question.stage + ':' + question.target, kind: question.stage,
+        id: question.stage === 'quiz' ? 'quiz:' + question.prompt : 'wissen:' + question.stage + ':' + question.target, kind: question.stage,
         title: question.stage === 'einkaufen' ? 'Einkauf · ' + labels[question.target] : question.prompt,
         prompt: question.stage === 'einkaufen' && !(round.skill >= 4) ? 'Finde: ' + labels[question.target]
           : question.hint ? question.prompt + ' · ' + question.hint : question.prompt,
