@@ -1,0 +1,56 @@
+.feeding h1 { inset:4% 33% auto; height:13%; font-size:3.6cqw }
+.balance { inset:5% 3% auto auto; width:24%; height:11%; display:flex; justify-content:center; gap:1cqw }
+.balance strong, #foods strong { color:#8b4800 }
+#pet { left:10%; top:21%; width:29%; aspect-ratio:1 }
+#face { position:relative; width:100%; height:100%; transform-origin:50% 85% }
+#portrait,#jaw { position:absolute; inset:0; width:100%; height:100% }
+#portrait { outline:.65cqw solid white; box-shadow:0 1cqw 1cqw #55278650 }
+#jaw {
+  visibility:hidden; transform-origin:var(--x) var(--y);
+  mask-image:radial-gradient(ellipse 17% 13% at var(--x) var(--y), black 55%, transparent);
+}
+#message { inset:auto auto 6% 3%; width:43%; height:12%; font-size:2.15cqw }
+.pantry { inset:22% 4% 6% 48%; padding:1.7cqw; grid-template-rows:15% 57% 22%; gap:3% }
+#foods { display:grid; width:100%; height:100%; gap:1cqw; grid-template-columns:repeat(3,minmax(0,1fr)) }
+#foods button {
+  background:#fff; border-radius:2cqw; font-size:2cqw; padding:.6cqw 0;
+  grid-template-rows:52% 23% 25%; box-shadow:0 .4cqw #dfb174;
+}
+#foods span { font-size:5.5cqw }
+#foods .chosen { background:#fff2a5; border-color:#ed9e14 }
+.pantry button:enabled { cursor:pointer; touch-action:manipulation }
+.pantry button:disabled:not(.chosen) { filter:grayscale(.8); opacity:.64 }
+#feed { width:78%; height:100%; font-size:2.6cqw }
+#bite,.love i { position:absolute; opacity:0; pointer-events:none }
+#bite { left:var(--x); top:var(--y); font-size:7cqw; line-height:1 }
+.love i { color:#ed3570; font: bold 5cqw/1 Arial; text-shadow:0 .2cqw white; top:15%; left:0 }
+.love i:nth-child(2) { left:84%; top:24%; font-size:6cqw }
+.love i:last-child { left:65%; top:10%; font-size:4cqw }
+#face { animation:breathe 3s ease-in-out infinite }
+.eating #face { animation:nibble .36s .5s 4 ease-in-out, bounce .55s 1.95s ease-in-out }
+.eating #jaw { visibility:visible; animation:chew .36s .5s 4 ease-in-out }
+.eating #bite { animation:snack 1.95s ease-in-out }
+.eating .love i { animation:love 1.35s 1s ease-out }
+.eating .love i:nth-child(2) { animation-delay:1.17s }
+.eating .love i:last-child { animation-delay:1.26s }
+@keyframes breathe { 50% { transform:translateY(-1.5%) rotate(-1.5deg) } }
+@keyframes snack {
+  0% { opacity:0; transform:translate(24cqw,8cqw) rotate(35deg) }
+  12% { opacity:1 }
+  27%,36% { opacity:1; transform:translate(-40%,-40%) scale(.9) }
+  46%,54% { opacity:1; transform:translate(-45%,-45%) scale(.65) rotate(-12deg) }
+  65%,73% { opacity:1; transform:translate(-50%,-45%) scale(.4) }
+  87%,100% { opacity:0; transform:translate(-50%,-50%) scale(0) }
+}
+@keyframes nibble { 50% { transform:scale(1.035,.96) rotate(2deg) } }
+@keyframes chew { 50% { transform:scale(1.13,.48) translateY(-1%) } }
+@keyframes bounce { 45% { transform:translateY(-7%) rotate(-5deg) } 80% { transform:scale(1.04,.97) } }
+@keyframes love {
+  0% { transform:scale(.25) }
+  30%,65% { opacity:1 }
+  100% { transform:translateY(-140%) scale(1.1) rotate(18deg) }
+}
+@media (prefers-reduced-motion:reduce) {
+  #pet *, #face { animation:none !important }
+  .eating .love i { opacity:1 }
+}

@@ -1,5 +1,6 @@
-const version = 'entdeckerland-v42';
+const version = 'entdeckerland-v43';
 const files = [
+  "fuettern.html", "css/fuettern.css", "js/fuettern.js",
   "wissen-auswahl.html", "quiz.html", "css/quiz.css", "js/quiz.js", "js/aussagen.js",
   "matrix.html", "css/matrix.css", "js/matrix.js",
   "formen.html", "css/formen.css", "js/formen.js",

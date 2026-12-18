@@ -20,6 +20,8 @@ function configureBackLinks() {
   }
   if (document.querySelector('.profile') && source === 'spiele') {
     back.href = 'spielauswahl.html';
+    const feed = document.querySelector('.feed-link');
+    if (feed) feed.href = 'fuettern.html?von=spiele';
     document.querySelector('.settings').href = 'eltern.html?von=spielprofil';
   }
   if (document.querySelector('.order') && source === 'logik') {

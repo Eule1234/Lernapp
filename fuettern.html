@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <title>Tier füttern · Entdeckerland</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/familie.css">
+  <script src="js/family.js" defer></script>
+  <link rel="stylesheet" href="css/profil.css">
+  <script src="js/portraits.js" defer></script>
+  <link rel="stylesheet" href="css/fuettern.css">
+  <script src="js/fuettern.js" defer></script>
+  <meta name="theme-color" content="#7134b3">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="css/geraete.css">
+  <script src="js/pwa.js" defer></script>
+</head>
+<body>
+  <main class="feeding" aria-label="Tier füttern">
+    <div class="land" aria-hidden="true">
+      <i class="cloud one"></i><i class="cloud two"></i><i class="cloud three"></i>
+      <i class="tree"></i><i class="tree right"></i>
+      <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
+      <i class="bush"></i><i class="bush right"></i>
+      <i class="star star-23-3"></i>
+      <i class="star star-27-1_8"></i>
+      <i class="star star-65-3"></i>
+      <i class="star star-81-2_6"></i>
+      <i class="flower flower-3-3"></i>
+      <i class="flower flower-7-4"></i>
+      <i class="flower flower-16-5"></i>
+      <i class="flower flower-20-3"></i>
+      <i class="flower flower-75-4"></i>
+      <i class="flower flower-80-5"></i>
+      <i class="flower flower-90-3"></i>
+      <i class="flower flower-95-4"></i>
+    </div>
+    <a href="profil.html" class="round back" aria-label="Zurück zum Profil">←</a>
+    <h1 class="pill">Tier füttern</h1>
+    <p class="pill balance">Verfügbar <strong id="balance"></strong></p>
+    <section id="pet" aria-label="Mein Tier">
+      <div id="face">
+        <span id="portrait"><img alt=""></span>
+        <span id="jaw" aria-hidden="true"><img alt=""></span>
+        <span id="bite" aria-hidden="true"></span>
+      </div>
+      <div class="love" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></div>
+    </section>
+    <p class="pill" id="message" role="status"></p>
+    <section class="card pantry">
+      <h2>Futter kaufen</h2>
+      <div id="foods"></div>
+      <button class="action" id="feed" disabled>Füttern</button>
+    </section>
+  </main>
+</body>
+</html>
