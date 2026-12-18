@@ -28,7 +28,8 @@
 .menu header { top:4%;left:29%;width:42% }
 .menu header h1 { padding:1.1cqw 0; font-size:3.7cqw }
 .menu header p { margin-top:1.15cqw }
-[data-game-menu] > .sound { left:11%; right:auto }
+.menu[data-game-menu] header { left:31%; width:38% }
+[data-game-menu] > .sound { left:70.3%; right:auto }
 .subjects { inset:29% 3% 13%;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5cqw }
 .subjects a {
   position:relative; display:grid; grid-template-rows: 51% 16% 11% 22%; place-items:center;

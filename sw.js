@@ -1,4 +1,4 @@
-const version = 'entdeckerland-v14';
+const version = 'entdeckerland-v15';
 const files = [
   "formen.html", "css/formen.css", "js/formen.js",
   "js/vorlesen.js",
