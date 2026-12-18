@@ -16,6 +16,12 @@ function showError() {
   feedback.textContent = 'Bitte öffne das Spiel über dein Profil erneut.';
 }
 
+function showProgress() {
+  game.querySelector('.progress b').textContent = `${round.index} / ${round.questions.length}`;
+  game.querySelector('.track').style.setProperty('--value', `${round.index / round.questions.length * 100}%`);
+  game.querySelector('#score').textContent = round.stars;
+}
+
 function begin() {
   clearTimeout(timer);
   vorlesen.stop();
@@ -33,6 +39,7 @@ function begin() {
     round = reading.start(childId);
     resultScreen.hidden = true;
     game.hidden = false;
+    showProgress();
     drawQuestion();
   } catch {
     showError();
@@ -93,10 +100,6 @@ async function drawQuestion(retry = false) {
   const next = round.questions[round.index + 1];
   if (next) preloaded = preparePicture(next.key);
   changing = false;
-  const number = round.index + 1;
-  game.querySelector('.progress b').textContent = number + ' / ' + round.questions.length;
-  game.querySelector('.track').style.setProperty('--value', number / round.questions.length * 100 + '%');
-  game.querySelector('#score').textContent = round.stars;
   attempts.show(round.lostHearts);
   feedback.textContent = question.wrong.length ? 'Versuch es noch einmal!' : '';
   answers.replaceChildren();
@@ -136,7 +139,7 @@ function checkAnswer(key, button) {
     [...answers.children].find(item => item.value === target).classList.add('right');
     for (const answer of answers.children) answer.disabled = true;
     feedback.textContent = result.earned ? 'Richtig! +1 Stern' : 'Jetzt stimmt’s!';
-    game.querySelector('#score').textContent = round.stars;
+    showProgress();
     if (result.summary) {
       timer = setTimeout(() => showResult(result.summary), 750);
     } else {

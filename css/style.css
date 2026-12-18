@@ -78,6 +78,39 @@ main :is(.subjects a,.answers .card,.answers .key,.players article,.action[data-
   outline-offset: -.4cqw;
 }
 .action[data-round-choice][data-speaking] { text-shadow:none }
+
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes choice-enter {
+    from { translate:0 1cqw }
+    to { translate:0 0 }
+  }
+
+  /* Move the row as a unit where cards have their own drag or feedback motion. */
+  :where(.order:not(.daily) .answers,.math-task .answers),
+  :where(.subjects > a,.answers > .card,.food > .card,.players #cards > article,#practice-list .exercise,[data-round-choice]):not(:where(.order:not(.daily) .answers > .card)) {
+    animation:choice-enter 280ms ease-out var(--choice-delay, 0ms) backwards;
+    transition:scale 150ms ease-out;
+  }
+
+  :where(.subjects,.answers,.food,.players #cards,#practice-list) > :nth-child(2) { --choice-delay:40ms }
+  :where(.subjects,.answers,.food,#practice-list) > :nth-child(3) { --choice-delay:80ms }
+  :where(.subjects,.answers,.food,#practice-list) > :nth-child(4) { --choice-delay:120ms }
+
+  :is(.subjects > a,.answers > .card,.food > .card,#practice-list .exercise,[data-round-choice]):not(:where(.order:not(.daily) .answers > .card)):not(:disabled):active,
+  .players #cards > article:has(a:active) { scale:.97 }
+
+  :where(.subjects > a,.answers > .card,.food > .card,.players #cards > article)
+    > :is(img,.art,.letter-icon,.operation-icons,.odd-picture) { transition:translate 180ms ease-out }
+
+  :where(.subjects > a,.answers > .card,.food > .card,.players #cards > article):not(.dragging):is(:focus-visible,[data-speaking],:has(> a:focus-visible))
+    > :is(img,.art,.letter-icon,.operation-icons,.odd-picture) { translate:0 -.7cqw }
+}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  :where(.subjects > a,.answers > .card,.food > .card,.players #cards > article):not(:disabled,.dragging):hover
+    > :is(img,.art,.letter-icon,.operation-icons,.odd-picture) { translate:0 -.7cqw }
+}
+
 .action {
   background:linear-gradient(#b57cf0,#7c46ce);
   color:white;

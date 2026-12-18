@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="assets/icon-192.png" type="image/png">
-  <title>Lesen · Entdeckerland</title>
+  <title>Wörter lernen · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/navigation.js" defer></script>
   <link rel="stylesheet" href="css/lesen.css">
@@ -27,7 +27,7 @@
   <script src="js/fuchs.js" defer></script>
 </head>
 <body>
-  <main class="quiz read-task" aria-label="Lesen">
+  <main class="quiz read-task" aria-label="Wörter lernen">
     <div class="land" aria-hidden="true">
       <i class="cloud one"></i><i class="cloud two"></i><i class="cloud three"></i>
       <i class="tree"></i><i class="tree right"></i>
@@ -46,10 +46,10 @@
       <i class="flower flower-90-3"></i>
       <i class="flower flower-95-4"></i>
     </div>
-    <a href="spielauswahl.html" class="round back" aria-label="Zurück">←</a>
-    <div class="pill progress">
-      <i class="star" aria-hidden="true"></i>
-      <div class="track"></div><b></b>
+    <a href="deutsch-auswahl.html" class="round back" aria-label="Zurück zu Deutsch">←</a>
+    <div class="pill progress progress-moving">
+      <div class="track" aria-hidden="true"><i class="star"></i></div>
+      <b></b>
     </div>
     <div class="score"><i class="star" aria-hidden="true"></i><b id="score" aria-label="Sterne"></b></div>
     <button type="button" class="round sound" aria-label="Aufgabe und Wörter vorlesen"></button>
@@ -59,7 +59,7 @@
     <img class="mascot happy" alt="" src="assets/01-Figuren/fuchs-jubel.webp">
     <p id="hint" role="status"></p>
   </main>
-  <main id="reading-result" class="quiz win" aria-label="Lesen – Ergebnis" hidden>
+  <main id="reading-result" class="quiz win" aria-label="Wörter lernen – Ergebnis" hidden>
     <div class="land" aria-hidden="true">
       <i class="cloud one"></i><i class="cloud two"></i>
       <i class="hill far"></i><i class="hill"></i>
@@ -73,7 +73,7 @@
       <strong><i class="star" aria-hidden="true"></i> <span id="reward"></span></strong>
     </header>
     <button type="button" class="action" id="again" data-round-choice>Noch einmal</button>
-    <a class="action orange" href="spielauswahl.html" data-round-choice>Weiter</a>
+    <a class="action orange" href="deutsch-auswahl.html" data-round-choice>Weiter</a>
   </main>
 </body>
 </html>

@@ -54,6 +54,47 @@ test('Stummschalten beendet die Ansage und speichert den Zustand', () => {
   assert.equal(spoken().text, 'Kuh');
 });
 
+test('Der Lautsprecher startet eine blockierte Ansage, ohne Audio stummzuschalten', () => {
+  const { voice, localStorage, spoken } = setup();
+  const button = new Element('button');
+  const card = new Element();
+  let finished = 0;
+  voice.connect(button, () => assert.fail('Die wartende Ansage soll fortgesetzt werden'));
+  voice.speak([{ text: 'Frage' }, { text: 'Antwort', element: card }], {
+    onFinish: () => finished++
+  });
+  const blocked = spoken();
+  blocked.onerror({ error: 'not-allowed' });
+  assert.equal(button.attributes.get('aria-label'), 'Vorlesen starten');
+  assert.equal(finished, 0);
+  button.dispatchEvent(new Event('click'));
+  assert.equal(localStorage.getItem('entdeckerland.audio.stumm'), 'false');
+  assert.equal(spoken().text, 'Frage');
+  blocked.onend();
+  assert.equal(spoken().text, 'Frage');
+  spoken().onend();
+  spoken().onstart();
+  assert.ok(card.hasAttribute('data-speaking'));
+  spoken().onend();
+  assert.ok(!card.hasAttribute('data-speaking'));
+  assert.equal(finished, 1);
+});
+
+test('Eine neue Ansage ersetzt eine blockierte Ansage', () => {
+  const { voice, spoken, window } = setup();
+  const firstClick = () => {
+    const event = new Event('click');
+    Object.defineProperty(event, 'isTrusted', { value: true });
+    window.dispatchEvent(event);
+  };
+  voice.speak('Alte Frage');
+  spoken().onerror({ error: 'not-allowed' });
+  voice.speak('Neue Frage');
+  spoken().onerror({ error: 'not-allowed' });
+  firstClick();
+  assert.equal(spoken().text, 'Neue Frage');
+});
+
 test('Beim Verlassen der Seite endet die Ansage', () => {
   const { voice, window, spoken } = setup();
   voice.speak('Was möchtest du spielen?');

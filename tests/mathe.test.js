@@ -68,6 +68,19 @@ test('Mathe: Doppeltipp kostet nur ein Herz, nach Korrektur gibt es keinen Stern
   assert.equal(current().stars,0);
 });
 
+test('Mathe zeigt die passenden Bildzeichen mit Textalternative in Plus- und Minusaufgaben', () => {
+  for (const [mode, filename] of [['plus', 'Plus'], ['minus', 'Minus']]) {
+    const { startRound, current, parts } = setup(mode, 'einfach');
+    startRound();
+    const [left, , right] = current().questions[0].expression.split(' ');
+    const [first, sign, last] = parts['#math-sum'].children;
+    assert.equal(first.textContent.trim(), left);
+    assert.equal(sign.src, `assets/03-Spielmotive/Entdeckerland_${filename}.png`);
+    assert.equal(sign.alt, mode);
+    assert.equal(last.textContent.trim(), right + ' = ?');
+  }
+});
+
 test('Mathe: Abschlussanimation erst am Ende, erneute Runde ohne doppelte Gutschrift', () => {
   const { startRound, current, buttons, advance, celebrations, family, parts } = setup('gemischt','mittel');
   startRound();

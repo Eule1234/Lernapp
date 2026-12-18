@@ -3,20 +3,24 @@
 .math-menu header { left:13%;width:74% }
 .math-menu .subjects { grid-template-columns:repeat(3,1fr) }
 .math-menu .subjects a { grid-template-rows:65% 35% }
-.math-menu .subjects span { font-size:9cqw;line-height:1 }
+.math-menu .operation-icons { display:flex; align-items:center; justify-content:center; width:82%; height:100%; min-height:0 }
+.math-menu .operation-icons img { width:min(50%,12cqw); margin:0 }
 .math-menu .subjects strong { font-size:3.7cqw }
 .math-menu .math-levels a { grid-template-rows:auto auto;place-content:center;gap:1cqw }
 .math-menu .math-levels small { font-size:2.5cqw }
-.logic-menu header { left:22%;width:56% }
-.logic-menu .subjects {
+:is(.logic-menu,.deutsch-menu) header { left:22%;width:56% }
+:is(.logic-menu,.deutsch-menu) .subjects {
   inset:31% 19% 20%;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:2.4cqw;
 }
-.logic-menu .subjects a { grid-template-rows:55% 25% 20%;padding:.8cqw 1cqw }
-.logic-menu .subjects img { width:70%;margin:0 }
-.logic-menu .subjects strong { font-size:2.65cqw;line-height:1.1 }
-.logic-menu .subjects b { width:3.8cqw;height:3.8cqw;font-size:3.2cqw }
+:is(.logic-menu,.deutsch-menu) .subjects a { grid-template-rows:55% 25% 20%;padding:.8cqw 1cqw }
+:is(.logic-menu,.deutsch-menu) .subjects img { width:70%;margin:0 }
+:is(.logic-menu,.deutsch-menu) .subjects strong { font-size:2.65cqw;line-height:1.1 }
+:is(.logic-menu,.deutsch-menu) .subjects b { width:3.8cqw;height:3.8cqw;font-size:3.2cqw }
+.deutsch-menu .letter-icon { color:#275d48;font-size:11cqw;font-weight:900;line-height:1 }
+.trace-menu .letter-icon.thin { font-weight:400 }
+.deutsch-menu.trace-menu .subjects a { grid-template-rows:68% 32% }
 :is(.math-task, .odd-game) > .progress { top:21%;left:36% }
 .math-task > .question { top:3.5%;left:24.5%;min-height:11% }
 .odd-game header { inset:3.5% 18% auto }
@@ -65,6 +69,7 @@
 }
 .math-fox img { width:100%;height:auto }
 .sum { top:37%;left:30%;width:64%;font-size:11cqw;font-weight:900;letter-spacing:.2cqw }
+.sum .math-operator { display:inline-block; width:1em; height:1em; vertical-align:middle }
 .math-task[data-level="schwer"] .sum { font-size:8cqw }
 .answers { display:grid; gap:1.8cqw }
 .math-task .answers { inset:66% 7% 12% 32%;grid-template-columns:repeat(3,1fr) }

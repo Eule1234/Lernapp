@@ -71,6 +71,18 @@ function showProgress(solved) {
   starCount.textContent = round.stars;
 }
 
+function showExpression(expression) {
+  const [left, sign, right] = expression.split(' ');
+  const plus = sign === '+';
+  const image = document.createElement('img');
+  image.className = 'math-operator';
+  image.alt = plus ? 'plus' : 'minus';
+  image.src = plus
+    ? 'assets/03-Spielmotive/Entdeckerland_Plus.png'
+    : 'assets/03-Spielmotive/Entdeckerland_Minus.png';
+  sum.replaceChildren(left + ' ', image, ' ' + right + ' = ?');
+}
+
 function showQuestion() {
   const question = round.questions[round.index];
   const nearbyNumbers = Array.from({ length: (limits[round.skill - 1] ?? max) + 1 }, (_, number) => number)
@@ -80,7 +92,7 @@ function showQuestion() {
 
   attempts.show(round.lostHearts);
   showProgress(round.index);
-  sum.textContent = question.expression;
+  showExpression(question.expression);
   feedback.textContent = '';
   thinkingFox.hidden = false;
   cheeringFox.hidden = true;

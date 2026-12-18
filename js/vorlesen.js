@@ -10,43 +10,55 @@ const vorlesen = (() => {
   function stop() {
     active?.highlighted?.removeAttribute('data-speaking');
     active = undefined;
+    updateButtons();
     synthesis?.cancel();
   }
 
-  function speak(message, { onFinish } = {}) {
+  function speak(message, { onStart, onFinish } = {}) {
     if (!available || muted || !message) {
       onFinish?.();
       return;
     }
     stop();
     const parts = typeof message === 'string' ? [{ text: message }] : message;
-    const reading = { onFinish, highlighted: null };
+    const reading = { onFinish, highlighted: null, pending: null, utterance: null };
     active = reading;
 
     function next(index) {
       const part = parts[index];
       if (!part) {
         active = undefined;
+        updateButtons();
         onFinish?.();
         return;
       }
 
       const speech = new Utterance(part.text);
+      reading.utterance = speech;
       speech.lang = 'de-DE';
       speech.rate = .8;
       speech.onstart = () => {
-        if (active !== reading) return;
+        if (active !== reading || reading.utterance !== speech) return;
+        if (index === 0) onStart?.();
         reading.highlighted = part.element;
         part.element?.setAttribute('data-speaking', '');
       };
       speech.onend = () => {
-        if (active !== reading) return;
+        if (active !== reading || reading.utterance !== speech) return;
         part.element?.removeAttribute('data-speaking');
         reading.highlighted = null;
         next(index + 1);
       };
-      speech.onerror = () => {
-        if (active !== reading) return;
+      speech.onerror = event => {
+        if (active !== reading || reading.utterance !== speech) return;
+        if (event.error === 'not-allowed') {
+          reading.highlighted?.removeAttribute('data-speaking');
+          reading.highlighted = null;
+          reading.utterance = null;
+          reading.pending = () => next(index);
+          updateButtons();
+          return;
+        }
         stop();
         onFinish?.();
       };
@@ -57,7 +69,21 @@ const vorlesen = (() => {
   }
 
   function updateButtons() {
-    for (const button of buttons) button.setAttribute('aria-pressed', String(muted));
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(muted));
+      const waiting = !muted && active?.pending;
+      button.setAttribute('aria-label', waiting ? 'Vorlesen starten' : 'Audio stummschalten');
+      button.title = waiting ? 'Vorlesen starten' : muted ? 'Audio einschalten' : 'Audio stummschalten';
+    }
+  }
+
+  function startPending() {
+    const pending = active?.pending;
+    if (muted || !pending) return false;
+    active.pending = null;
+    updateButtons();
+    pending();
+    return true;
   }
 
   function setMuted(value) {
@@ -84,9 +110,9 @@ const vorlesen = (() => {
     if (button.hidden) return;
 
     buttons.add(button);
-    button.setAttribute('aria-label', 'Audio stummschalten');
     updateButtons();
     button.addEventListener('click', () => {
+      if (startPending()) return;
       setMuted(!muted);
       try {
         localStorage.setItem(storageKey, String(muted));
@@ -105,10 +131,22 @@ const vorlesen = (() => {
     speak(heading ? [{ text: heading }, prompt, ...choices] : [prompt, ...choices]);
   }
 
+  function readMenu(menu) {
+    const prompt = menu.querySelector('header p').textContent;
+    const choices = [...menu.querySelectorAll('.subjects a')].map(element => ({
+      element,
+      text: element.querySelector('strong').textContent
+    }));
+    speak([{ text: prompt }, ...choices]);
+  }
+
   restore();
   window.addEventListener('pageshow', restore);
   window.addEventListener('storage', event => {
     if (event.key === storageKey || event.key === null) restore();
+  });
+  window.addEventListener('click', event => {
+    if (event.isTrusted && !buttons.has(event.target)) startPending();
   });
   window.addEventListener('pagehide', stop);
 
@@ -119,5 +157,5 @@ const vorlesen = (() => {
     window.addEventListener('pageshow', readOptions);
   }
 
-  return { connect, readRoundEnd, speak, stop };
+  return { connect, readMenu, readRoundEnd, speak, stop };
 })();

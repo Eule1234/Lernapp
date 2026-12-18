@@ -28,7 +28,12 @@
 .menu header { top:4%;left:29%;width:42% }
 .menu header h1 { padding:1.1cqw 0; font-size:3.7cqw }
 .menu header p { margin-top:1.15cqw }
-[data-game-menu] > .sound { left:11%; right:auto }
+.game-menu-controls {
+  top:5%; right:3%; max-width:26%; z-index:2;
+  display:flex; align-items:center; gap:1cqw;
+}
+.game-menu-controls .sound { position:relative; inset:auto; flex:none; width:7.3cqw }
+.game-menu-controls .profile-link { min-width:0; max-width:18cqw }
 .subjects { inset:29% 3% 13%;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5cqw }
 .subjects a {
   position:relative; display:grid; grid-template-rows: 51% 16% 11% 22%; place-items:center;
@@ -39,6 +44,7 @@
 .subjects strong { font-size:3.1cqw }
 .subjects small { font-size:1.8cqw; font-weight:700 }
 .subjects b { color:white; background:var(--dot); font:900 4cqw/.98 Arial; width:4.8cqw; height:4.8cqw; border-radius:50%;box-shadow:0 .3cqw .25cqw #0003,inset 0 .23cqw .18cqw #fffb }
+
 .math { --tone:#ffcb42;--light:#ffe7ac;--dot:#fca300 }
 .book { --tone:#b9e85c;--light:#edffd2;--dot:#42b535 }
 .logic { --tone:#cf8bff;--light:#f3dcff;--dot:#9961e5 }

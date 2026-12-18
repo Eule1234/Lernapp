@@ -39,12 +39,50 @@ test('Logik-Auswahl verhindert doppelte Navigation während der Animation', asyn
   location.assign = href => visits.push(href);
   link.animate = () => ({finished:Promise.resolve()});
   window.matchMedia = () => ({matches:false});
-  page(scope,[]);
+  const ui = page(scope,['.logic-menu']);
+  ui['.logic-menu'].append(Object.assign(new Element('button'), { className:'sound' }));
   scope.document.querySelectorAll = () => [link];
+  load('vorlesen','vorlesen');
   load('logik-auswahl','gameLinks');
   const click = () => link.dispatchEvent(Object.assign(new Event('click',{cancelable:true}),{button:0}));
   click();
   click();
   await new Promise(resolve=>setImmediate(resolve));
   assert.deepEqual(visits,['passt-nicht.html']);
+});
+
+test('Logik-Auswahl liest beide Spiele vor und hebt die gerade genannte Karte hervor', () => {
+  const { scope, window, load } = browser();
+  const ui = page(scope,['.logic-menu']);
+  const menu = ui['.logic-menu'];
+  const sound = Object.assign(new Element('button'), { className:'sound' });
+  const cards = ['Reihenfolge', 'Was passt nicht dazu?'].map(name => {
+    const card = new Element('a');
+    card.append(Object.assign(new Element('strong'), { textContent:name }));
+    return card;
+  });
+  const question = { textContent:'Was möchtest du spielen?' };
+  menu.querySelector = selector => selector === '.sound' ? sound : question;
+  menu.querySelectorAll = () => cards;
+  scope.document.querySelectorAll = () => cards;
+  scope.family = { selected: () => ({ id:'kind' }) };
+  window.matchMedia = () => ({ matches:false });
+  let spoken;
+  window.speechSynthesis = { speak: speech => { spoken = speech; }, cancel() {} };
+  window.SpeechSynthesisUtterance = class {
+    constructor(text) { this.text = text; }
+  };
+  load('vorlesen','vorlesen');
+  load('logik-auswahl','gameLinks');
+  window.dispatchEvent(new Event('pageshow'));
+  assert.equal(sound.hidden, false);
+  assert.equal(spoken.text, question.textContent);
+  for (const card of cards) {
+    spoken.onend();
+    assert.equal(spoken.text, card.querySelector('strong').textContent);
+    spoken.onstart();
+    assert.deepEqual(cards.filter(item => item.hasAttribute('data-speaking')), [card]);
+  }
+  sound.dispatchEvent(new Event('click'));
+  assert.ok(cards.every(card => !card.hasAttribute('data-speaking')));
 });

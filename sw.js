@@ -1,6 +1,12 @@
-const version = 'entdeckerland-v14';
+const version = 'entdeckerland-v41';
 const files = [
   "js/vorlesen.js",
+  "deutsch-auswahl.html",
+  "buchstaben-auswahl.html",
+  "buchstaben.html",
+  "js/buchstaben.js",
+  "css/buchstaben.css",
+  "assets/02-Hintergruende/sandkasten-sand.jpg",
   "assets/sterntiere.webp",
   "css/fuchs.css",
   "js/fuchs.js",
@@ -72,6 +78,8 @@ const files = [
   "assets/tiere.webp",
   "assets/03-Spielmotive/alltagsbilder.webp",
   "assets/03-Spielmotive/apfel.png",
+  "assets/03-Spielmotive/Entdeckerland_Plus.png",
+  "assets/03-Spielmotive/Entdeckerland_Minus.png",
   "assets/03-Spielmotive/auto.png",
   "assets/03-Spielmotive/ball.png",
   "assets/03-Spielmotive/bett.png",

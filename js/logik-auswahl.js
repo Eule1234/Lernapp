@@ -1,6 +1,17 @@
 const gameLinks = document.querySelectorAll('.logic-menu .subjects a');
+const logicMenu = document.querySelector('.logic-menu');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let openingGame = false;
+
+function readLogicMenu() {
+  if (!openingGame) vorlesen.readMenu(logicMenu);
+}
+
+vorlesen.connect(logicMenu.querySelector('.sound'), readLogicMenu);
+window.addEventListener('pageshow', () => {
+  openingGame = false;
+  if (family.selected()) readLogicMenu();
+});
 
 for (const link of gameLinks) {
   link.addEventListener('click', async event => {
@@ -10,6 +21,7 @@ for (const link of gameLinks) {
     event.preventDefault();
     if (openingGame) return;
     openingGame = true;
+    vorlesen.stop();
 
     const press = link.animate([
       { transform: 'scale(1)' },

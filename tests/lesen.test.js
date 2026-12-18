@@ -56,12 +56,17 @@ test('Verspätete Bildantwort nach Verlassen der Leseseite wird ignoriert', asyn
 test('Lesen: Fehleranimation, neun Sterne und eigener Jubel auf der Ergebnisansicht', async () => {
   const { ui, answers, advance, correct, family, events } = setup();
   await settle();
+  assert.equal(ui['.progress b'].textContent, '0 / 10');
+  assert.equal(ui['.track'].style['--value'], '0%');
   answers.children.find(b=>b!==correct()).onclick();
   assert.deepEqual(events,['retry']);
+  assert.equal(ui['.progress b'].textContent, '0 / 10');
   advance();
   for (let i=0; i<10; i++) {
     correct().onclick();
     assert.equal(events.at(-1),'correct');
+    assert.equal(ui['.progress b'].textContent, `${i + 1} / 10`);
+    assert.equal(ui['.track'].style['--value'], `${(i + 1) * 10}%`);
     advance();
     await settle();
   }
@@ -72,5 +77,6 @@ test('Lesen: Fehleranimation, neun Sterne und eigener Jubel auf der Ergebnisansi
   await settle();
   assert.equal(events.at(-1),'stop');
   assert.equal(ui['#reading-result'].hidden,true);
+  assert.equal(ui['.track'].style['--value'], '0%');
   assert.equal(family.selected().stars,9);
 });

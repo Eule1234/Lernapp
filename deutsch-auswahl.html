@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <title>Deutsch · Entdeckerland</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/family.js" defer></script>
+  <script src="js/portraits.js" defer></script>
+  <script src="js/vorlesen.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <meta name="theme-color" content="#7134b3">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="css/geraete.css">
+  <script src="js/pwa.js" defer></script>
+  <script src="js/weitermachen.js" defer></script>
+</head>
+<body>
+  <main class="menu deutsch-menu" aria-labelledby="deutsch-title" data-game-menu>
+    <div class="land" aria-hidden="true">
+      <i class="cloud one"></i><i class="cloud two"></i><i class="cloud three"></i>
+      <i class="tree"></i><i class="tree right"></i>
+      <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
+      <i class="bush"></i><i class="bush right"></i>
+      <i class="flower flower-7-4"></i><i class="flower flower-90-3"></i>
+    </div>
+    <a href="spielauswahl.html" class="round back" aria-label="Zurück zur Spielauswahl">←</a>
+    <button type="button" class="round sound" aria-label="Audio stummschalten" hidden></button>
+    <header><h1 class="pill" id="deutsch-title">Deutsch</h1><p>Was möchtest du spielen?</p></header>
+    <nav class="subjects" aria-label="Deutschspiele">
+      <a href="buchstaben-auswahl.html" class="book"><span class="letter-icon" aria-hidden="true">A</span><strong>Buchstaben nachfahren</strong><b aria-hidden="true">›</b></a>
+      <a href="lesen.html" class="book" data-game="book"><img src="assets/03-Spielmotive/buch.png" alt=""><strong>Wörter lernen</strong><b aria-hidden="true">›</b></a>
+    </nav>
+  </main>
+</body>
+</html>

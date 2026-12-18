@@ -1,0 +1,91 @@
+.trace-game h1 { inset:4% 15% auto; min-height:12%; padding:1cqw }
+.trace-game .trace-layout {
+  inset:21% 4% 4%;
+  --sand-width:min(42cqw,64dvh);
+}
+.trace-workspace {
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:var(--sand-width);
+  display:grid;
+  justify-items:center;
+  gap:1.2cqw;
+}
+.sand-tray {
+  width:100%;
+  padding:clamp(7px, 1.2cqw, 22px);
+  border-radius:3.5cqw;
+  background:repeating-linear-gradient(8deg,#ad6b3c 0 4px,#bb7947 4px 9px,#b37142 9px 13px);
+  box-shadow:inset 0 .35cqw .4cqw #ffe9a580, inset 0 -.45cqw .5cqw #5f321b80, 0 .7cqw #77442a, 0 1.1cqw 1.8cqw #56392e45;
+}
+#trace-board {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:2.4cqw;
+  cursor:crosshair;
+  touch-action:none;
+  background:
+    radial-gradient(ellipse at 44% 32%, transparent 45%, #7a472124),
+    #e6b977 url("../assets/02-Hintergruende/sandkasten-sand.jpg") center / cover no-repeat;
+  box-shadow:inset 0 .45cqw 1.2cqw #683f344d;
+}
+.trace-buttons { display:flex; justify-content:center; gap:1.2cqw }
+.trace-buttons .action { min-height:3.8cqw; padding:.65cqw 1.6cqw; font-size:2.2cqw; cursor:pointer }
+.trace-buttons button:disabled { opacity:.6; cursor:default }
+.trace-guide {
+  position:absolute;
+  inset:0 0 0 auto;
+  width:calc((100% - var(--sand-width)) / 2 - 2.2cqw);
+  display:grid;
+  align-content:start;
+  padding-top:3cqw;
+  justify-items:center;
+  gap:1cqw;
+}
+.trace-instruction { width:100%; padding:1.3cqw; gap:.6cqw; border-radius:2.5cqw }
+.trace-instruction h2 { width:100%; min-height:2.25em; font-size:2.75cqw; line-height:1.12 }
+.trace-instruction p { font-size:1.85cqw }
+#trace-level { color:#674484 }
+.trace-progress { width:100%; min-height:4cqw; padding:0 .85cqw; font-size:1.8cqw }
+.trace-progress .star { font-size:2.7cqw }
+#trace-status { width:100%; height:2.4em; line-height:1.2; color:#523053 }
+.trace-fox {
+  position:absolute;
+  left:-3.2cqw;
+  bottom:5%;
+  width:min(28cqw,45dvh,calc((100% - var(--sand-width)) / 2 + 2.2cqw));
+  aspect-ratio:1;
+}
+.trace-fox img {
+  width:100%;
+  height:100%;
+  scale:1.32;
+  transform-origin:50% 66%;
+}
+.trace-fox #trace-cheering { animation:trace-cheer .65s ease-out }
+@keyframes trace-cheer {
+  40% { transform:translateY(-10%) rotate(-6deg) }
+  75% { transform:translateY(0) rotate(3deg) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .trace-fox #trace-cheering { animation:none }
+}
+.trace-result #trace-again { cursor:pointer; touch-action:manipulation }
+.trace-result h1:focus { outline:none }
+.trace-game[hidden], .trace-result[hidden], .trace-game [hidden] { display:none }
+
+@media (orientation:portrait) {
+  main.trace-game { width:min(100vw,70dvh); aspect-ratio:1 / 1.32 }
+  .trace-game h1 { min-height:9% }
+  .trace-game .trace-layout { inset:18% 6% 4%; --sand-width:min(66cqw,45dvh) }
+  .trace-workspace { top:31cqw }
+  .trace-guide { inset:0 0 auto 26%; width:auto; padding-top:0 }
+  .trace-instruction h2 { min-height:1.15em }
+  .trace-fox { top:0; bottom:auto; left:-4cqw; width:29% }
+  .trace-progress { width:72%; min-height:5cqw; font-size:2.7cqw }
+  .trace-instruction p, .trace-buttons .action { font-size:3cqw }
+  .trace-buttons .action { min-height:6cqw; padding:1cqw 2.5cqw }
+}

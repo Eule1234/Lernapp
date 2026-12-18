@@ -2,12 +2,7 @@ const query = new URLSearchParams(location.search);
 const gameMenu = document.querySelector('[data-game-menu]');
 
 function readGameMenu() {
-  const prompt = gameMenu.querySelector('header p').textContent;
-  const choices = [...gameMenu.querySelectorAll('.subjects a')].map(element => ({
-    element,
-    text: element.querySelector('strong').textContent
-  }));
-  vorlesen.speak([{ text: prompt }, ...choices]);
+  vorlesen.readMenu(gameMenu);
 }
 
 if (gameMenu) vorlesen.connect(gameMenu.querySelector('.sound'), readGameMenu);
