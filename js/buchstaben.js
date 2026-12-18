@@ -104,9 +104,24 @@ let submitted = false;
 let promptStarted = false;
 let advanceTimer;
 
-function sampleStroke(coords) {
-  const vertices = coords.map(([x, y]) => ({ x: 40 + x * 20, y: 36 + y * 21 }));
-  return samplePath(vertices);
+function positionStrokes(letter) {
+  const isLowercase = Object.hasOwn(lowercaseStrokes, letter);
+  const glyph = isLowercase ? lowercaseStrokes[letter] : letterStrokes[letter];
+  const scaleX = 20;
+  const scaleY = 21;
+  let offsetX = 40;
+  let offsetY = 36;
+  if (isLowercase) {
+    const points = glyph.flat();
+    const xs = points.map(([x]) => x);
+    const ys = points.map(([, y]) => y);
+    offsetX = (board.width - (Math.min(...xs) + Math.max(...xs)) * scaleX) / 2;
+    offsetY = (board.height - (Math.min(...ys) + Math.max(...ys)) * scaleY) / 2;
+  }
+  return glyph.map(stroke => stroke.map(([x, y]) => ({
+    x: offsetX + x * scaleX,
+    y: offsetY + y * scaleY
+  })));
 }
 
 function samplePath(vertices) {
@@ -196,7 +211,7 @@ function updateProgress(completed) {
 function showTask() {
   const letter = letters[taskIndex];
   const lowercase = Object.hasOwn(lowercaseStrokes, letter);
-  strokes = (lowercase ? lowercaseStrokes : letterStrokes)[letter].map(sampleStroke);
+  strokes = positionStrokes(letter).map(samplePath);
   submitted = false;
   taskHadMistake = false;
   promptStarted = false;

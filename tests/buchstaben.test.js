@@ -28,20 +28,24 @@ function tracing(mode) {
   scope.setTimeout = callback => { advance = callback; };
   scope.foxMotion = { stop() {}, finishRound() {} };
   load('vorlesen', 'vorlesen');
-  const glyphs = load('buchstaben', '({...letterStrokes, ...lowercaseStrokes})');
+  const positionStrokes = load('buchstaben', 'positionStrokes');
   window.dispatchEvent(new Event('pageshow'));
 
   function send(type, [x, y]) {
+    sendPoint(type, { x: 40 + 20 * x, y: 36 + 21 * y });
+  }
+
+  function sendPoint(type, { x, y }) {
     board.dispatchEvent(Object.assign(new Event(type), {
-      pointerId: 1, button: 0, clientX: 40 + 20 * x, clientY: 36 + 21 * y
+      pointerId: 1, button: 0, clientX: x, clientY: y
     }));
   }
 
   function trace(glyph) {
-    for (const [first, ...points] of glyphs[glyph]) {
-      send('pointerdown', first);
-      for (const point of points) send('pointermove', point);
-      send('pointerup', points.at(-1) || first);
+    for (const [first, ...points] of positionStrokes(glyph)) {
+      sendPoint('pointerdown', first);
+      for (const point of points) sendPoint('pointermove', point);
+      sendPoint('pointerup', points.at(-1) || first);
     }
   }
 
@@ -49,6 +53,24 @@ function tracing(mode) {
   const click = selector => ui[selector].dispatchEvent(new Event('click'));
   return { family, ui, trace, send, read, click, guides: () => guides, advance: () => advance() };
 }
+
+test('Kleinbuchstaben liegen samt Punkten und Unterlängen mittig auf der Sandfläche', () => {
+  for (const mode of ['einfach', 'schwer']) {
+    const game = tracing(mode);
+    for (const letter of game.read('Object.keys(lowercaseStrokes)')) {
+      game.read(`letters[0] = '${letter}'; showTask()`);
+      const points = game.read('strokes.flat()');
+      for (const axis of ['x', 'y']) {
+        const values = points.map(point => point[axis]);
+        assert.ok(Math.abs((Math.min(...values) + Math.max(...values)) / 2 - 120) < .001,
+          `${mode}, ${letter}, ${axis}`);
+      }
+      game.trace(letter);
+      if (mode === 'schwer') game.click('#trace-submit');
+      assert.equal(game.read('submitted'), true, `${mode}, ${letter}`);
+    }
+  }
+});
 
 test('Kleinbuchstaben erscheinen nach vier abgeschlossenen Runden derselben Stufe und desselben Kindes', () => {
   for (const mode of ['einfach', 'schwer']) {
