@@ -9,13 +9,13 @@
 .math-menu .math-levels small { font-size:2.5cqw }
 .logic-menu header { left:22%;width:56% }
 .logic-menu .subjects {
-  inset:31% 5% 16%;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  inset:31% 3% 14%;
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:2.4cqw;
 }
 .logic-menu .subjects a { grid-template-rows:55% 25% 20%;padding:.8cqw 1cqw }
 .logic-menu .subjects img { width:70%;margin:0 }
-.logic-menu .subjects strong { font-size:2.65cqw;line-height:1.1 }
+.logic-menu .subjects strong { font-size:2.35cqw;line-height:1.1 }
 .logic-menu .subjects b { width:3.8cqw;height:3.8cqw;font-size:3.2cqw }
 :is(.math-task, .odd-game) > .progress { top:21%;left:36% }
 .math-task > .question { top:3.5%;left:24.5%;min-height:11% }
@@ -175,4 +175,13 @@
     grid-template-columns:repeat(3,minmax(0,1fr));
     left:22%; right:22%;
   }
+}
+
+.matrix-icon {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:.55cqw;
+  width:11cqw; aspect-ratio:1; transform:rotate(-6deg);
+}
+.matrix-icon i { background:#7947be; border-radius:.8cqw; box-shadow:0 .24cqw #482789 }
+.matrix-icon :is(:first-child,:nth-child(5),:nth-child(7),:last-child) {
+  background:#ffdc52; box-shadow:0 .24cqw #da841a,inset 0 0 0 .22cqw #fff8b6;
 }

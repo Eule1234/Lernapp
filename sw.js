@@ -1,5 +1,6 @@
-const version = 'entdeckerland-v15';
+const version = 'entdeckerland-v16';
 const files = [
+  "matrix.html", "css/matrix.css", "js/matrix.js",
   "formen.html", "css/formen.css", "js/formen.js",
   "js/vorlesen.js",
   "assets/sterntiere.webp",
