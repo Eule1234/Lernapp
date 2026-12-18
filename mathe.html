@@ -5,6 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
   <title>Mathe · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/family.js" defer></script>
@@ -20,6 +21,7 @@
   <script src="js/pwa.js" defer></script>
   <link rel="stylesheet" href="css/fuchs.css">
   <script src="js/fuchs.js" defer></script>
+  <script src="js/vorlesen.js" defer></script>
 </head>
 <body>
   <main class="quiz math-task" aria-label="Mathe">
@@ -41,6 +43,7 @@
       <i class="flower flower-90-3"></i>
       <i class="flower flower-95-4"></i>
     </div>
+    <button type="button" class="round sound" aria-label="Aufgabe und Auswahl vorlesen" hidden></button>
     <a href="mathe-auswahl.html" class="round back" aria-label="Zurück zur Schwierigkeit">←</a>
     <h1 class="pill question" id="math-title" tabindex="-1">Wie viel ist das?</h1>
     <div class="pill progress progress-moving">
@@ -49,8 +52,8 @@
     </div>
     <div class="pill math-score"><i class="star" aria-hidden="true"></i><b id="math-stars" aria-label="Sterne">0</b></div>
     <div class="math-fox" aria-hidden="true">
-      <img class="math-fox-thinking" alt="" src="assets/01-Figuren/fuchs-nachdenken.png">
-      <img class="math-fox-cheering" alt="" src="assets/01-Figuren/fuchs-jubel.png" hidden>
+      <img class="math-fox-thinking" alt="" src="assets/01-Figuren/fuchs-nachdenken.webp">
+      <img class="math-fox-cheering" alt="" src="assets/01-Figuren/fuchs-jubel.webp" hidden>
     </div>
     <p class="pill bubble" id="math-feedback" role="status"></p>
     <p class="sum" id="math-sum" aria-live="polite"></p>

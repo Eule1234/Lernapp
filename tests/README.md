@@ -16,7 +16,7 @@ Eine einzelne Datei lässt sich gezielt ausführen, etwa mit `node --test tests/
 node tests/abdeckung.js
 ```
 
-Die Tabelle zeigt Zeilen, Verzweigungen und Funktionen der von Node erfassten Dateien. Die letzte Zeile „Gesamte App“ berücksichtigt alle JavaScript-Dateien unter `js/` sowie `sw.js`. Nicht geladene Dateien zählen dort mit null abgedeckten Zeilen. Tests, HTML und CSS fliessen nicht in die Quote ein. Wenn ein Test fehlschlägt, endet der Befehl mit einem Fehlercode.
+Die Tabelle zeigt Zeilen, Verzweigungen und Funktionen der von Node erfassten Dateien. Die letzte Zeile „Gesamte App“ berücksichtigt alle JavaScript-Dateien unter `js/` sowie `sw.js` und `server.js`. Nicht geladene Dateien zählen dort mit null abgedeckten Zeilen. Tests, HTML und CSS fliessen nicht in die Quote ein. Wenn ein Test fehlschlägt, endet der Befehl mit einem Fehlercode.
 
 ## Aufbau
 

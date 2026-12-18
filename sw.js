@@ -1,6 +1,7 @@
-const version = 'entdeckerland-v12';
+const version = 'entdeckerland-v13';
 const files = [
-  "assets/sterntiere.png",
+  "js/vorlesen.js",
+  "assets/sterntiere.webp",
   "css/fuchs.css",
   "js/fuchs.js",
   "js/weitermachen.js",
@@ -62,14 +63,14 @@ const files = [
   "css/start.css",
   "css/style.css",
   "css/wissen.css",
-  "assets/alltag.jpg",
+  "assets/alltag.webp",
   "assets/icon-180.png",
   "assets/icon-192.png",
   "assets/icon-512.png",
-  "assets/lernen.jpg",
-  "assets/profile.png",
-  "assets/tiere.png",
-  "assets/03-Spielmotive/alltagsbilder.png",
+  "assets/lernen.webp",
+  "assets/profile.webp",
+  "assets/tiere.webp",
+  "assets/03-Spielmotive/alltagsbilder.webp",
   "assets/03-Spielmotive/apfel.png",
   "assets/03-Spielmotive/auto.png",
   "assets/03-Spielmotive/ball.png",
@@ -89,9 +90,9 @@ const files = [
   "assets/03-Spielmotive/zahlen.png",
   "assets/03-Spielmotive/zahnbuerste-und-zahnpasta.png",
   "assets/01-Figuren/avatar-hase.png",
-  "assets/01-Figuren/fuchs-nachdenken.png",
-  "assets/01-Figuren/fuchs-begruessung.png",
-  "assets/01-Figuren/fuchs-jubel.png"
+  "assets/01-Figuren/fuchs-nachdenken.webp",
+  "assets/01-Figuren/fuchs-begruessung.webp",
+  "assets/01-Figuren/fuchs-jubel.webp"
 ];
 
 // Nur statische App-Dateien speichern. Profile bleiben im lokalen Familienspeicher.

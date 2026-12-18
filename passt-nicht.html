@@ -5,6 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
   <title>Was passt nicht dazu? · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/family.js" defer></script>
@@ -21,7 +22,8 @@
   <script src="js/pwa.js" defer></script>
   <link rel="stylesheet" href="css/fuchs.css">
   <script src="js/fuchs.js" defer></script>
-  <link rel="preload" as="image" href="assets/01-Figuren/fuchs-jubel.png">
+  <link rel="preload" as="image" href="assets/01-Figuren/fuchs-jubel.webp">
+  <script src="js/vorlesen.js" defer></script>
 </head>
 <body>
   <main class="quiz odd-game" aria-labelledby="odd-game-title">
@@ -31,6 +33,7 @@
       <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
       <i class="bush"></i><i class="bush right"></i>
     </div>
+    <button type="button" class="round sound" aria-label="Aufgabe und Auswahl vorlesen" hidden></button>
     <a href="logik-auswahl.html" class="round back" aria-label="Zurück zu den Logikspielen">←</a>
     <header><h1 class="pill" id="odd-game-title">Was passt nicht dazu?</h1></header>
     <div class="pill progress progress-moving">

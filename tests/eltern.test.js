@@ -20,7 +20,6 @@ function setup() {
   };
   scope.clearTimeout = token => timers.delete(token);
   const api = load('eltern','({lock,unlock,enter,renderChildren,readingReport,mathReport,knowledgeReport,logicReport})');
-  api.lock();
   return { ...env, ...api, ui, timers };
 }
 
@@ -145,4 +144,14 @@ test('Ein Kontowechsel in einem anderen Tab schliesst die Berichte', async () =>
   changed(null);
   assert.equal(ui['#manage'].hidden,true);
   assert.equal(ui['#children'].children.length,0);
+});
+
+test('Frühe Eingaben bleiben beim Laden erhalten, beim Zurückblättern wird gesperrt', () => {
+  const { ui, window } = setup();
+  ui['#username'].value = 'Frühe Eingabe';
+  window.dispatchEvent(new Event('pageshow'));
+  assert.equal(ui['#username'].value,'Frühe Eingabe');
+  window.dispatchEvent(Object.assign(new Event('pageshow'), {persisted:true}));
+  assert.equal(ui['#username'].value,'');
+  assert.equal(ui['#manage'].hidden,true);
 });

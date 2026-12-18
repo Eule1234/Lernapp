@@ -17,7 +17,7 @@ function illustration(key) {
   }
   const crop = document.createElement('span');
   crop.className = 'art ' + (key === 'school' ? 'bag' : key);
-  img.src = 'assets/alltag.jpg';
+  img.src = 'assets/alltag.webp';
   crop.append(img);
   return crop;
 }

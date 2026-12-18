@@ -14,6 +14,7 @@ function shoppingList(step) {
   list.replaceChildren();
   for (const [index, item] of current.tasks.slice(0, 3).entries()) {
     const row = document.createElement('div');
+    row.setAttribute('role', 'img');
     row.className = index < step ? 'checked' : index === step ? 'wanted' : '';
     row.setAttribute('aria-label', knowledge.labels[item.target]);
     if (current.skill >= 4 && index >= step) {

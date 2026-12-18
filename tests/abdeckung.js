@@ -4,11 +4,11 @@ const { readdirSync, readFileSync } = require('node:fs');
 const { join, resolve, relative } = require('node:path');
 const { spawnSync } = require('node:child_process');
 const root = resolve(__dirname, '..');
-const files = ['sw.js', ...readdirSync(join(root,'js'), {recursive:true})
+const files = ['sw.js', 'server.js', ...readdirSync(join(root,'js'), {recursive:true})
   .filter(name => name.endsWith('.js')).map(name => join('js',name))];
 const result = spawnSync(process.execPath, [
   '--test', '--experimental-test-coverage',
-  '--test-coverage-include=js/**/*.js', '--test-coverage-include=sw.js',
+  '--test-coverage-include=js/**/*.js', '--test-coverage-include=sw.js', '--test-coverage-include=server.js',
   '--test-reporter=spec', '--test-reporter-destination=stderr',
   '--test-reporter=lcov', '--test-reporter-destination=stdout', 'tests/*.test.js'
 ], { cwd: root, encoding:'utf8', stdio:['ignore','pipe','inherit'] });

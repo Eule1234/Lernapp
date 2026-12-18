@@ -48,17 +48,17 @@ const portraits = (() => {
       element.className = 'art animal star-animal';
       element.style.setProperty('--column', reward.tile % 5);
       element.style.setProperty('--row', Math.floor(reward.tile / 5));
-      img.src = 'assets/sterntiere.png';
+      img.src = 'assets/sterntiere.webp';
       return;
     }
     if (['hase', 'panda', 'baer', 'loewe'].includes(id)) {
       element.className = 'art animal ' + id;
-      img.src = 'assets/tiere.png';
+      img.src = 'assets/tiere.webp';
       return;
     }
     const original = id === 'fox' || id === 'owl';
     element.className = original ? 'art ' + id : 'motif-portrait';
-    img.src = original ? 'assets/profile.png' : 'assets/03-Spielmotive/' + id + '.png';
+    img.src = original ? 'assets/profile.webp' : 'assets/03-Spielmotive/' + id + '.png';
   }
 
   function choose(childId, id) {

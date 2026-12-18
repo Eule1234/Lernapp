@@ -60,7 +60,7 @@ function setupRotationHint() {
   hint.id = 'rotate-device';
   hint.setAttribute('aria-labelledby', 'rotate-title');
   hint.innerHTML = `
-    <img src="assets/icon-192.png" alt="">
+    <img src="assets/icon-192.png" width="192" height="192" alt="">
     <span class="device" aria-hidden="true"></span>
     <h2 id="rotate-title">Dreh bitte dein Gerät</h2>
     <p>Im Querformat hast du mehr Platz zum Spielen.</p>

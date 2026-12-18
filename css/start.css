@@ -13,7 +13,7 @@
 .brand h1 { font-size:6.6cqw; letter-spacing:-.25cqw }
 .brand p { font-size:3.25cqw;letter-spacing:-.11cqw }
 .home .castle { width:20%;right:1%;top:12%;z-index:-1 }
-.home .peek { width:40%;left:8%;bottom:-1cqw }
+.home .peek { width:40%;left:8%;bottom:0 }
 .wood {
   display:grid;
   place-items:center;

@@ -335,4 +335,9 @@ window.addEventListener('storage', event => {
 });
 document.querySelector('#logout').onclick = lock;
 window.addEventListener('pagehide', lock);
-window.addEventListener('pageshow', lock);
+// Das defer-Skript läuft vor dem Abschluss des Seitenaufbaus. Eingaben beim ersten
+// pageshow behalten, bei Rückkehr aus dem Browser-Cache wieder sperren.
+lock();
+window.addEventListener('pageshow', event => {
+  if (event.persisted) lock();
+});

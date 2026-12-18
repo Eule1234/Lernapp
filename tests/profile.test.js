@@ -110,7 +110,7 @@ test('Zehn Sterntiere werden genau am Ziel frei und kosten keine Sterne', () => 
     assert.equal(family.selected().stars,goal);
     const picture = portrait();
     portraits.paint(picture,animal.id);
-    assert.equal(picture.querySelector('img').src,'assets/sterntiere.png');
+    assert.equal(picture.querySelector('img').src,'assets/sterntiere.webp');
     assert.equal(picture.style['--row']*5 + picture.style['--column'],index);
   }
   const second = family.addChild('Tim','2021-05-01','owl');

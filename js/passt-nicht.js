@@ -52,7 +52,7 @@ function makeCard(key, oddKey) {
     image.style.setProperty('--column', tile % 4);
     image.style.setProperty('--row', Math.floor(tile / 4));
   }
-  image.src = `assets/03-Spielmotive/${tile >= 0 ? 'alltagsbilder' : key}.png`;
+  image.src = `assets/03-Spielmotive/${tile >= 0 ? 'alltagsbilder.webp' : key + '.png'}`;
 
   frame.append(image);
   card.append(frame);

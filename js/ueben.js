@@ -19,7 +19,7 @@ function motif(key) {
     img.style.setProperty('--column', tile % 4);
     img.style.setProperty('--row', Math.floor(tile / 4));
   }
-  img.src = 'assets/03-Spielmotive/' + (tile < 0 ? key : 'alltagsbilder') + '.png';
+  img.src = 'assets/03-Spielmotive/' + (tile < 0 ? key + '.png' : 'alltagsbilder.webp');
   frame.append(img);
   return frame;
 }

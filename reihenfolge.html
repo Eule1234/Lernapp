@@ -5,6 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
   <title>Reihenfolge · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/navigation.js" defer></script>
@@ -25,7 +26,8 @@
   <script src="js/pwa.js" defer></script>
   <link rel="stylesheet" href="css/fuchs.css">
   <script src="js/fuchs.js" defer></script>
-  <link rel="preload" as="image" href="assets/01-Figuren/fuchs-jubel.png">
+  <link rel="preload" as="image" href="assets/01-Figuren/fuchs-jubel.webp">
+  <script src="js/vorlesen.js" defer></script>
 </head>
 <body>
   <main class="order quiz" aria-label="Reihenfolge">
@@ -56,8 +58,8 @@
     <template data-order-task="morgen" data-title="Was machst du zuerst?" data-instruction="Schiebe die Bilder in die richtige Reihenfolge.">
       <button type="button" class="card" data-order="1" aria-pressed="false" disabled><img src="assets/03-Spielmotive/bett.png" alt="">Aufstehen</button>
       <button type="button" class="card" data-order="2" aria-pressed="false" disabled><img src="assets/03-Spielmotive/zahnbuerste-und-zahnpasta.png" alt="">Zähne putzen</button>
-      <button type="button" class="card" data-order="3" aria-pressed="false" disabled><span class="art breakfast" aria-hidden="true"><img alt="" src="assets/alltag.jpg"></span>Frühstücken</button>
-      <button type="button" class="card" data-order="4" aria-pressed="false" disabled><span class="art bag" aria-hidden="true"><img alt="" src="assets/alltag.jpg"></span>Zur Schule gehen</button>
+      <button type="button" class="card" data-order="3" aria-pressed="false" disabled><span class="art breakfast" aria-hidden="true"><img alt="" src="assets/alltag.webp"></span>Frühstücken</button>
+      <button type="button" class="card" data-order="4" aria-pressed="false" disabled><span class="art bag" aria-hidden="true"><img alt="" src="assets/alltag.webp"></span>Zur Schule gehen</button>
     </template>
     <template data-order-task="tiere" data-title="Wie gross sind die Tiere?" data-instruction="Ordne vom kleinsten zum grössten Tier.">
       <button type="button" class="card" data-order="1" aria-pressed="false" disabled><img src="assets/03-Spielmotive/clownfisch.png" alt="">Clownfisch</button>

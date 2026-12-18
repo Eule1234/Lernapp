@@ -51,7 +51,7 @@ const foxMotion = (() => {
     const fox = new Image();
     fox.alt = '';
     fox.className = 'fox-guest';
-    fox.src = 'assets/01-Figuren/fuchs-' + pose + '.png';
+    fox.src = 'assets/01-Figuren/fuchs-' + pose + '.webp';
     board.append(fox);
     const original = board.querySelector('.cart, .morning, .happy');
     const fade = [

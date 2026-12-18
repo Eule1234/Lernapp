@@ -43,7 +43,7 @@ function begin() {
 async function preparePicture(key, retry = false) {
   const image = new Image();
   const tile = reading.tiles.indexOf(key);
-  const file = tile < 0 ? key : 'alltagsbilder';
+  const file = tile < 0 ? key + '.png' : 'alltagsbilder.webp';
   image.id = 'object';
   image.alt = reading.words[key];
   if (tile >= 0) {
@@ -51,7 +51,7 @@ async function preparePicture(key, retry = false) {
     image.style.setProperty('--column', tile % 4);
     image.style.setProperty('--row', Math.floor(tile / 4));
   }
-  image.src = 'assets/03-Spielmotive/' + file + '.png' + (retry ? '?retry=' + Date.now() : '');
+  image.src = 'assets/03-Spielmotive/' + file + (retry ? '?retry=' + Date.now() : '');
   try {
     await image.decode();
     return image;

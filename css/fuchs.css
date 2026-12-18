@@ -3,7 +3,7 @@
   aspect-ratio:1; padding:0; background:none; border:0; pointer-events:auto;
   cursor:pointer; touch-action:manipulation;
 }
-.greeting img { position:absolute; inset:0; width:100%; pointer-events:none }
+.greeting img { position:absolute; inset:0; width:100%; height:auto; pointer-events:none }
 .greeting:focus-visible { outline:.45cqw solid var(--purple); border-radius:45% }
 .greeting .paw {
   transform-origin:69% 56%;

@@ -48,7 +48,7 @@ main { max-width:100%; max-height:100% }
   box-shadow:0 .45rem #dfae82,0 1rem 2rem #40215644;
 }
 #rotate-device::backdrop { background:#38205766; backdrop-filter:blur(5px) }
-#rotate-device img { width:clamp(72px,25vw,124px); margin:0 auto 1rem; border-radius:50% }
+#rotate-device img { height:auto; width:clamp(72px,25vw,124px); margin:0 auto 1rem; border-radius:50% }
 #rotate-device h2 { font-size:clamp(1.45rem,6vw,2rem) }
 #rotate-device p { margin:1rem auto; font-size:1.1rem; line-height:1.45 }
 #rotate-device button {
@@ -67,4 +67,54 @@ main { max-width:100%; max-height:100% }
 @media (orientation:portrait) and (max-width:760px) {
   #manage header { flex-wrap:wrap; justify-content:center; gap:2cqw }
   #manage h1 { width:100% }
+}
+
+/* Platz für Vorlesen neben Punktestand bzw. Zurück. */
+.sound[hidden] { display:none }
+.sound { cursor:pointer; touch-action:manipulation }
+.math-task .math-score { right:10.5% }
+.odd-game .sound { right:auto; left:10%; width:7% }
+@media (orientation:portrait) {
+  .odd-game .sound { left:14%; top:17%; width:11% }
+}
+
+@media (orientation:landscape) and (max-height:540px) {
+  #access {
+    inset:1% 17% 1% 23%;
+    padding:.6cqw 5cqw 1.2cqw;
+    grid-template-rows:10% 13% 9% 9% 59%;
+  }
+  #access h1 { font-size:3.2cqw }
+  .pad { gap:.55cqw; grid-template-rows:repeat(4,minmax(0,1fr)) }
+  #restart { bottom:2%; left:8%; width:13%; min-height:42px }
+  #manage { inset:1% 4% 1% 10%; padding:1cqw 2cqw }
+  #manage header button, #manage .action, #children summary { min-height:44px }
+  #manage header button, #manage .action { padding:.45cqw 1.6cqw }
+  #manage .children { padding-bottom:1cqw }
+  #new-child input:not([type=radio]) { min-height:min(44px, 12dvh) }
+  #new-child .art { width:max(44px,5.3cqw) }
+  .players .parents, main .change, main .practice-link, main .profile-link,
+  #pictures .close, #save-picture, .picture-groups button { min-height:44px }
+  #pictures .close { min-width:44px }
+  #pictures { padding-block:.6cqw }
+  #choices { margin-block:.7cqw; gap:1cqw }
+  #choices .card { grid-template-rows:7.3cqw 2.5cqw 2.7cqw }
+  #choices span { width:7.1cqw }
+  #save-picture { margin:.2cqw auto }
+}
+@media (orientation:portrait) {
+  #choices .card { width:31%; grid-template-rows:12cqw 4cqw 5.6cqw }
+  #choices span { width:11cqw }
+  #choices small { font-size:2.35cqw }
+}
+
+#rotate-device button, .picture-groups button { min-height:44px }
+.players article a { min-height:min(44px, 100%) }
+#username { min-height:min(44px, 12dvh) }
+@media (orientation:landscape) and (min-height:541px) {
+  #manage header button, #manage .action, #children summary,
+  #new-child input:not([type=radio]) { min-height:44px }
+}
+@media (orientation:landscape) and (max-height:410px) {
+  #access { grid-template-rows:10% 14% 9% 9% 58% }
 }
