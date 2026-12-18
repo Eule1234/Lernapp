@@ -1,4 +1,4 @@
-const version = 'entdeckerland-v7';
+const version = 'entdeckerland-v8';
 const files = [
   "css/fuchs.css",
   "js/fuchs.js",

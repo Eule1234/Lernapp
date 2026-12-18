@@ -7,8 +7,7 @@ const foxMotion = (() => {
 
   function wave() {
     if (!greeting || reduced.matches) return;
-    greeting.classList.remove('waving');
-    void greeting.offsetWidth;
+    if (greeting.classList.contains('waving')) return;
     greeting.classList.add('waving');
   }
 
@@ -35,59 +34,103 @@ const foxMotion = (() => {
       const spin = Math.random() * 720 - 360;
       const frames = [];
       // Wurfparabel mit leichtem Flattern beim Fallen.
-      for (let step = 0; step <= 20; step++) {
-        const t = step / 20;
-        const px = dx * t + Math.sin(t * 9 + i) * t * size * .012;
-        const py = height * (5 * t * t - 4.5 * t);
+      for (let step = 0; step <= 48; step++) {
+        const t = step / 48;
+        const px = dx * t * (1.35 - .35 * t) + Math.sin(t * 9 + i) * t * size * .012;
+        const py = height * (5.5 * t * t - 4.69 * t);
         frames.push({
           transform: `translate(${px}px,${py}px) rotate(${spin * t}deg) rotateX(${t * 690}deg)`,
-          opacity: Math.min(1, (1 - t) * 4)
+          opacity: Math.min(1, t * 16, (1 - t) * 4)
         });
       }
       part.animate(frames, {duration:duration * (.75 + Math.random() * .25), fill:'forwards'});
     }
   }
 
+  function guestFox(board, pose, duration) {
+    const fox = new Image();
+    fox.alt = '';
+    fox.className = 'fox-guest';
+    fox.src = 'assets/01-Figuren/fuchs-' + pose + '.png';
+    board.append(fox);
+    const original = board.querySelector('.cart, .morning, .happy');
+    const fade = [
+      {opacity:0}, {opacity:1, offset:.16},
+      {opacity:1, offset:.8}, {opacity:0}
+    ];
+    fox.animate(fade, {duration, fill:'both'});
+    const restore = original?.animate(fade.map(frame => ({
+      ...frame, opacity:1 - frame.opacity
+    })), {duration});
+    return () => {
+      restore?.cancel();
+      fox.remove();
+    };
+  }
+
+  function encourage(board) {
+    clear?.();
+    if (!board || reduced.matches || !Element.prototype.animate) return;
+    const duration = 610;
+    const existing = board.querySelector('.math-fox-thinking, .morning');
+    const remove = existing ? null : guestFox(board, 'nachdenken', duration);
+    const fox = existing || board.querySelector('.fox-guest');
+    const shake = fox.animate([
+      {rotate:'0deg', translate:'0 0'},
+      {rotate:'-5deg', translate:'-1% 2%'},
+      {rotate:'4deg', translate:'1% 1%'},
+      {rotate:'-2deg', translate:'0 0'},
+      {rotate:'0deg', translate:'0 0'}
+    ].map(frame => ({...frame, easing:'ease-in-out'})), {duration});
+    clear = () => {
+      shake.onfinish = null;
+      shake.cancel();
+      remove?.();
+      clear = undefined;
+    };
+    shake.onfinish = clear;
+  }
+
   function celebrate(board, duration = 1000) {
     clear?.();
     if (!board || reduced.matches || !Element.prototype.animate) return;
-    let fox = board.querySelector('.cheer, .happy, .math-fox-cheering');
-    const guest = !fox;
-    if (guest) {
-      fox = new Image();
-      fox.alt = '';
-      fox.className = 'fox-guest';
-      fox.src = 'assets/01-Figuren/fuchs-jubel.png';
-      board.append(fox);
-      board.classList.add('celebrating');
-    }
+    const existing = board.querySelector('.cheer, .happy, .math-fox-cheering');
+    const remove = existing ? null : guestFox(board, 'jubel', duration);
+    const fox = existing || board.querySelector('.fox-guest');
     const layer = document.createElement('div');
     layer.className = 'fox-burst';
     layer.setAttribute('aria-hidden', 'true');
     board.append(layer);
+    // In die Knie gehen, abstossen, am höchsten Punkt abbremsen und weich landen.
+    const jumpDuration = Math.min(duration, 950);
     const jump = fox.animate([
-      {translate:'0 0', opacity:guest ? 0 : 1},
-      {translate:'0 2%', opacity:1, offset:.11},
-      {translate:'0 -8%', offset:.32},
-      {translate:'0 -9%', offset:.42},
-      {translate:'0 0', offset:.71},
-      {translate:'0 -1.5%', offset:.82, opacity:1},
-      {translate:'0 0', opacity:guest ? 0 : 1}
-    ], {duration:Math.min(duration, 950), easing:'ease-in-out', fill:'forwards'});
-    const launch = setTimeout(() => scatter(layer, fox, duration * .77, duration > 1200 ? 58 : 32), duration * .2);
+      {translate:'0 0', scale:'1', rotate:'0deg', easing:'ease-in-out'},
+      {translate:'0 1%', scale:'1.04 .94', rotate:'-2deg', offset:.14, easing:'ease-in'},
+      {translate:'0 -3%', scale:'.97 1.04', rotate:'0deg', offset:.22, easing:'cubic-bezier(.2,.6,.45,1)'},
+      {translate:'0 -10%', scale:'1', rotate:'3deg', offset:.44, easing:'cubic-bezier(.55,0,.85,.5)'},
+      {translate:'0 0', scale:'1', rotate:'0deg', offset:.69, easing:'ease-out'},
+      {translate:'0 0', scale:'1.04 .95', rotate:'-1deg', offset:.76, easing:'ease-in-out'},
+      {translate:'0 0', scale:'1', rotate:'0deg'}
+    ], {duration:jumpDuration});
+    const delay = jumpDuration * .22;
+    const launch = setTimeout(() => scatter(layer, fox, duration - delay, duration > 1200 ? 58 : 32), delay);
     const end = setTimeout(() => clear?.(), duration);
     clear = () => {
       clearTimeout(launch);
       clearTimeout(end);
       jump.cancel();
       layer.remove();
-      if (guest) fox.remove();
-      board.classList.remove('celebrating');
+      remove?.();
       clear = undefined;
     };
   }
 
   greeting?.addEventListener('click', wave);
+  function finishWave(event) {
+    if (event.target === greeting) greeting.classList.remove('waving');
+  }
+  greeting?.addEventListener('animationend', finishWave);
+  greeting?.addEventListener('animationcancel', finishWave);
   window.addEventListener('pageshow', () => {
     wave();
     const result = document.querySelector('main.win:not([hidden]), main.reward');
@@ -95,5 +138,5 @@ const foxMotion = (() => {
   });
   window.addEventListener('pagehide', () => clear?.());
   reduced.addEventListener('change', () => clear?.());
-  return {celebrate};
+  return {celebrate, encourage};
 })();

@@ -72,6 +72,7 @@ const attempts = (() => {
       reset?.();
       container.inert = false;
     }, 650);
+    if (typeof foxMotion !== 'undefined') foxMotion.encourage(container.closest('main'));
   }
 
   return {limit, show, count, gameOver, mark, logic, retry};
