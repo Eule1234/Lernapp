@@ -1,5 +1,6 @@
-const version = 'entdeckerland-v11';
+const version = 'entdeckerland-v12';
 const files = [
+  "assets/sterntiere.png",
   "css/fuchs.css",
   "js/fuchs.js",
   "js/weitermachen.js",

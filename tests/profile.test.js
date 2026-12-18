@@ -62,7 +62,7 @@ test('Profilauswahl unterscheidet fehlendes Konto, fehlende Kinder und beschädi
 
 test('Profil zeigt Sterne und Entdeckungen, sperrt Tiere und speichert den Wechsel', () => {
   const { scope, family, id, window, load } = app();
-  const ui = page(scope,['#pictures','#choices','#picture-status','#total-stars','#count',
+  const ui = page(scope,['#picture-heading','#star-pictures','#pictures','#choices','#picture-status','#total-stars','#count',
     '.track','#reward-hint','#change-picture','#save-picture']);
   ui['#change-picture span'] = portrait();
   const close = new Element('button');
@@ -93,4 +93,27 @@ test('Profil zeigt Sterne und Entdeckungen, sperrt Tiere und speichert den Wechs
   assert.equal(choice('hase').disabled,false);
   close.onclick();
   assert.equal(ui['#pictures'].open,false);
+});
+
+test('Zehn Sterntiere werden genau am Ziel frei und kosten keine Sterne', () => {
+  const { family, id, load } = app();
+  const portraits = load('portraits','portraits');
+  const goals = [50,100,150,200,300,400,500,650,800,1000];
+  assert.equal(portraits.starRewards.length,goals.length);
+  for (const [index,goal] of goals.entries()) {
+    const animal = portraits.starRewards[index];
+    family.updateSelected(id, child => { child.stars = goal - 1; });
+    assert.throws(() => portraits.choose(id,animal.id),/gesperrt/);
+    family.updateSelected(id, child => { child.stars = goal; });
+    portraits.choose(id,animal.id);
+    assert.equal(family.selected().avatar,animal.id);
+    assert.equal(family.selected().stars,goal);
+    const picture = portrait();
+    portraits.paint(picture,animal.id);
+    assert.equal(picture.querySelector('img').src,'assets/sterntiere.png');
+    assert.equal(picture.style['--row']*5 + picture.style['--column'],index);
+  }
+  const second = family.addChild('Tim','2021-05-01','owl');
+  family.select(second.id);
+  assert.throws(() => portraits.choose(second.id,'katze'),/gesperrt/);
 });

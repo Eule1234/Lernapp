@@ -63,8 +63,11 @@
       </footer>
       <p id="reward-hint" role="status"></p>
     </section>
-    <dialog id="pictures" aria-labelledby="picture-heading">
-      <h2 id="picture-heading">Wähle dein Profilbild</h2>
+    <dialog id="pictures" aria-label="Wähle dein Profilbild">
+      <div class="picture-groups" role="group" aria-label="Profilbilder">
+        <button type="button" id="picture-heading" aria-pressed="true">Entdeckungen</button>
+        <button type="button" id="star-pictures" aria-pressed="false">★ Sterntiere</button>
+      </div>
       <button type="button" class="pill close" aria-label="Schliessen">×</button>
       <div id="choices"></div>
       <p role="status" id="picture-status"></p>

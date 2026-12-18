@@ -97,3 +97,22 @@ main #pictures {
 
 .progress-title { display:flex; justify-content:space-around; align-items:center; gap:1cqw }
 .progress-title span { white-space:nowrap; color:#783d11 }
+
+.art.star-animal {
+  --zoom: 500%;
+  --left: calc(-100% * var(--column));
+  --top: calc(-100% * var(--row));
+  border-radius: 19%;
+}
+.picture-groups { display:flex; justify-content:center; gap:1cqw }
+.picture-groups button {
+  border:0; border-radius:3cqw; padding:.7cqw 2cqw;
+  font-family:inherit; font-size:2.1cqw;
+  background:#ece1ff; color:#50227b; font-weight:bold;
+}
+.picture-groups [aria-pressed=true] { color:white; background:#7134b3 }
+#choices .card { font-size:1.8cqw }
+@media (orientation:portrait) {
+  .picture-groups button { font-size:3.3cqw; padding:1.5cqw 2cqw }
+  #choices .card { font-size:3.2cqw }
+}
