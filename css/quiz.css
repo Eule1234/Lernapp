@@ -1,0 +1,19 @@
+.knowledge-menu .subjects { inset:30% 13% 12%; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3cqw }
+.knowledge-menu .subjects strong { font-size:2.9cqw }
+.knowledge-menu .subjects img { margin:0 }
+.knowledge-menu [data-game="quiz"] { --tone:#ffca57; --light:#fff0bd; --dot:#eb8100 }
+.quiz-icon { font-size:7cqw; font-weight:900; color:#542384; transform:rotate(-6deg) }
+.quiz-game #question { inset:3% 20% auto 24%; height:13%; font-size:3.4cqw }
+.quiz-panel { inset:20% 17% 5%; display:grid; grid-template-rows:48% 26% 16%; gap:5% }
+#statement { padding:1cqw 3cqw; font-size:3.3cqw; font-weight:900; line-height:1.12; text-wrap:balance }
+#answers { display:grid; grid-template-columns:1fr 1fr; gap:3cqw }
+#answers button {
+  border:.35cqw solid white; border-radius:3cqw; font-size:3.5cqw; cursor:pointer;
+  box-shadow:inset 0 -.55cqw #0002,var(--shadow); touch-action:manipulation;
+}
+#answers [value=yes] { background:linear-gradient(#c7ff98,#71dfac); color:#104837 }
+#answers [value=no] { background:linear-gradient(#ffc3b5,#ff939f); color:#671631 }
+#answers .right { outline:.5cqw solid #148452 }
+#answers .miss { outline:.5cqw solid #bc2142; opacity:.65 }
+.quiz-game #done { inset:48% 26% auto; height:22%; font-size:3cqw }
+.quiz-game [hidden] { display:none }

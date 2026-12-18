@@ -219,12 +219,12 @@ function appendMathResult(report, text, mistakes) {
   }
 }
 
-function knowledgeReport(child) {
+function knowledgeReport(child, quiz = false) {
   const report = document.createElement('div');
   report.className = 'math-report';
-  const stats = child.knowledge;
+  const stats = quiz ? child.quiz : child.knowledge;
   const title = document.createElement('strong');
-  title.textContent = 'Wissen · Alltagsspiel';
+  title.textContent = quiz ? 'Wissen · Wahr oder falsch?' : 'Wissen · Alltagsspiel';
   report.append(title);
 
   function line(text) {
@@ -287,7 +287,7 @@ function renderChildren() {
     const total = document.createElement('p');
     total.className = 'star-total';
     total.textContent = '★ ' + stars + (stars === 1 ? ' Stern' : ' Sterne') + ' insgesamt';
-    panel.append(summary, total, readingReport(child), mathReport(child), logicReport(child), knowledgeReport(child));
+    panel.append(summary, total, readingReport(child), mathReport(child), logicReport(child), knowledgeReport(child), knowledgeReport(child, true));
     row.append(panel);
     list.append(row);
   }
