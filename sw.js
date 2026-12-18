@@ -1,4 +1,4 @@
-const version = 'entdeckerland-v17';
+const version = 'entdeckerland-v18';
 const files = [
   "wissen-auswahl.html", "quiz.html", "css/quiz.css", "js/quiz.js", "js/aussagen.js",
   "matrix.html", "css/matrix.css", "js/matrix.js",
