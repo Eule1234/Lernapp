@@ -2,10 +2,16 @@
 <html lang="de-CH">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
   <title>Mathe · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/family.js" defer></script>
+  <link rel="stylesheet" href="css/versuche.css">
+  <script src="js/versuche.js" defer></script>
+  <script src="js/lernlevel.js" defer></script>
   <script src="js/mathe-fortschritt.js" defer></script>
   <script src="js/vorlesen.js" defer></script>
   <script src="js/mathe.js" defer></script>
@@ -14,6 +20,8 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="css/geraete.css">
   <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/fuchs.css">
+  <script src="js/fuchs.js" defer></script>
 </head>
 <body>
   <main class="quiz math-task" aria-label="Mathe">
@@ -22,18 +30,18 @@
       <i class="tree"></i><i class="tree right"></i>
       <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
       <i class="bush"></i><i class="bush right"></i>
-      <i class="star" style="--x:23%;--y:7%;--size:3cqw"></i>
-      <i class="star" style="--x:27%;--y:15%;--size:1.8cqw"></i>
-      <i class="star" style="--x:65%;--y:23%;--size:3cqw"></i>
-      <i class="star" style="--x:81%;--y:12%;--size:2.6cqw"></i>
-      <i class="flower" style="--x:3%;--size:3cqw"></i>
-      <i class="flower" style="--x:7%;--size:4cqw"></i>
-      <i class="flower" style="--x:16%;--size:5cqw"></i>
-      <i class="flower" style="--x:20%;--size:3cqw"></i>
-      <i class="flower" style="--x:75%;--size:4cqw"></i>
-      <i class="flower" style="--x:80%;--size:5cqw"></i>
-      <i class="flower" style="--x:90%;--size:3cqw"></i>
-      <i class="flower" style="--x:95%;--size:4cqw"></i>
+      <i class="star star-23-3"></i>
+      <i class="star star-27-1_8"></i>
+      <i class="star star-65-3"></i>
+      <i class="star star-81-2_6"></i>
+      <i class="flower flower-3-3"></i>
+      <i class="flower flower-7-4"></i>
+      <i class="flower flower-16-5"></i>
+      <i class="flower flower-20-3"></i>
+      <i class="flower flower-75-4"></i>
+      <i class="flower flower-80-5"></i>
+      <i class="flower flower-90-3"></i>
+      <i class="flower flower-95-4"></i>
     </div>
     <a href="mathe-auswahl.html" class="round back" aria-label="Zurück zur Schwierigkeit">←</a>
     <button type="button" class="round sound" aria-label="Audio stummschalten" hidden></button>
@@ -44,8 +52,8 @@
     </div>
     <div class="pill math-score"><i class="star" aria-hidden="true"></i><b id="math-stars" aria-label="Sterne">0</b></div>
     <div class="math-fox" aria-hidden="true">
-      <img class="math-fox-thinking" alt="" src="assets/01-Figuren/fuchs-nachdenken.png">
-      <img class="math-fox-cheering" alt="" src="assets/01-Figuren/fuchs-jubel.png" hidden>
+      <img class="math-fox-thinking" alt="" src="assets/01-Figuren/fuchs-nachdenken.webp">
+      <img class="math-fox-cheering" alt="" src="assets/01-Figuren/fuchs-jubel.webp" hidden>
     </div>
     <p class="pill bubble" id="math-feedback" role="status"></p>
     <p class="sum" id="math-sum" aria-live="polite"></p>

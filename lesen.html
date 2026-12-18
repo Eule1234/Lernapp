@@ -2,12 +2,18 @@
 <html lang="de-CH">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
   <title>Lesen · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/navigation.js" defer></script>
   <link rel="stylesheet" href="css/lesen.css">
   <script src="js/family.js" defer></script>
+  <link rel="stylesheet" href="css/versuche.css">
+  <script src="js/versuche.js" defer></script>
+  <script src="js/lernlevel.js" defer></script>
   <script src="js/spielmotive.js" defer></script>
   <script src="js/leserunde.js" defer></script>
   <script src="js/vorlesen.js" defer></script>
@@ -17,6 +23,8 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="css/geraete.css">
   <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/fuchs.css">
+  <script src="js/fuchs.js" defer></script>
 </head>
 <body>
   <main class="quiz read-task" aria-label="Lesen">
@@ -25,18 +33,18 @@
       <i class="tree"></i><i class="tree right"></i>
       <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
       <i class="bush"></i><i class="bush right"></i>
-      <i class="star" style="--x:23%;--y:7%;--size:3cqw"></i>
-      <i class="star" style="--x:27%;--y:15%;--size:1.8cqw"></i>
-      <i class="star" style="--x:65%;--y:23%;--size:3cqw"></i>
-      <i class="star" style="--x:81%;--y:12%;--size:2.6cqw"></i>
-      <i class="flower" style="--x:3%;--size:3cqw"></i>
-      <i class="flower" style="--x:7%;--size:4cqw"></i>
-      <i class="flower" style="--x:16%;--size:5cqw"></i>
-      <i class="flower" style="--x:20%;--size:3cqw"></i>
-      <i class="flower" style="--x:75%;--size:4cqw"></i>
-      <i class="flower" style="--x:80%;--size:5cqw"></i>
-      <i class="flower" style="--x:90%;--size:3cqw"></i>
-      <i class="flower" style="--x:95%;--size:4cqw"></i>
+      <i class="star star-23-3"></i>
+      <i class="star star-27-1_8"></i>
+      <i class="star star-65-3"></i>
+      <i class="star star-81-2_6"></i>
+      <i class="flower flower-3-3"></i>
+      <i class="flower flower-7-4"></i>
+      <i class="flower flower-16-5"></i>
+      <i class="flower flower-20-3"></i>
+      <i class="flower flower-75-4"></i>
+      <i class="flower flower-80-5"></i>
+      <i class="flower flower-90-3"></i>
+      <i class="flower flower-95-4"></i>
     </div>
     <a href="spielauswahl.html" class="round back" aria-label="Zurück">←</a>
     <div class="pill progress">
@@ -48,7 +56,7 @@
     <h1 class="pill question">Welches Wort passt zum Bild?</h1>
     <div class="answers" aria-label="Wörter"></div>
     <div class="card object"><span class="picture-frame"></span></div>
-    <span class="art happy" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span>
+    <img class="mascot happy" alt="" src="assets/01-Figuren/fuchs-jubel.webp">
     <p id="hint" role="status"></p>
   </main>
   <main id="reading-result" class="quiz win" aria-label="Lesen – Ergebnis" hidden>
@@ -57,8 +65,8 @@
       <i class="hill far"></i><i class="hill"></i>
     </div>
     <button type="button" class="round sound" aria-label="Audio stummschalten" hidden></button>
-    <span class="art cheer" aria-hidden="true"><img alt="" src="assets/alltag.jpg"></span>
-    <span class="art cup" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span>
+    <img class="mascot cheer" alt="" src="assets/01-Figuren/fuchs-jubel.webp">
+    <span class="art cup" aria-hidden="true"><img alt="" src="assets/lernen.webp"></span>
     <header>
       <h1 tabindex="-1"></h1>
       <p id="first-try"></p>

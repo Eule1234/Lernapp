@@ -2,7 +2,10 @@
 <html lang="de-CH">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
   <title>Reihenfolge geschafft · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/vorlesen.js" defer></script>
@@ -12,6 +15,8 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="css/geraete.css">
   <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/fuchs.css">
+  <script src="js/fuchs.js" defer></script>
 </head>
 <body>
   <main class="quiz win" aria-labelledby="order-win-title" data-announce-round-end>
@@ -20,20 +25,20 @@
       <i class="tree"></i><i class="tree right"></i>
       <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
       <i class="bush"></i><i class="bush right"></i>
-      <i class="star" style="--x:13%;--y:12%;--size:4cqw"></i>
-      <i class="star" style="--x:36%;--y:24%;--size:3cqw"></i>
-      <i class="star" style="--x:78%;--y:12%;--size:4cqw"></i>
+      <i class="star star-13-4"></i>
+      <i class="star star-36-3"></i>
+      <i class="star star-78-4"></i>
     </div>
     <button type="button" class="round sound" aria-label="Audio stummschalten" hidden></button>
-    <span class="art cheer" aria-hidden="true"><img src="assets/alltag.jpg" alt=""></span>
-    <span class="art cup" aria-hidden="true"><img src="assets/lernen.jpg" alt=""></span>
+    <img class="mascot cheer" alt="" src="assets/01-Figuren/fuchs-jubel.webp">
+    <span class="art cup" aria-hidden="true"><img src="assets/lernen.webp" alt=""></span>
     <header>
       <h1 id="order-win-title">Super gemacht!</h1>
       <p>Du hast alle Bilder richtig geordnet!</p>
     </header>
     <nav class="logic-win-actions" aria-label="Nach der Runde">
       <a href="reihenfolge.html?von=logik" class="action orange" id="order-replay" data-round-choice>Noch einmal</a>
-      <a href="logik-auswahl.html" class="action" data-round-choice>Weiter</a>
+      <a href="logik-auswahl.html" class="action" id="order-exit" data-round-choice>Weiter</a>
     </nav>
   </main>
 </body>

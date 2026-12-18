@@ -5,4 +5,5 @@ const finishedTask = resultParams.get('aufgabe');
 if (finishedTask) replayParams.set('vorher', finishedTask);
 replayParams.set('von', 'logik');
 
-document.querySelector('#order-replay').href = 'reihenfolge.html?' + replayParams;
+const replayQuery = replayParams.toString();
+document.querySelector('#order-replay').href = 'reihenfolge.html?' + replayQuery;

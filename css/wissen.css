@@ -9,7 +9,7 @@
 .shop .food { bottom: 17% }
 .shop .food button > img { width: 84%; height: 10.2cqw }
 .shop .food .milk { width: 52% }
-.shop .clipboard .juice { width: 4.8cqw }
+.shop .clipboard .milk, .shop .clipboard .juice { width: 4.35cqw }
 .shop .clipboard { padding: 1.4cqw; gap: .4cqw }
 .shop .clipboard div { padding: .1cqw .6cqw; border-radius: 1.5cqw }
 .clipboard .wanted { background: #fff1ba; box-shadow: 0 0 0 .28cqw #f7a124 }
@@ -32,10 +32,10 @@
 .daily button[data-number]::after { content:attr(data-number) }
 .daily button.missed::after { content:'×'; background:#b83f30 }
 .daily .sound[hidden] { display:none }
-.daily.routine .milk { width:48% }
+.daily.routine .milk { width:min(48%, 10cqw) }
 .daily.order .card:disabled { pointer-events:none }
-.daily.routine .bag { width:62% }
-.daily.routine .breakfast { width:94% }
+.daily.routine .bag { width:min(62%, 13.5cqw) }
+.daily.routine .breakfast { width:min(94%, 18cqw) }
 .daily.routine button.card { font-size:2.25cqw }
 .daily.routine h2 { font-size:2.35cqw; padding:0 1.2cqw }
 .daily.order header p { font-size:1.85cqw }
@@ -45,3 +45,10 @@
 .daily.reward .again { top:75%; left:76%; width:22%; height:17%; font-size:2.7cqw }
 .daily .card:enabled:active { transform:scale(.97) }
 .daily-score[hidden], .daily-feedback[hidden] {display:none}
+
+.shop .clipboard div { font-size:4cqw; font-weight:900 }
+.shop .food[data-count="2"] { top:40%; bottom:30%; grid-template-rows:1fr }
+.routine .answers[data-count="2"] { left:39%; right:16%; grid-template-columns:repeat(2,1fr) }
+.daily.routine .answers { grid-template-rows:minmax(0,1fr) }
+.daily.order header { height:22%; top:2% }
+.daily.order header p { line-height:1.1 }

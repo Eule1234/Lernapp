@@ -2,7 +2,12 @@
 <html lang="de-CH">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <meta name="description" content="Im Entdeckerland üben Kinder Lesen, Mathe, Logik und Alltagswissen. Mit eigenen Tierprofilen, Sternen und einem Elternbereich für den Lernfortschritt.">
+  <link rel="preload" as="image" href="assets/01-Figuren/fuchs-begruessung.webp" fetchpriority="high">
   <title>Startseite · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/familie.css">
@@ -13,6 +18,8 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="css/geraete.css">
   <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/fuchs.css">
+  <script src="js/fuchs.js" defer></script>
 </head>
 <body>
   <main class="home" aria-label="Startseite">
@@ -21,18 +28,18 @@
       <i class="tree"></i><i class="tree right"></i>
       <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
       <i class="bush"></i><i class="bush right"></i>
-      <i class="star" style="--x:23%;--y:7%;--size:3cqw"></i>
-      <i class="star" style="--x:27%;--y:15%;--size:1.8cqw"></i>
-      <i class="star" style="--x:65%;--y:23%;--size:3cqw"></i>
-      <i class="star" style="--x:81%;--y:12%;--size:2.6cqw"></i>
-      <i class="flower" style="--x:3%;--size:3cqw"></i>
-      <i class="flower" style="--x:7%;--size:4cqw"></i>
-      <i class="flower" style="--x:16%;--size:5cqw"></i>
-      <i class="flower" style="--x:20%;--size:3cqw"></i>
-      <i class="flower" style="--x:75%;--size:4cqw"></i>
-      <i class="flower" style="--x:80%;--size:5cqw"></i>
-      <i class="flower" style="--x:90%;--size:3cqw"></i>
-      <i class="flower" style="--x:95%;--size:4cqw"></i>
+      <i class="star star-23-3"></i>
+      <i class="star star-27-1_8"></i>
+      <i class="star star-65-3"></i>
+      <i class="star star-81-2_6"></i>
+      <i class="flower flower-3-3"></i>
+      <i class="flower flower-7-4"></i>
+      <i class="flower flower-16-5"></i>
+      <i class="flower flower-20-3"></i>
+      <i class="flower flower-75-4"></i>
+      <i class="flower flower-80-5"></i>
+      <i class="flower flower-90-3"></i>
+      <i class="flower flower-95-4"></i>
     </div>
     <nav aria-label="Hauptmenü">
       <a href="index.html" aria-current="page"><i class="house"></i>Start</a>
@@ -41,9 +48,12 @@
       <a href="profil.html"><i class="star" aria-hidden="true"></i>Profil</a>
     </nav>
     <header class="brand"><h1>Entdeckerland</h1><p>Spielerisch lernen!</p></header>
-    <span class="art castle" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span>
-    <span class="art peek" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span>
-    <section class="wood"><h2>Hallo, <span data-name>Entdecker/in</span>!</h2><p>Bereit für ein neues Abenteuer?</p></section>
+    <span class="art castle" aria-hidden="true"><img alt="" width="1448" height="1086" src="assets/lernen.webp"></span>
+    <button class="mascot peek greeting" type="button" aria-label="Den Fuchs winken lassen">
+      <img class="paw" width="512" height="512" fetchpriority="high" alt="" src="assets/01-Figuren/fuchs-begruessung.webp">
+      <img class="body" width="512" height="512" alt="" src="assets/01-Figuren/fuchs-begruessung.webp">
+    </button>
+    <section class="wood"><h2>Willkommen!</h2><p>Bereit für ein neues Abenteuer?</p></section>
     <a href="profilauswahl.html" class="action">Los geht’s! ❯</a>
   </main>
 </body>

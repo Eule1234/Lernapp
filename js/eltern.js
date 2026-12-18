@@ -10,6 +10,13 @@ const dots = document.querySelectorAll('.digits i');
 const storageError = 'Speichern nicht möglich. Bitte Browser prüfen.';
 let setup, firstPin, digits, busy;
 let session = 0;
+let pinLength;
+let unlocked = false;
+
+function pauseMessage() {
+  const seconds = family.waitSeconds();
+  return seconds ? 'Bitte ' + seconds + ' Sekunden warten.' : '';
+}
 
 function updateDigits(value) {
   digits = value;
@@ -20,13 +27,25 @@ function promptPin(message = '') {
   updateDigits('');
   step.classList.toggle('error', Boolean(message));
   step.textContent = message || (firstPin ? 'PIN wiederholen' :
-    setup ? 'Neue PIN wählen · 4 Ziffern' : 'PIN eingeben · 4 Ziffern');
+    (setup ? 'Neue PIN wählen' : 'PIN eingeben') + ' · ' + pinLength + ' Ziffern');
   username.readOnly = Boolean(firstPin);
   restart.hidden = !firstPin;
 }
 
+const idleLimit = 5 * 60 * 1000;
+let idleTimer;
+
+function renewSession() {
+  if (!unlocked || manage.hidden) return;
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(lock, idleLimit);
+}
+
 function lock() {
+  clearTimeout(idleTimer);
+  document.querySelector('#install-help')?.close();
   session++;
+  unlocked = false;
   busy = false;
   firstPin = '';
   username.value = '';
@@ -36,9 +55,12 @@ function lock() {
   manage.hidden = true;
   access.hidden = false;
   try {
-    setup = !family.read();
+    const account = family.read();
+    setup = !account;
+    pinLength = setup ? family.newPinLength : account.pinLength ?? 4;
+    dots.forEach((dot, index) => { dot.hidden = index >= pinLength; });
     document.querySelector('#heading').textContent = setup ? 'Elternkonto erstellen' : 'Für Eltern';
-    promptPin();
+    promptPin(setup ? '' : pauseMessage());
   } catch {
     promptPin(storageError);
     busy = true;
@@ -65,7 +87,7 @@ async function unlock() {
   try {
     if (setup) await family.create(name, digits);
     else if (!await family.verify(name, digits)) {
-      if (session === attempt) promptPin('Benutzername oder PIN falsch.');
+      if (session === attempt) promptPin(pauseMessage() || 'Benutzername oder PIN falsch.');
       return;
     }
     if (session !== attempt) return;
@@ -74,7 +96,9 @@ async function unlock() {
     username.value = '';
     renderChildren();
     access.hidden = true;
+    unlocked = true;
     manage.hidden = false;
+    renewSession();
     form.elements.childName.focus();
   } catch {
     if (session === attempt) promptPin(storageError);
@@ -85,6 +109,14 @@ async function unlock() {
 
 function enter(key) {
   if (busy || access.hidden) return;
+  if (!setup) {
+    try {
+      const message = pauseMessage();
+      if (message) return promptPin(message);
+    } catch {
+      return promptPin(storageError);
+    }
+  }
   if (key === '⌫') {
     updateDigits(digits.slice(0, -1));
     return;
@@ -97,7 +129,7 @@ function enter(key) {
   username.blur();
   if (!digits) promptPin();
   updateDigits(digits + key);
-  if (digits.length === 4) unlock();
+  if (digits.length === pinLength) unlock();
 }
 
 pad.addEventListener('click', event => {
@@ -136,7 +168,7 @@ function readingReport(child) {
       : 'Alle Wörter auf Anhieb erkannt!';
   }
   if (stats?.active) {
-    detail.textContent += ' Laufende Runde: ' + stats.active.index + ' von ' + stats.active.questions.length + ' gelöst.';
+    detail.textContent += ' Laufende Runde: ' + stats.active.index + ' von ' + stats.active.questions.length + ' bearbeitet.';
   }
   report.append(title, detail);
   return report;
@@ -159,7 +191,7 @@ function mathReport(child) {
     report.append(heading);
     if (game.active?.revision) {
       const active = game.active;
-      const text = 'Laufende Runde: ' + active.index + ' von ' + active.questions.length + ' gelöst';
+      const text = 'Laufende Runde: ' + active.index + ' von ' + active.questions.length + ' bearbeitet';
       appendMathResult(report, text, active.mistakes);
     }
     if (game.last) {
@@ -204,14 +236,14 @@ function knowledgeReport(child) {
   function practice(tasks) {
     for (const task of tasks) {
       if (!task.wrong.length) continue;
-      const chosen = task.wrong.map(key => knowledge.labels[key]).join(', ');
+      const chosen = [...new Set(task.wrong)].map(key => knowledge.labels[key]).join(', ');
       line(task.prompt + ' · Richtig: ' + knowledge.labels[task.target] + ' · gewählt: ' + chosen);
     }
   }
 
   if (!stats) line('Noch nicht gespielt');
   if (stats?.active) {
-    line('Laufende Runde: ' + stats.active.index + ' von ' + stats.active.tasks.length + ' gelöst');
+    line('Laufende Runde: ' + stats.active.index + ' von ' + stats.active.tasks.length + ' bearbeitet');
     practice(stats.active.tasks);
   }
   if (stats?.last) {
@@ -219,6 +251,23 @@ function knowledgeReport(child) {
     line('Letzte Runde: ' + last.stars + ' von ' + last.total + ' direkt richtig');
     if (last.mistakes.length) line('Noch üben');
     practice(last.mistakes);
+  }
+  return report;
+}
+
+function logicReport(child) {
+  const report = document.createElement('details');
+  report.className = 'math-report';
+  const summary = document.createElement('summary');
+  const errors = Object.values(child.logicErrors || {}).sort((a, b) => b.saved - a.saved);
+  summary.textContent = 'Logik · ' + (errors.length ? 'Fehler ansehen (' + errors.length + ')' : 'Keine Fehler gespeichert');
+  report.append(summary);
+  for (const item of errors) {
+    const title = document.createElement('strong');
+    title.textContent = item.title;
+    const line = document.createElement('p');
+    line.textContent = 'Richtig: ' + item.solution + ' · gewählt: ' + [...new Set(item.wrong)].join(' / ');
+    report.append(title, line);
   }
   return report;
 }
@@ -238,7 +287,7 @@ function renderChildren() {
     const total = document.createElement('p');
     total.className = 'star-total';
     total.textContent = '★ ' + stars + (stars === 1 ? ' Stern' : ' Sterne') + ' insgesamt';
-    panel.append(summary, total, readingReport(child), mathReport(child), knowledgeReport(child));
+    panel.append(summary, total, readingReport(child), mathReport(child), logicReport(child), knowledgeReport(child));
     row.append(panel);
     list.append(row);
   }
@@ -247,7 +296,7 @@ function renderChildren() {
 form.elements.birthday.max = family.today();
 form.addEventListener('submit', event => {
   event.preventDefault();
-  if (manage.hidden) return;
+  if (!unlocked || manage.hidden) return;
   const data = new FormData(form);
   const name = data.get('childName').trim();
   if (!name) {
@@ -265,6 +314,30 @@ form.addEventListener('submit', event => {
   }
 });
 
+// Auf gemeinsam genutzten Geräten die Elternansicht beim Wechsel sperren.
+for (const event of ['pointerdown', 'keydown', 'input', 'scroll']) {
+  document.addEventListener(event, renewSession, {capture:true, passive:true});
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) lock();
+});
+window.addEventListener('storage', event => {
+  if (event.key === null) return lock();
+  if (event.key !== 'entdeckerland.familie') return;
+  try {
+    const before = JSON.parse(event.oldValue);
+    const after = JSON.parse(event.newValue);
+    if (!before || !after || before.salt !== after.salt || before.hash !== after.hash ||
+        before.username !== after.username) lock();
+  } catch {
+    lock();
+  }
+});
 document.querySelector('#logout').onclick = lock;
 window.addEventListener('pagehide', lock);
-window.addEventListener('pageshow', lock);
+// Das defer-Skript läuft vor dem Abschluss des Seitenaufbaus. Eingaben beim ersten
+// pageshow behalten, bei Rückkehr aus dem Browser-Cache wieder sperren.
+lock();
+window.addEventListener('pageshow', event => {
+  if (event.persisted) lock();
+});

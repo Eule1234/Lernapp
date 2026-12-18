@@ -1,0 +1,50 @@
+/* Zwei Ebenen desselben transparenten Bildes, mit Drehpunkt an der Schulter. */
+.home .greeting {
+  aspect-ratio:1; padding:0; background:none; border:0; pointer-events:auto;
+  cursor:pointer; touch-action:manipulation;
+}
+.greeting img { position:absolute; inset:0; width:100%; height:auto; pointer-events:none }
+.greeting:focus-visible { outline:.45cqw solid var(--purple); border-radius:45% }
+.greeting .paw {
+  transform-origin:69% 56%;
+  clip-path:polygon(65.8% 53.6%,71% 50%,77.5% 44%,80% 40%,80% 34%,90% 34%,90% 52%,71% 65%,70% 59%);
+}
+.greeting .body {
+  clip-path:polygon(0 0,100% 0,100% 33%,79% 33%,78% 36%,79.5% 37%,78% 41%,
+    76% 45%,73% 49%,70% 52%,67% 54%,70% 56%,71.5% 62%,72% 67%,100% 68%,100% 100%,0 100%);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .greeting.waving .paw { animation:wave-paw 1.68s ease-in-out }
+  .greeting.waving { animation:wave-lean 1.68s ease-in-out; transform-origin:50% 85% }
+}
+@keyframes wave-paw {
+  0%,100% { transform:rotate(0) }
+  24% { transform:rotate(13deg) }
+  46% { transform:rotate(1deg) }
+  66% { transform:rotate(10deg) }
+  87% { transform:rotate(-1deg) }
+}
+@keyframes wave-lean {
+  0%,100% { rotate:0deg }
+  32% { rotate:-1.6deg }
+  53% { rotate:-.9deg }
+  73% { rotate:-1.3deg }
+}
+
+.fox-burst, .fox-guest { pointer-events:none; user-select:none }
+.fox-burst { inset:0; overflow:hidden; z-index:-1 }
+.fox-burst i { position:absolute; width:1.05cqw; height:.56cqw; border-radius:.13cqw }
+.fox-burst .spark { width:1.45cqw; height:1.45cqw; clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%) }
+.fox-guest { width:16cqw; left:0; bottom:-1cqw; z-index:4 }
+.shop .fox-guest { width:42%; left:0; bottom:-3cqw }
+.routine .fox-guest { width:29%; left:-2%; bottom:-2cqw }
+.review .fox-guest { width:14cqw; top:0; left:auto; right:0; bottom:auto }
+.fox-guest, .mascot, .math-fox img { transform-origin:48% 87% }
+@media (prefers-reduced-motion:no-preference) {
+  #game-over[open] img { animation:comfort .6s ease-in-out }
+}
+@keyframes comfort {
+  0%,100% { rotate:0deg }
+  30% { rotate:-6deg }
+  65% { rotate:4deg }
+}

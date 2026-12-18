@@ -2,9 +2,17 @@
 <html lang="de-CH">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
   <title>Was passt nicht dazu? · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/family.js" defer></script>
+  <link rel="stylesheet" href="css/versuche.css">
+  <script src="js/versuche.js" defer></script>
+  <script src="js/lernlevel.js" defer></script>
+  <script src="js/logik-level.js" defer></script>
   <script src="js/spielmotive.js" defer></script>
   <script src="js/vorlesen.js" defer></script>
   <script src="js/passt-nicht.js" defer></script>
@@ -13,6 +21,9 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="css/geraete.css">
   <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/fuchs.css">
+  <script src="js/fuchs.js" defer></script>
+  <link rel="preload" as="image" href="assets/01-Figuren/fuchs-jubel.webp">
 </head>
 <body>
   <main class="quiz odd-game" aria-labelledby="odd-game-title">
@@ -30,10 +41,6 @@
       <b id="odd-progress"></b>
     </div>
     <div class="answers" role="group" aria-label="Wähle ein Bild"></div>
-    <div class="logic-fox" aria-hidden="true">
-      <img class="logic-fox-thinking" src="assets/01-Figuren/fuchs-nachdenken.png" alt="">
-      <img class="logic-fox-cheering" src="assets/01-Figuren/fuchs-jubel.png" alt="">
-    </div>
     <p class="pill odd-feedback" role="status"></p>
   </main>
 </body>

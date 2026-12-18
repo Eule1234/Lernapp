@@ -1,5 +1,5 @@
-﻿.intro .brand { left:19%;top:3% }
-.intro .wink { left:2%;bottom:8%;width:34%;z-index:1 }
+.intro .brand { left:19%;top:3% }
+.intro .wink { left:-6%;bottom:-2%;width:46%;z-index:1 }
 .intro .wood { inset:32% 18% 19% 35%;padding:3.5cqw 1cqw 6cqw; border-radius:44% 44% 3cqw 3cqw / 19% 19% 3cqw 3cqw }
 .intro h2 { font-size:5cqw }
 .intro .wood p { font-size:3cqw }
@@ -12,7 +12,7 @@
 .clipboard::before {content:"";position:absolute;left:29%;width:42%;height:8%;top:-9%;background:linear-gradient(#fff,#878183);border:.45cqw solid #7e593e;border-radius:2cqw .8cqw .3cqw .3cqw}
 .clipboard div { display:flex;align-items:center;justify-content:space-between;min-height:0 }
 .clipboard div::after {content:"";width:5.8cqw;height:5.8cqw;border:.4cqw solid #e6cfc2;border-radius:50% }
-.clipboard div > img,.clipboard .art { width:7cqw;max-height:100% }
+.clipboard div > img,.clipboard .art { width:6.5cqw;max-height:100% }
 .clipboard .milk { width:5cqw }
 .food { inset:28% 3% 18% 69%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.5cqw }
 .food .card { border-radius:2.5cqw }

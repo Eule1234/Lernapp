@@ -13,7 +13,7 @@
 .brand h1 { font-size:6.6cqw; letter-spacing:-.25cqw }
 .brand p { font-size:3.25cqw;letter-spacing:-.11cqw }
 .home .castle { width:20%;right:1%;top:12%;z-index:-1 }
-.home .peek { width:39%;left:24.6%;top:28.1%;z-index:1 }
+.home .peek { width:40%;left:8%;bottom:0 }
 .wood {
   display:grid;
   place-items:center;
@@ -21,17 +21,17 @@
   box-shadow:inset 1.2cqw 0 #c0713259,inset -1.2cqw 0 #c071324a,0 .65cqw #a25c27,0 .95cqw .8cqw #44270745;
   border:.42cqw solid #c87a34;border-radius:2.5cqw;transform:rotate(-2deg);
 }
-.home .wood { width:52%; left:29%;top:64%;height:27%;padding:2.7cqw .6cqw 2.3cqw }
+.home .wood { width:49%; left:45%;top:58%;height:27%;padding:2.7cqw .6cqw 2.3cqw }
 .home .wood h2 { font-size:2.95cqw }
 .home .wood p { font-size:2.28cqw }
-.home .action { width:21%;height:11%;left:46%;top:84%;transform:rotate(-2deg) }
+.home .action { width:21%;height:11%;left:59%;top:78%;transform:rotate(-2deg) }
 .menu header { top:4%;left:29%;width:42% }
 .menu header h1 { padding:1.1cqw 0; font-size:3.7cqw }
 .menu header p { margin-top:1.15cqw }
 [data-game-menu] > .sound { left:11%; right:auto }
 .subjects { inset:29% 3% 13%;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5cqw }
 .subjects a {
-  display:grid; grid-template-rows: 51% 16% 11% 22%; place-items:center;
+  position:relative; display:grid; grid-template-rows: 51% 16% 11% 22%; place-items:center;
   border-radius:4cqw; border:.35cqw solid white; background:linear-gradient(145deg,var(--tone),var(--light));
   box-shadow:inset 0 0 0 .28cqw #fff7,0 .62cqw .2cqw #6b49823b;
 }
@@ -47,3 +47,16 @@
 .home .land .right.tree, .players .land .right.tree, .pin .land .right.tree { display:none }
 .home .castle { right: 1.5%; top: 10%; }
 .home .land .far, .players .land .far, .pin .land .far { bottom:-10% }
+
+.game-level {
+  position:absolute; top:106%; white-space:nowrap;
+  padding:.5cqw 2cqw; border-radius:3cqw; font-size:2.2cqw;
+  color:#52218b; background:#fffaf0; box-shadow:0 .3cqw .5cqw #51336545;
+}
+
+.menu .subjects a .resume {
+  position:absolute; top:-1.4cqw; right:.5cqw; z-index:1;
+  padding:.55cqw 1.2cqw; border:.23cqw solid white; border-radius:3cqw;
+  background:#572696; color:white; font-size:1.95cqw; line-height:1.15;
+  box-shadow:0 .3cqw .45cqw #51336545; pointer-events:none;
+}

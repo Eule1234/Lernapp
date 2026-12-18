@@ -80,10 +80,10 @@ const vorlesen = (() => {
 
   function connect(button, readPrompt) {
     button.hidden = !available;
+    button.disabled = !available;
     if (button.hidden) return;
 
     buttons.add(button);
-    button.disabled = false;
     button.setAttribute('aria-label', 'Audio stummschalten');
     updateButtons();
     button.addEventListener('click', () => {
@@ -98,6 +98,7 @@ const vorlesen = (() => {
   }
 
   function readRoundEnd(screen, heading) {
+    if (!available || muted) return;
     const choices = [...screen.querySelectorAll('[data-round-choice]')]
       .map(element => ({ element, text: element.textContent.trim() }));
     const prompt = { text: 'Was möchtest du jetzt machen?' };

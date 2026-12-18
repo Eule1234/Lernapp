@@ -1,5 +1,16 @@
-const version = 'entdeckerland-v12';
+const version = 'entdeckerland-v14';
 const files = [
+  "js/vorlesen.js",
+  "assets/sterntiere.webp",
+  "css/fuchs.css",
+  "js/fuchs.js",
+  "js/weitermachen.js",
+  "ueben.html",
+  "js/ueben.js",
+  "js/versuche.js",
+  "css/versuche.css",
+  "css/ueben.css",
+  "js/alltagsbilder.js",
   "app.webmanifest",
   "css/geraete.css",
   "alltag.html",
@@ -22,6 +33,8 @@ const files = [
   "spielauswahl.html",
   "js/eltern.js",
   "js/family.js",
+  "js/lernlevel.js",
+  "js/logik-level.js",
   "js/lesen.js",
   "js/leserunde.js",
   "js/logik-auswahl.js",
@@ -37,7 +50,6 @@ const files = [
   "js/reihenfolge-erfolg.js",
   "js/reihenfolge.js",
   "js/spielmotive.js",
-  "js/vorlesen.js",
   "js/wissen-runde.js",
   "js/wissen.js",
   "css/alltag.css",
@@ -51,14 +63,14 @@ const files = [
   "css/start.css",
   "css/style.css",
   "css/wissen.css",
-  "assets/alltag.jpg",
+  "assets/alltag.webp",
   "assets/icon-180.png",
   "assets/icon-192.png",
   "assets/icon-512.png",
-  "assets/lernen.jpg",
-  "assets/profile.png",
-  "assets/tiere.png",
-  "assets/03-Spielmotive/alltagsbilder.png",
+  "assets/lernen.webp",
+  "assets/profile.webp",
+  "assets/tiere.webp",
+  "assets/03-Spielmotive/alltagsbilder.webp",
   "assets/03-Spielmotive/apfel.png",
   "assets/03-Spielmotive/auto.png",
   "assets/03-Spielmotive/ball.png",
@@ -78,13 +90,18 @@ const files = [
   "assets/03-Spielmotive/zahlen.png",
   "assets/03-Spielmotive/zahnbuerste-und-zahnpasta.png",
   "assets/01-Figuren/avatar-hase.png",
-  "assets/01-Figuren/fuchs-nachdenken.png",
-  "assets/01-Figuren/fuchs-jubel.png"
+  "assets/01-Figuren/fuchs-nachdenken.webp",
+  "assets/01-Figuren/fuchs-begruessung.webp",
+  "assets/01-Figuren/fuchs-jubel.webp"
 ];
 
 // Nur statische App-Dateien speichern. Profile bleiben im lokalen Familienspeicher.
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(version).then(cache => cache.addAll(files)));
+  event.waitUntil(caches.open(version).then(cache => Promise.all(files.map(async file => {
+    const response = await fetch(file, {credentials:'omit', mode:'same-origin'});
+    if (!response.ok) throw new Error('App-Datei nicht verfügbar: ' + file);
+    if (!response.redirected && !noStore(response)) await cache.put(file, response);
+  }))));
 });
 
 self.addEventListener('activate', event => {
@@ -96,8 +113,11 @@ self.addEventListener('activate', event => {
   })());
 });
 
-const paths = new Set(files.map(file => new URL(file, self.registration.scope).pathname));
+function noStore(response) {
+  return /\bno-store\b/i.test(response.headers.get('Cache-Control') || '');
+}
 
+const paths = new Set(files.map(file => new URL(file, self.registration.scope).pathname));
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
@@ -116,11 +136,16 @@ self.addEventListener('fetch', event => {
       // Ohne Verbindung die zuletzt gespeicherte Version öffnen.
     }
     const cache = await caches.open(version);
-    if (response?.ok) {
-      if (response.status === 200) await cache.put(path, response.clone()).catch(() => {});
+    // Keine Umleitungen oder ausdrücklich nicht speicherbaren Antworten ablegen.
+    if (response?.redirected) return response;
+    if (response && noStore(response)) {
+      await cache.delete(path);
       return response;
     }
-    const cached = await cache.match(path);
-    return cached || response || Response.error();
+    if (response?.ok) {
+      await cache.put(path, response.clone()).catch(() => {});
+      return response;
+    }
+    return await cache.match(path) || response || Response.error();
   })());
 });

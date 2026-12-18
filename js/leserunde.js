@@ -11,10 +11,9 @@ const reading = (() => {
     return copy;
   }
 
-  function wordPool(child) {
-    const birthday = new Date(child.birthday + 'T00:00:00');
-    birthday.setFullYear(birthday.getFullYear() + 6);
-    return Object.keys(words).filter(key => birthday <= new Date() || words[key].length <= 6);
+  function wordPool(skill) {
+    const maxLength = [5, 6, 7, 8, 10][skill - 1];
+    return Object.keys(words).filter(key => words[key].length <= maxLength);
   }
 
   function createRound(child, pool) {
@@ -52,9 +51,10 @@ const reading = (() => {
   function start(childId) {
     return family.updateSelected(childId, child => {
       child.reading ??= {rounds: 0};
-      const pool = wordPool(child);
+      const skill = learning.level(child, 'book');
+      const pool = wordPool(skill);
       if (child.reading.active) refreshQuestions(child.reading.active, pool);
-      else child.reading.active = createRound(child, pool);
+      else child.reading.active = {...createRound(child, pool), skill};
     }).reading.active;
   }
 
@@ -67,32 +67,38 @@ const reading = (() => {
         throw new Error('Runde wurde bereits fortgesetzt.');
       }
       const question = round.questions[round.index];
-      if (!question.options.includes(choice) || question.wrong.includes(choice)) {
+      if (!question.options.includes(choice)) {
         throw new Error('Ungültige Auswahl.');
       }
       const correct = choice === question.key;
       const earned = correct && !question.wrong.length;
-      result = {correct, earned, round};
-      if (!correct) {
-        question.wrong.push(choice);
-        return;
-      }
+      if (!correct) question.wrong.push(choice);
+      const errors = question.wrong.length;
+      result = {correct, earned, round, lost: attempts.count(round, correct)};
+      if (!correct && !result.lost) return;
 
-      const task = 'lesen:' + question.key;
-      child.solvedTasks ??= [];
-      if (!child.solvedTasks.includes(task)) child.solvedTasks.push(task);
+      const task = {
+        id: 'lesen:' + question.key, kind: 'lesen', title: words[question.key],
+        prompt: 'Welches Wort passt zum Bild?', target: question.key, options: question.options
+      };
+      attempts.mark(child, task, result.lost ? attempts.limit : errors);
+      if (correct) {
+        child.solvedTasks ??= [];
+        if (!child.solvedTasks.includes(task.id)) child.solvedTasks.push(task.id);
+      }
       if (earned) round.stars++;
       round.index++;
-      if (round.index < round.questions.length) return;
+      if (!result.lost && round.index < round.questions.length) return;
 
       // Abschluss und Gutschrift zusammen speichern, damit Neuladen keine Sterne verdoppelt.
       stats.last = {
         stars: round.stars,
-        total: round.questions.length,
+        total: round.index,
         practice: round.questions.filter(q => q.wrong.length && words[q.key]).map(q => words[q.key])
       };
-      const shown = round.questions.map(question => question.key).filter(key => words[key]);
+      const shown = round.questions.slice(0, round.index).map(question => question.key).filter(key => words[key]);
       stats.recent = [...(stats.recent || []).filter(key => !shown.includes(key)), ...shown];
+      learning.finish(child, 'book', round);
       stats.rounds++;
       child.stars = (child.stars || 0) + round.stars;
       delete stats.active;

@@ -2,12 +2,16 @@
 <html lang="de-CH">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
   <title>Alltagsspiel · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/navigation.js" defer></script>
   <link rel="stylesheet" href="css/wissen.css">
   <script src="js/family.js" defer></script>
+  <script src="js/lernlevel.js" defer></script>
   <script src="js/wissen-runde.js" defer></script>
   <script src="js/vorlesen.js" defer></script>
   <script src="js/wissen.js" defer></script>
@@ -24,22 +28,22 @@
       <i class="tree"></i><i class="tree right"></i>
       <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
       <i class="bush"></i><i class="bush right"></i>
-      <i class="star" style="--x:23%;--y:7%;--size:3cqw"></i>
-      <i class="star" style="--x:27%;--y:15%;--size:1.8cqw"></i>
-      <i class="star" style="--x:65%;--y:23%;--size:3cqw"></i>
-      <i class="star" style="--x:81%;--y:12%;--size:2.6cqw"></i>
-      <i class="flower" style="--x:3%;--size:3cqw"></i>
-      <i class="flower" style="--x:7%;--size:4cqw"></i>
-      <i class="flower" style="--x:16%;--size:5cqw"></i>
-      <i class="flower" style="--x:20%;--size:3cqw"></i>
-      <i class="flower" style="--x:75%;--size:4cqw"></i>
-      <i class="flower" style="--x:80%;--size:5cqw"></i>
-      <i class="flower" style="--x:90%;--size:3cqw"></i>
-      <i class="flower" style="--x:95%;--size:4cqw"></i>
+      <i class="star star-23-3"></i>
+      <i class="star star-27-1_8"></i>
+      <i class="star star-65-3"></i>
+      <i class="star star-81-2_6"></i>
+      <i class="flower flower-3-3"></i>
+      <i class="flower flower-7-4"></i>
+      <i class="flower flower-16-5"></i>
+      <i class="flower flower-20-3"></i>
+      <i class="flower flower-75-4"></i>
+      <i class="flower flower-80-5"></i>
+      <i class="flower flower-90-3"></i>
+      <i class="flower flower-95-4"></i>
     </div>
     <a href="index.html" class="round back" aria-label="Startseite"><i class="house"></i></a>
     <header class="brand"><h1>Entdeckerland</h1><p>Spielerisch lernen!</p></header>
-    <span class="art wink" aria-hidden="true"><img alt="" src="assets/alltag.jpg"></span>
+    <img class="mascot wink" alt="" src="assets/01-Figuren/fuchs-begruessung.webp">
     <section class="wood"><h2>Alltagsspiel</h2><p>Entdecke, was du<br>im Alltag brauchst!</p></section>
     <a href="einkaufen.html" class="action" aria-label="Spiel starten">▶</a>
     <a class="pill return-menu" href="spielauswahl.html">Zur Spielauswahl</a>

@@ -9,38 +9,18 @@ let locked;
 let timer;
 let instruction;
 
-function illustration(key) {
-  const files = {
-    apple: 'apfel', wake: 'bett', bed: 'bett', shirt: 't-shirt', shoes: 'schnuerschuhe',
-    brush: 'zahnbuerste-und-zahnpasta', book: 'buch', ball: 'ball'
-  };
-  const img = new Image();
-  img.alt = '';
-  img.onerror = () => {
-    img.onerror = null;
-    const retry = new URL(img.src);
-    retry.searchParams.set('retry', '1');
-    img.src = retry.href;
-  };
-  if (files[key]) {
-    img.src = 'assets/03-Spielmotive/' + files[key] + '.png';
-    return img;
-  }
-  const crop = document.createElement('span');
-  crop.className = 'art ' + (key === 'school' ? 'bag' : key);
-  img.src = 'assets/alltag.jpg';
-  crop.append(img);
-  return crop;
-}
-
 function shoppingList(step) {
   const list = daily.querySelector('.clipboard');
   list.replaceChildren();
   for (const [index, item] of current.tasks.slice(0, 3).entries()) {
     const row = document.createElement('div');
+    row.setAttribute('role', 'img');
     row.className = index < step ? 'checked' : index === step ? 'wanted' : '';
     row.setAttribute('aria-label', knowledge.labels[item.target]);
-    row.append(illustration(item.target));
+    if (current.skill >= 4 && index >= step) {
+      row.textContent = '?';
+      row.setAttribute('aria-label', item.prompt);
+    } else row.append(illustration(item.target));
     list.append(row);
   }
 }
@@ -67,13 +47,15 @@ function draw() {
   const step = group.indexOf(question);
   const shopping = stage === 'einkaufen';
   const ordering = stage === 'reihenfolge';
+  attempts.show(current.lostHearts);
   points.textContent = current.stars;
   if (shopping) {
     shoppingList(step);
-    instruction = 'Finde auf der rechten Seite: ' + knowledge.labels[question.target];
+    instruction = current.skill >= 4 ? question.prompt : 'Finde auf der rechten Seite: ' + knowledge.labels[question.target];
     daily.querySelector('header p').textContent = instruction;
   } else if (ordering) {
-    instruction = 'Tippe die Bilder der Reihe nach an. Der Fuchs putzt vor dem Frühstück die Zähne.';
+    instruction = question.hint || 'Der Fuchs putzt vor dem Frühstück die Zähne.';
+    daily.querySelector('header p').textContent = instruction;
   } else {
     instruction = question.prompt;
     daily.querySelector('h2').textContent = instruction;
@@ -86,13 +68,13 @@ function draw() {
     const next = group[step + 1];
     next?.options.forEach(illustration);
   }
+  container.dataset.count = question.options.length;
   if (ordering && container.dataset.round === current.id) {
     // Bereits platzierte Karten bleiben gesperrt. Fehlversuche gelten nur für diesen Schritt.
     for (const button of container.querySelectorAll('button')) {
       if (button.dataset.number) continue;
       button.classList.remove('missed');
       button.disabled = false;
-      if (question.wrong.includes(button.value)) markWrong(button);
     }
   } else {
     renderCards(container, question, group, step);
@@ -122,7 +104,6 @@ function renderCards(container, question, group, step) {
       const position = group.slice(0, step).findIndex(item => item.target === key);
       if (position >= 0) markStep(button, position + 1);
     }
-    if (question.wrong.includes(key)) markWrong(button);
     button.onclick = () => choose(button);
     container.append(button);
   }
@@ -134,28 +115,32 @@ function markStep(button, number) {
   button.classList.add('matched');
 }
 
-function markWrong(button) {
-  button.disabled = true;
-  button.classList.add('missed');
-}
-
 function choose(button) {
-  if (locked || button.disabled || button.dataset.number || !button.isConnected) return;
+  if (locked || button.parentElement?.inert || button.disabled || button.dataset.number || !button.isConnected) return;
   const step = current.tasks.slice(0, current.index).filter(task => task.stage === stage).length;
   const announcement = stage === 'einkaufen' ? [] : [{ element: button, text: knowledge.labels[button.value] }];
   vorlesen.stop();
   try {
     const result = knowledge.answer(childId, current, button.value);
     current = result.round;
+    if (result.lost) {
+      locked = true;
+      return attempts.gameOver(current.stars);
+    }
+    attempts.show(current.lostHearts);
     if (!result.correct) {
-      markWrong(button);
+      button.classList.add('missed');
+      attempts.retry(button.parentElement, () => button.classList.remove('missed'));
       feedback.textContent = 'Versuch’s noch mal!';
       vorlesen.speak([...announcement, { text: feedback.textContent }]);
       return;
     }
+    foxMotion.celebrate(daily, 820);
     locked = true;
-    button.classList.add('matched');
-    if (stage === 'reihenfolge') markStep(button, step + 1);
+    const target = current.tasks[current.index - 1].target;
+    const solution = [...button.parentElement.children].find(item => item.value === target);
+    solution.classList.add('matched');
+    if (stage === 'reihenfolge') markStep(solution, step + 1);
     if (stage === 'einkaufen') shoppingList(step + 1);
     points.textContent = current.stars;
     feedback.textContent = result.earned ? 'Richtig! +1 Stern' : 'Jetzt stimmt’s!';

@@ -44,7 +44,7 @@ function begin() {
 async function preparePicture(key, retry = false) {
   const image = new Image();
   const tile = reading.tiles.indexOf(key);
-  const file = tile < 0 ? key : 'alltagsbilder';
+  const file = tile < 0 ? key + '.png' : 'alltagsbilder.webp';
   image.id = 'object';
   image.alt = reading.words[key];
   if (tile >= 0) {
@@ -52,7 +52,7 @@ async function preparePicture(key, retry = false) {
     image.style.setProperty('--column', tile % 4);
     image.style.setProperty('--row', Math.floor(tile / 4));
   }
-  image.src = 'assets/03-Spielmotive/' + file + '.png' + (retry ? '?retry=' + Date.now() : '');
+  image.src = 'assets/03-Spielmotive/' + file + (retry ? '?retry=' + Date.now() : '');
   try {
     await image.decode();
     return image;
@@ -97,6 +97,7 @@ async function drawQuestion(retry = false) {
   game.querySelector('.progress b').textContent = number + ' / ' + round.questions.length;
   game.querySelector('.track').style.setProperty('--value', number / round.questions.length * 100 + '%');
   game.querySelector('#score').textContent = round.stars;
+  attempts.show(round.lostHearts);
   feedback.textContent = question.wrong.length ? 'Versuch es noch einmal!' : '';
   answers.replaceChildren();
   for (const key of question.options) {
@@ -104,8 +105,7 @@ async function drawQuestion(retry = false) {
     button.type = 'button';
     button.className = 'card';
     button.textContent = reading.words[key];
-    button.disabled = question.wrong.includes(key);
-    button.classList.toggle('miss', button.disabled);
+    button.value = key;
     button.onclick = () => checkAnswer(key, button);
     answers.append(button);
   }
@@ -113,35 +113,38 @@ async function drawQuestion(retry = false) {
 }
 
 function checkAnswer(key, button) {
-  if (changing || button.disabled) return;
+  if (changing || answers.inert || button.disabled) return;
   vorlesen.stop();
   try {
     const result = reading.answer(childId, round, key);
     round = result.round;
+    if (result.lost) {
+      changing = true;
+      return attempts.gameOver(round.stars);
+    }
+    attempts.show(round.lostHearts);
     if (!result.correct) {
       button.classList.add('miss');
-      button.disabled = true;
+      attempts.retry(answers, () => button.classList.remove('miss'));
       feedback.textContent = 'Versuch es noch einmal!';
       vorlesen.speak(feedback.textContent);
       return;
     }
+    foxMotion.celebrate(game, 720);
     changing = true;
-    button.classList.add('right');
+    const target = round.questions[round.index - 1].key;
+    [...answers.children].find(item => item.value === target).classList.add('right');
     for (const answer of answers.children) answer.disabled = true;
     feedback.textContent = result.earned ? 'Richtig! +1 Stern' : 'Jetzt stimmt’s!';
     game.querySelector('#score').textContent = round.stars;
-    const advance = () => {
-      if (result.summary) showResult(result.summary);
-      else drawQuestion();
-    };
     if (result.summary) {
-      timer = setTimeout(advance, 750);
+      timer = setTimeout(() => showResult(result.summary), 750);
     } else {
-      timer = setTimeout(advance, 2500);
+      timer = setTimeout(drawQuestion, 2500);
       vorlesen.speak('Richtig!', {
         onFinish() {
           clearTimeout(timer);
-          timer = setTimeout(advance, 500);
+          timer = setTimeout(drawQuestion, 500);
         }
       });
     }
@@ -150,21 +153,18 @@ function checkAnswer(key, button) {
   }
 }
 
-function resultHeading(summary) {
-  if (summary.stars === summary.total) return 'Alles richtig!';
-  return summary.stars >= 5 ? 'Super gemacht!' : 'Gut durchgehalten!';
-}
-
 function showResult(summary) {
   game.hidden = true;
   resultScreen.hidden = false;
-  resultScreen.querySelector('h1').textContent = resultHeading(summary);
+  foxMotion.finishRound(resultScreen);
+  resultScreen.querySelector('h1').textContent = summary.stars === summary.total
+    ? 'Alles richtig!' : summary.stars >= 5 ? 'Super gemacht!' : 'Gut durchgehalten!';
   resultScreen.querySelector('#first-try').textContent =
     summary.stars + ' von ' + summary.total + ' auf Anhieb richtig';
   resultScreen.querySelector('#reward').textContent =
     '+' + summary.stars + (summary.stars === 1 ? ' Stern' : ' Sterne');
   resultScreen.querySelector('h1').focus();
-  vorlesen.readRoundEnd(resultScreen, resultHeading(summary));
+  vorlesen.readRoundEnd(resultScreen, resultScreen.querySelector('h1').textContent);
 }
 
 function readQuestion() {
@@ -177,7 +177,10 @@ function readQuestion() {
 vorlesen.connect(sound, readQuestion);
 vorlesen.connect(resultScreen.querySelector('.sound'), () => vorlesen.readRoundEnd(resultScreen));
 
-document.querySelector('#again').onclick = begin;
+document.querySelector('#again').onclick = () => {
+  foxMotion.stop();
+  begin();
+};
 window.addEventListener('pageshow', begin);
 window.addEventListener('pagehide', () => {
   generation++;

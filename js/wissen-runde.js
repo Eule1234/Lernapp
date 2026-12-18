@@ -31,23 +31,51 @@ const knowledge = (() => {
     return {stage, prompt, target, options, wrong: []};
   }
 
-  function createRound() {
-    const food = shuffle(products);
-    const shopping = food.slice(0, 3).map((target, i) =>
-      task('einkaufen', 'Einkauf ' + (i + 1), target, shuffle([target, ...shuffle(food.slice(3)).slice(0, 3)])));
-    const morning = shuffle(routines).slice(0, 3).map(([prompt, target, a, b]) =>
-      task('morgenroutine', prompt, target, shuffle([target, a, b])));
+  const clues = {
+    apple: ['Rund, rot und wächst am Baum', 'Obst mit einem Kerngehäuse'],
+    banana: ['Gelb und krumm', 'Obst mit einer langen Schale'],
+    cheese: ['Gelb mit Löchern', 'Aus Milch und in Scheiben'],
+    milk: ['Weiss und zum Trinken', 'Ein Getränk von der Kuh'],
+    broccoli: ['Sieht aus wie ein grüner Baum', 'Ein Gemüse mit grünen Röschen'],
+    bread: ['Kommt aus der Backstube', 'Aus Mehl, Wasser und Hefe'],
+    juice: ['Ein Getränk aus Früchten', 'Aus Orangen gepresst']
+  };
+
+  function orderTasks(skill) {
     const cards = shuffle(sequence);
     if (cards.every((key, index) => key === sequence[index])) cards.reverse();
-    const order = sequence.map((target, i) =>
-      task('reihenfolge', 'Morgenablauf, Schritt ' + (i + 1), target, cards));
-    return {id: crypto.randomUUID(), index: 0, stars: 0, tasks: [...shopping, ...morning, ...order]};
+    const hints = [
+      'Aufstehen, Zähne putzen, frühstücken, zur Schule gehen.',
+      'Nach dem Aufstehen erst Zähne putzen, dann frühstücken.',
+      'Vor der Schule frühstückt der Fuchs nach dem Zähneputzen.',
+      'Der Fuchs putzt nach dem Aufstehen und vor dem Frühstück die Zähne.'
+    ];
+    return sequence.map((target, index) => ({
+      ...task('reihenfolge', 'Morgenablauf, Schritt ' + (index + 1), target, cards),
+      hint: skill === 1 ? 'Jetzt: ' + labels[target] : hints[skill - 2]
+    }));
+  }
+
+  function createKnowledge(skill) {
+    const food = shuffle(products);
+    const count = Math.min(4, skill + 1);
+    const shopping = food.slice(0, 3).map((target, i) => {
+      const options = shuffle([target, ...shuffle(food.slice(3)).slice(0, count - 1)]);
+      const prompt = skill >= 4 ? clues[target][skill - 4] : 'Einkauf ' + (i + 1);
+      return task('einkaufen', prompt, target, options);
+    });
+    const morning = shuffle(routines).slice(0, 3).map(([prompt, target, a, b]) =>
+      task('morgenroutine', prompt, target, shuffle(skill === 1 ? [target, a] : [target, a, b])));
+    return [...shopping, ...morning, ...orderTasks(skill)];
   }
 
   function start(childId) {
     return family.updateSelected(childId, child => {
       child.knowledge ??= {rounds: 0};
-      child.knowledge.active ??= createRound();
+      if (child.knowledge.active) return;
+      const skill = learning.level(child, 'world');
+      const tasks = createKnowledge(skill);
+      child.knowledge.active = {id: crypto.randomUUID(), index: 0, stars: 0, skill, tasks};
     }).knowledge.active;
   }
 
@@ -62,29 +90,39 @@ const knowledge = (() => {
       const question = round.tasks[round.index];
       const placed = round.tasks.slice(0, round.index).some(item =>
         item.stage === 'reihenfolge' && item.target === choice);
-      if (!question.options.includes(choice) || question.wrong.includes(choice) || placed) {
+      if (!question.options.includes(choice) || placed) {
         throw new Error('Diese Karte ist nicht verfügbar.');
       }
       const correct = choice === question.target;
       const earned = correct && question.wrong.length === 0;
-      result = {round, correct, earned};
-      if (!correct) {
-        question.wrong.push(choice);
-        return;
-      }
+      if (!correct) question.wrong.push(choice);
+      const errors = question.wrong.length;
+      result = {correct, earned, round, lost: attempts.count(round, correct)};
+      if (!correct && !result.lost) return;
 
-      const taskId = 'wissen:' + question.stage + ':' + question.target;
-      child.solvedTasks ??= [];
-      if (!child.solvedTasks.includes(taskId)) child.solvedTasks.push(taskId);
+      const task = {
+        id: 'wissen:' + question.stage + ':' + question.target, kind: question.stage,
+        title: question.stage === 'einkaufen' ? 'Einkauf · ' + labels[question.target] : question.prompt,
+        prompt: question.stage === 'einkaufen' && !(round.skill >= 4) ? 'Finde: ' + labels[question.target]
+          : question.hint ? question.prompt + ' · ' + question.hint : question.prompt,
+        target: question.target, options: question.options.filter(key =>
+          !round.tasks.slice(0, round.index).some(t => t.stage === 'reihenfolge' && t.target === key))
+      };
+      attempts.mark(child, task, result.lost ? attempts.limit : errors);
+      if (correct) {
+        child.solvedTasks ??= [];
+        if (!child.solvedTasks.includes(task.id)) child.solvedTasks.push(task.id);
+      }
       if (earned) round.stars++;
       round.index++;
-      if (round.index < round.tasks.length) return;
+      if (!result.lost && round.index < round.tasks.length) return;
 
       stats.last = {
         stars: round.stars,
-        total: round.tasks.length,
+        total: round.index,
         mistakes: round.tasks.filter(item => item.wrong.length)
       };
+      learning.finish(child, 'world', round);
       stats.rounds++;
       child.stars = (child.stars || 0) + round.stars;
       delete stats.active;

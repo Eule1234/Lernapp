@@ -1,13 +1,18 @@
-if (query.get('von') === 'logik') {
+const orderRound = query.get('von') === 'logik' && startLogicRound('order', query.has('ueben'));
+if (orderRound) {
+  const saved = orderRound.state;
+  let firstTry = saved.firstTry;
   const cardGroup = document.querySelector('.order .answers');
   cardGroup.setAttribute('aria-label', 'Bilder in der Reihenfolge von links nach rechts');
   const tasks = [...document.querySelectorAll('template[data-order-task]')];
+  const repeat = query.get('ueben');
+  const savedTask = family.selected().practice?.['logik:order:' + repeat];
+  if (repeat) document.querySelector('.back').href = 'ueben.html';
   const previousTask = query.get('vorher');
   const availableTasks = tasks.filter(task => task.dataset.orderTask !== previousTask);
-  const task = availableTasks[Math.floor(Math.random() * availableTasks.length)];
+  const task = tasks.find(item => item.dataset.orderTask === (repeat || saved.task)) || availableTasks[Math.floor(Math.random() * availableTasks.length)];
   const cards = [...task.content.querySelectorAll('.card')].map(card => card.cloneNode(true));
   const feedback = document.querySelector('.order-feedback');
-  const fox = document.querySelector('.order .logic-fox');
   const checkButton = document.querySelector('.order-check');
   const sound = document.querySelector('.order .sound');
   const cardNames = new Map(cards.map(card => [card, card.textContent.trim()]));
@@ -21,9 +26,13 @@ if (query.get('von') === 'logik') {
   document.querySelector('#order-instruction').textContent = task.dataset.instruction;
 
   function readQuestion() {
-    if (successTimer !== undefined) return;
+    if (successTimer !== undefined || checkButton.disabled) return;
     const choices = cards.map(element => ({ element, text: cardNames.get(element) }));
-    vorlesen.speak([{ text: `${task.dataset.title} ${task.dataset.instruction}` }, ...choices]);
+    vorlesen.speak([
+      { text: `${task.dataset.title} ${task.dataset.instruction}` },
+      ...choices,
+      { text: 'Tippe zuerst auf ein Bild, dann auf seinen neuen Platz. Danach tippe auf Fertig.' }
+    ]);
   }
 
   function updatePositions() {
@@ -51,6 +60,7 @@ if (query.get('von') === 'logik') {
     cards.forEach(item => delete item.dataset.result);
     feedback.textContent = '';
     showCards();
+    saveOrder();
     card.focus({ preventScroll: true });
   }
 
@@ -63,11 +73,34 @@ if (query.get('von') === 'logik') {
     return Number(card.dataset.order) === index + 1;
   }
 
-  for (let index = cards.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [cards[index], cards[other]] = [cards[other], cards[index]];
+  // Je höher das Level, desto mehr Karten müssen verschoben werden.
+  const arrangements = [
+    ['2134', '1324', '1243'],
+    ['2314', '3124', '1342', '1423'],
+    ['2143', '3214', '1432'],
+    ['3142', '2413', '3412'],
+    ['4321', '4231', '4312', '3421']
+  ][orderRound.skill - 1];
+  const order = saved.initial || savedTask?.order || arrangements[Math.floor(Math.random() * arrangements.length)];
+  const positions = saved.positions || order;
+  cards.sort((a, b) => positions.indexOf(a.dataset.order) - positions.indexOf(b.dataset.order));
+
+  const wrong = saved.wrong || [];
+  const solution = [...cards].sort((a, b) => a.dataset.order - b.dataset.order);
+  const names = items => items.map(item => cardNames.get(item)).join(' → ');
+  const practiceTask = {
+    id: 'logik:order:' + task.dataset.orderTask, kind: 'order', order,
+    title: task.dataset.title, target: task.dataset.orderTask, solution: names(solution)
+  };
+  if (!repeat) attempts.show(orderRound.lostHearts);
+
+  function saveOrder() {
+    orderRound.save({
+      task: task.dataset.orderTask, initial: order, firstTry, wrong,
+      positions: cards.map(card => card.dataset.order).join(''),
+      results: cards.map(card => card.dataset.result), feedback: feedback.textContent
+    });
   }
-  if (cards.every(isInOrder)) [cards[0], cards[1]] = [cards[1], cards[0]];
 
   for (const card of cards) {
     card.disabled = false;
@@ -165,7 +198,7 @@ if (query.get('von') === 'logik') {
   cardGroup.addEventListener('dragstart', event => event.preventDefault());
 
   checkButton.addEventListener('click', () => {
-    if (drag?.active || successTimer !== undefined) return;
+    if (checkButton.inert || checkButton.disabled || drag?.active || successTimer !== undefined) return;
     vorlesen.stop();
     clearSelection();
     const incorrectPositions = [];
@@ -175,34 +208,51 @@ if (query.get('von') === 'logik') {
       if (!correct) incorrectPositions.push(index + 1);
     });
     updatePositions();
+    firstTry ??= cards.length - incorrectPositions.length;
+    if (incorrectPositions.length) wrong.push(names(cards));
+    const failed = !repeat && attempts.count(orderRound, !incorrectPositions.length);
+    attempts.logic(orderRound.childId, practiceTask, wrong, failed || !incorrectPositions.length, failed);
+    if (failed) {
+      checkButton.disabled = true;
+      return attempts.gameOver(orderRound.finish(0, cards.length));
+    }
+    if (!repeat) attempts.show(orderRound.lostHearts);
     if (incorrectPositions.length) {
+      attempts.retry(checkButton);
       const positions = new Intl.ListFormat('de-CH').format(incorrectPositions.map(String));
-      feedback.textContent = incorrectPositions.length === 1
+      feedback.textContent = `Schau dir die Plätze ${positions} noch einmal an.`;
+      vorlesen.speak(incorrectPositions.length === 1
         ? `Platz ${positions} ist noch falsch.`
-        : `Die Plätze ${positions} sind noch falsch.`;
+        : `Die Plätze ${positions} sind noch falsch.`);
+      saveOrder();
     } else {
-      feedback.textContent = 'Alles richtig! Super gemacht!';
-      fox.classList.add('cheering');
+      foxMotion.celebrate(cardGroup.closest("main"), 1200);
+      const stars = repeat ? null : orderRound.finish(firstTry, cards.length);
+      feedback.textContent = 'Alles richtig!' + (stars === null ? '' : ' +' + stars + ' Sterne');
+      vorlesen.speak('Alles richtig!');
       checkButton.disabled = true;
       cards.forEach(card => { card.disabled = true; });
       const resultParams = new URLSearchParams({ aufgabe: task.dataset.orderTask });
       resultParams.set('von', 'logik');
-      successTimer = setTimeout(() => location.assign('reihenfolge-erfolg.html?' + resultParams), successDelay);
+      const next = repeat ? 'ueben.html' : 'reihenfolge-erfolg.html?' + resultParams;
+      successTimer = setTimeout(() => location.replace(next), successDelay);
     }
-    vorlesen.speak(incorrectPositions.length ? feedback.textContent : 'Alles richtig!');
   });
 
   window.addEventListener('pagehide', () => {
     if (successTimer === undefined) return;
     clearTimeout(successTimer);
     successTimer = undefined;
-    fox.classList.remove('cheering');
     checkButton.disabled = false;
     cards.forEach(card => { card.disabled = false; });
   });
 
+  cards.forEach((card, index) => {
+    if (saved.results?.[index]) card.dataset.result = saved.results[index];
+  });
+  feedback.textContent = saved.feedback || '';
   showCards();
-  fox.hidden = false;
+  saveOrder();
   checkButton.disabled = false;
   vorlesen.connect(sound, readQuestion);
   readQuestion();

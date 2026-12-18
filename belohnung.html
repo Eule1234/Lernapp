@@ -2,12 +2,16 @@
 <html lang="de-CH">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
   <title>Belohnung · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/navigation.js" defer></script>
   <link rel="stylesheet" href="css/wissen.css">
   <script src="js/family.js" defer></script>
+  <script src="js/lernlevel.js" defer></script>
   <script src="js/wissen-runde.js" defer></script>
   <script src="js/vorlesen.js" defer></script>
   <script src="js/wissen.js" defer></script>
@@ -16,6 +20,8 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="css/geraete.css">
   <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/fuchs.css">
+  <script src="js/fuchs.js" defer></script>
 </head>
 <body>
   <main class="daily quiz reward" aria-label="Belohnung">
@@ -24,26 +30,26 @@
       <i class="tree"></i><i class="tree right"></i>
       <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
       <i class="bush"></i><i class="bush right"></i>
-      <i class="star" style="--x:6%;--y:10%;--size:5cqw"></i>
-      <i class="star" style="--x:14%;--y:6%;--size:3cqw"></i>
-      <i class="star" style="--x:24%;--y:13%;--size:4cqw"></i>
-      <i class="star" style="--x:33%;--y:5%;--size:3cqw"></i>
-      <i class="star" style="--x:74%;--y:5%;--size:5cqw"></i>
-      <i class="star" style="--x:92%;--y:15%;--size:6cqw"></i>
-      <i class="star" style="--x:40%;--y:62%;--size:5cqw"></i>
-      <i class="star" style="--x:54%;--y:68%;--size:5cqw"></i>
-      <i class="flower" style="--x:3%;--size:3cqw"></i>
-      <i class="flower" style="--x:7%;--size:4cqw"></i>
-      <i class="flower" style="--x:16%;--size:5cqw"></i>
-      <i class="flower" style="--x:20%;--size:3cqw"></i>
-      <i class="flower" style="--x:75%;--size:4cqw"></i>
-      <i class="flower" style="--x:80%;--size:5cqw"></i>
-      <i class="flower" style="--x:90%;--size:3cqw"></i>
-      <i class="flower" style="--x:95%;--size:4cqw"></i>
+      <i class="star star-6-5"></i>
+      <i class="star star-14-3"></i>
+      <i class="star star-24-4"></i>
+      <i class="star star-33-3"></i>
+      <i class="star star-74-5"></i>
+      <i class="star star-92-6"></i>
+      <i class="star star-40-5"></i>
+      <i class="star star-54-5"></i>
+      <i class="flower flower-3-3"></i>
+      <i class="flower flower-7-4"></i>
+      <i class="flower flower-16-5"></i>
+      <i class="flower flower-20-3"></i>
+      <i class="flower flower-75-4"></i>
+      <i class="flower flower-80-5"></i>
+      <i class="flower flower-90-3"></i>
+      <i class="flower flower-95-4"></i>
     </div>
     <button type="button" class="round sound" aria-label="Audio stummschalten" hidden></button>
-    <span class="art cheer" aria-hidden="true"><img alt="" src="assets/alltag.jpg"></span>
-    <span class="art cup" aria-hidden="true"><img alt="" src="assets/lernen.jpg"></span>
+    <img class="mascot cheer" alt="" src="assets/01-Figuren/fuchs-jubel.webp">
+    <span class="art cup" aria-hidden="true"><img alt="" src="assets/lernen.webp"></span>
     <h1>Super gemacht!</h1>
     <p>Du hast das<br>Alltagsspiel erfolgreich<br>gespielt!</p>
     <strong class="pill"><i class="star" aria-hidden="true"></i> <span id="reward-text"></span></strong>

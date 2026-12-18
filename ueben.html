@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <title>Nochmal üben · Entdeckerland</title>
+  <meta name="theme-color" content="#7134b3">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/geraete.css">
+  <link rel="stylesheet" href="css/versuche.css">
+  <link rel="stylesheet" href="css/ueben.css">
+  <script src="js/family.js" defer></script>
+  <script src="js/versuche.js" defer></script>
+  <script src="js/spielmotive.js" defer></script>
+  <script src="js/wissen-runde.js" defer></script>
+  <script src="js/alltagsbilder.js" defer></script>
+  <script src="js/ueben.js" defer></script>
+  <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/fuchs.css">
+  <script src="js/fuchs.js" defer></script>
+  <link rel="preload" as="image" href="assets/01-Figuren/fuchs-jubel.webp">
+</head>
+<body>
+  <main class="review" aria-labelledby="practice-title">
+    <div class="land" aria-hidden="true">
+      <i class="cloud one"></i><i class="cloud two"></i><i class="cloud three"></i>
+      <i class="tree"></i><i class="tree right"></i>
+      <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
+      <i class="bush"></i><i class="bush right"></i>
+      <i class="star star-23-3"></i>
+      <i class="star star-27-1_8"></i>
+      <i class="star star-65-3"></i>
+      <i class="star star-81-2_6"></i>
+      <i class="flower flower-3-3"></i>
+      <i class="flower flower-7-4"></i>
+      <i class="flower flower-16-5"></i>
+      <i class="flower flower-20-3"></i>
+      <i class="flower flower-75-4"></i>
+      <i class="flower flower-80-5"></i>
+      <i class="flower flower-90-3"></i>
+      <i class="flower flower-95-4"></i>
+    </div>
+    <a href="spielauswahl.html" class="round back" aria-label="Zurück">←</a>
+    <header>
+      <h1 class="pill" id="practice-title">Nochmal üben</h1>
+      <p role="status" id="practice-hint"></p>
+    </header>
+    <div id="practice-list"></div>
+    <nav id="practice-pages" aria-label="Übungen durchblättern" hidden>
+      <button class="round" aria-label="Zurückblättern">‹</button>
+      <span></span>
+      <button class="round" aria-label="Weiterblättern">›</button>
+    </nav>
+  </main>
+</body>
+</html>

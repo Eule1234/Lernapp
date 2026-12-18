@@ -2,21 +2,32 @@
 <html lang="de-CH">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
   <title>Reihenfolge · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/navigation.js" defer></script>
   <link rel="stylesheet" href="css/wissen.css">
   <script src="js/family.js" defer></script>
+  <link rel="stylesheet" href="css/versuche.css">
+  <script src="js/versuche.js" defer></script>
+  <script src="js/lernlevel.js" defer></script>
   <script src="js/wissen-runde.js" defer></script>
+  <script src="js/alltagsbilder.js" defer></script>
   <script src="js/vorlesen.js" defer></script>
   <script src="js/wissen.js" defer></script>
+  <script src="js/logik-level.js" defer></script>
   <script src="js/reihenfolge.js" defer></script>
   <meta name="theme-color" content="#7134b3">
   <link rel="manifest" href="app.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="css/geraete.css">
   <script src="js/pwa.js" defer></script>
+  <link rel="stylesheet" href="css/fuchs.css">
+  <script src="js/fuchs.js" defer></script>
+  <link rel="preload" as="image" href="assets/01-Figuren/fuchs-jubel.webp">
 </head>
 <body>
   <main class="order quiz" aria-label="Reihenfolge">
@@ -25,18 +36,18 @@
       <i class="tree"></i><i class="tree right"></i>
       <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
       <i class="bush"></i><i class="bush right"></i>
-      <i class="star" style="--x:23%;--y:7%;--size:3cqw"></i>
-      <i class="star" style="--x:27%;--y:15%;--size:1.8cqw"></i>
-      <i class="star" style="--x:65%;--y:23%;--size:3cqw"></i>
-      <i class="star" style="--x:81%;--y:12%;--size:2.6cqw"></i>
-      <i class="flower" style="--x:3%;--size:3cqw"></i>
-      <i class="flower" style="--x:7%;--size:4cqw"></i>
-      <i class="flower" style="--x:16%;--size:5cqw"></i>
-      <i class="flower" style="--x:20%;--size:3cqw"></i>
-      <i class="flower" style="--x:75%;--size:4cqw"></i>
-      <i class="flower" style="--x:80%;--size:5cqw"></i>
-      <i class="flower" style="--x:90%;--size:3cqw"></i>
-      <i class="flower" style="--x:95%;--size:4cqw"></i>
+      <i class="star star-23-3"></i>
+      <i class="star star-27-1_8"></i>
+      <i class="star star-65-3"></i>
+      <i class="star star-81-2_6"></i>
+      <i class="flower flower-3-3"></i>
+      <i class="flower flower-7-4"></i>
+      <i class="flower flower-16-5"></i>
+      <i class="flower flower-20-3"></i>
+      <i class="flower flower-75-4"></i>
+      <i class="flower flower-80-5"></i>
+      <i class="flower flower-90-3"></i>
+      <i class="flower flower-95-4"></i>
     </div>
     <a href="morgenroutine.html" class="round back" aria-label="Zurück">←</a>
     <div class="pill daily-score" hidden><i class="star" aria-hidden="true"></i><b class="daily-stars" aria-label="Sterne">0</b></div>
@@ -47,8 +58,8 @@
     <template data-order-task="morgen" data-title="Was machst du zuerst?" data-instruction="Schiebe die Bilder in die richtige Reihenfolge.">
       <button type="button" class="card" data-order="1" aria-pressed="false" disabled><img src="assets/03-Spielmotive/bett.png" alt="">Aufstehen</button>
       <button type="button" class="card" data-order="2" aria-pressed="false" disabled><img src="assets/03-Spielmotive/zahnbuerste-und-zahnpasta.png" alt="">Zähne putzen</button>
-      <button type="button" class="card" data-order="3" aria-pressed="false" disabled><span class="art breakfast" aria-hidden="true"><img alt="" src="assets/alltag.jpg"></span>Frühstücken</button>
-      <button type="button" class="card" data-order="4" aria-pressed="false" disabled><span class="art bag" aria-hidden="true"><img alt="" src="assets/alltag.jpg"></span>Zur Schule gehen</button>
+      <button type="button" class="card" data-order="3" aria-pressed="false" disabled><span class="art breakfast" aria-hidden="true"><img alt="" src="assets/alltag.webp"></span>Frühstücken</button>
+      <button type="button" class="card" data-order="4" aria-pressed="false" disabled><span class="art bag" aria-hidden="true"><img alt="" src="assets/alltag.webp"></span>Zur Schule gehen</button>
     </template>
     <template data-order-task="tiere" data-title="Wie gross sind die Tiere?" data-instruction="Ordne vom kleinsten zum grössten Tier.">
       <button type="button" class="card" data-order="1" aria-pressed="false" disabled><img src="assets/03-Spielmotive/clownfisch.png" alt="">Clownfisch</button>
@@ -56,10 +67,6 @@
       <button type="button" class="card" data-order="3" aria-pressed="false" disabled><img src="assets/03-Spielmotive/kuh.png" alt="">Kuh</button>
       <button type="button" class="card" data-order="4" aria-pressed="false" disabled><img src="assets/03-Spielmotive/elefant.png" alt="">Elefant</button>
     </template>
-    <div class="logic-fox" aria-hidden="true" hidden>
-      <img class="logic-fox-thinking" src="assets/01-Figuren/fuchs-nachdenken.png" alt="">
-      <img class="logic-fox-cheering" src="assets/01-Figuren/fuchs-jubel.png" alt="">
-    </div>
     <p class="pill order-feedback" role="status"></p>
     <button type="button" class="action order-check" disabled><span aria-hidden="true">✓</span> Fertig</button>
   </main>

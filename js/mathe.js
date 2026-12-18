@@ -1,15 +1,15 @@
 const roundLength = 10;
 const answerDelay = 2000;
 const levels = new Map([
-  ['einfach', { min: 1, max: 10 }],
-  ['mittel', { min: 11, max: 20 }],
-  ['schwer', { min: 21, max: 100 }]
+  ['einfach', { min: 1, max: 10, limits: [5, 6, 7, 8, 10] }],
+  ['mittel', { min: 11, max: 20, limits: [12, 14, 16, 18, 20] }],
+  ['schwer', { min: 21, max: 100, limits: [25, 35, 50, 75, 100] }]
 ]);
 const params = new URLSearchParams(location.search);
 const mode = ['minus', 'gemischt'].includes(params.get('art')) ? params.get('art') : 'plus';
 const requestedLevel = params.get('stufe');
 const level = levels.has(requestedLevel) ? requestedLevel : 'einfach';
-const { min, max } = levels.get(level);
+const { min, max, limits } = levels.get(level);
 const quiz = document.querySelector('.math-task');
 const progress = quiz.querySelector('#math-progress');
 const track = quiz.querySelector('.track');
@@ -37,9 +37,10 @@ function shuffled(items) {
   return result;
 }
 
-function makeQuestions(operator) {
+function makeQuestions(operator, skill) {
+  const ceiling = limits[skill - 1] ?? max;
   const questions = [];
-  for (let upper = min; upper <= max; upper += 1) {
+  for (let upper = min; upper <= ceiling; upper += 1) {
     const maxRight = operator === '+' ? upper - 1 : upper;
     for (let right = 1; right <= maxRight; right += 1) {
       const left = operator === '+' ? upper - right : upper;
@@ -50,12 +51,12 @@ function makeQuestions(operator) {
   return shuffled(questions);
 }
 
-function makeRound() {
-  if (mode === 'minus') return makeQuestions('−').slice(0, roundLength);
-  if (mode !== 'gemischt') return makeQuestions('+').slice(0, roundLength);
+function makeRound(skill) {
+  if (mode === 'minus') return makeQuestions('−', skill).slice(0, roundLength);
+  if (mode !== 'gemischt') return makeQuestions('+', skill).slice(0, roundLength);
 
-  const plus = makeQuestions('+').slice(0, roundLength / 2);
-  const minus = makeQuestions('−').slice(0, roundLength / 2);
+  const plus = makeQuestions('+', skill).slice(0, roundLength / 2);
+  const minus = makeQuestions('−', skill).slice(0, roundLength / 2);
   return shuffled([...plus, ...minus]);
 }
 
@@ -72,11 +73,12 @@ function showProgress(solved) {
 
 function showQuestion() {
   const question = round.questions[round.index];
-  const nearbyNumbers = Array.from({ length: max + 1 }, (_, number) => number)
+  const nearbyNumbers = Array.from({ length: (limits[round.skill - 1] ?? max) + 1 }, (_, number) => number)
     .filter(number => number !== question.answer && Math.abs(number - question.answer) <= 3);
   const alternatives = shuffled(nearbyNumbers).slice(0, 2);
   const choices = shuffled([question.answer, ...alternatives]);
 
+  attempts.show(round.lostHearts);
   showProgress(round.index);
   sum.textContent = question.expression;
   feedback.textContent = '';
@@ -115,19 +117,16 @@ function startRound() {
 
 function advanceRound() {
   if (round.index < round.questions.length) return showQuestion();
-  feedback.textContent = 'Alle Aufgaben gelöst!';
+  quiz.querySelector('.lives').hidden = true;
+  feedback.textContent = 'Runde geschafft!';
   title.textContent = round.stars + ' von ' + roundLength + ' direkt richtig';
   sum.textContent = '+' + round.stars + (round.stars === 1 ? ' Stern' : ' Sterne');
   answerGroup.hidden = true;
   roundActions.hidden = false;
   sound.hidden = !soundAvailable;
   replay.focus();
+  foxMotion.finishRound(quiz);
   vorlesen.readRoundEnd(roundActions, 'Super gemacht!');
-}
-
-function replacementFor(question) {
-  const used = new Set(round.questions.map(item => item.expression));
-  return makeQuestions(question.operator).find(item => !used.has(item.expression));
 }
 
 function pauseAfterAnswer(showNextQuestion) {
@@ -136,25 +135,30 @@ function pauseAfterAnswer(showNextQuestion) {
 }
 
 function checkAnswer(button) {
-  if (button.disabled || button.hasAttribute('aria-disabled')) return;
+  if (answerGroup.inert || button.disabled || button.hasAttribute('aria-disabled')) return;
   const value = Number(button.textContent);
   const question = round.questions[round.index];
-  const replace = level === 'schwer' && value !== question.answer;
+  const options = answerButtons.map(item => Number(item.textContent));
   try {
-    const result = mathProgress.answer(childId, round, value, replace ? replacementFor(question) : null);
+    const result = mathProgress.answer(childId, round, value, options);
     round = result.round;
+    if (result.lost) {
+      for (const item of answerButtons) item.disabled = true;
+      return attempts.gameOver(round.stars);
+    }
+    attempts.show(round.lostHearts);
     if (!result.correct) {
       button.classList.add('incorrect');
-      button.setAttribute('aria-disabled', 'true');
-      feedback.textContent = replace ? 'Weiter mit einer neuen Aufgabe!' : 'Schau genau. Versuch’s noch mal!';
-      if (replace) pauseAfterAnswer(showQuestion);
+      feedback.textContent = 'Versuch’s noch mal!';
+      attempts.retry(answerGroup, () => button.classList.remove('incorrect'));
       return;
     }
-    button.classList.add('correct');
+    answerButtons.find(item => Number(item.textContent) === question.answer).classList.add('correct');
     feedback.textContent = result.earned ? 'Richtig! +1 Stern' : 'Jetzt stimmt’s!';
     showProgress(round.index);
-    thinkingFox.hidden = true;
-    cheeringFox.hidden = false;
+    thinkingFox.hidden = result.correct;
+    cheeringFox.hidden = !result.correct;
+    foxMotion.celebrate(quiz, 1300);
     pauseAfterAnswer(advanceRound);
   } catch {
     showError();
@@ -166,6 +170,7 @@ vorlesen.connect(sound, () => vorlesen.readRoundEnd(roundActions));
 const soundAvailable = !sound.hidden;
 sound.hidden = true;
 replay.onclick = () => {
+  foxMotion.stop();
   startRound();
   title.focus();
 };

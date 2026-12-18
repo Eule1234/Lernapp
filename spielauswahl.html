@@ -2,11 +2,17 @@
 <html lang="de-CH">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'none'; script-src-attr 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
   <title>Spielauswahl · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/familie.css">
   <script src="js/family.js" defer></script>
+  <link rel="stylesheet" href="css/versuche.css">
+  <script src="js/versuche.js" defer></script>
+  <script src="js/lernlevel.js" defer></script>
   <link rel="stylesheet" href="css/profil.css">
   <script src="js/portraits.js" defer></script>
   <script src="js/vorlesen.js" defer></script>
@@ -16,6 +22,7 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="css/geraete.css">
   <script src="js/pwa.js" defer></script>
+  <script src="js/weitermachen.js" defer></script>
 </head>
 <body>
   <main class="menu" aria-label="Spielauswahl" data-game-menu>
@@ -24,29 +31,30 @@
       <i class="tree"></i><i class="tree right"></i>
       <i class="hill far"></i><i class="hill"></i><i class="hill near"></i>
       <i class="bush"></i><i class="bush right"></i>
-      <i class="star" style="--x:23%;--y:7%;--size:3cqw"></i>
-      <i class="star" style="--x:27%;--y:15%;--size:1.8cqw"></i>
-      <i class="star" style="--x:65%;--y:23%;--size:3cqw"></i>
-      <i class="star" style="--x:81%;--y:12%;--size:2.6cqw"></i>
-      <i class="flower" style="--x:3%;--size:3cqw"></i>
-      <i class="flower" style="--x:7%;--size:4cqw"></i>
-      <i class="flower" style="--x:16%;--size:5cqw"></i>
-      <i class="flower" style="--x:20%;--size:3cqw"></i>
-      <i class="flower" style="--x:75%;--size:4cqw"></i>
-      <i class="flower" style="--x:80%;--size:5cqw"></i>
-      <i class="flower" style="--x:90%;--size:3cqw"></i>
-      <i class="flower" style="--x:95%;--size:4cqw"></i>
+      <i class="star star-23-3"></i>
+      <i class="star star-27-1_8"></i>
+      <i class="star star-65-3"></i>
+      <i class="star star-81-2_6"></i>
+      <i class="flower flower-3-3"></i>
+      <i class="flower flower-7-4"></i>
+      <i class="flower flower-16-5"></i>
+      <i class="flower flower-20-3"></i>
+      <i class="flower flower-75-4"></i>
+      <i class="flower flower-80-5"></i>
+      <i class="flower flower-90-3"></i>
+      <i class="flower flower-95-4"></i>
     </div>
     <a href="profilauswahl.html" class="round back" aria-label="Zurück">←</a>
+    <a class="pill practice-link" href="ueben.html">↻ Üben</a>
     <button type="button" class="round sound" aria-label="Audio stummschalten" hidden></button>
     <header><h1 class="pill">Unsere Lernspiele</h1><p>Was möchtest du spielen?</p></header>
     <div class="subjects">
-      <a href="mathe-auswahl.html" class="math"><img src="assets/03-Spielmotive/zahlen.png" alt=""><strong>Mathe</strong><small>Zahlen entdecken</small><b>›</b></a>
-      <a href="lesen.html" class="book"><img src="assets/03-Spielmotive/buch.png" alt=""><strong>Lesen</strong><small>Wörter erkennen</small><b>›</b></a>
-      <a href="logik-auswahl.html" class="logic"><img src="assets/03-Spielmotive/puzzleteile.png" alt=""><strong>Logik</strong><small>Ordnen und vergleichen</small><b>›</b></a>
-      <a href="alltag.html" class="world"><img src="assets/03-Spielmotive/globus.png" alt=""><strong>Wissen</strong><small>Alltag entdecken</small><b>›</b></a>
+      <a href="mathe-auswahl.html" class="math" data-game="math"><img src="assets/03-Spielmotive/zahlen.png" alt=""><strong>Mathe</strong><small>Zahlen entdecken</small><b>›</b><span class="game-level"></span></a>
+      <a href="lesen.html" class="book" data-game="book"><img src="assets/03-Spielmotive/buch.png" alt=""><strong>Lesen</strong><small>Wörter erkennen</small><b>›</b><span class="game-level"></span></a>
+      <a href="logik-auswahl.html" class="logic" data-game="logic"><img src="assets/03-Spielmotive/puzzleteile.png" alt=""><strong>Logik</strong><small>Ordnen und vergleichen</small><b>›</b><span class="game-level"></span></a>
+      <a href="alltag.html" class="world" data-game="world"><img src="assets/03-Spielmotive/globus.png" alt=""><strong>Wissen</strong><small>Alltag entdecken</small><b>›</b><span class="game-level"></span></a>
     </div>
-    <a class="pill profile-link" href="profil.html?von=spiele" aria-label="Mein Profil"><i class="star" aria-hidden="true"></i><span data-name>Profil</span></a>
+    <a class="pill profile-link" href="profil.html?von=spiele" title="Mein Profil"><i class="star" aria-hidden="true"></i><span data-name>Profil</span></a>
   </main>
 </body>
 </html>

@@ -1,6 +1,20 @@
 // Ein Besuch zählt pro Kind und Fach nur einmal. Es gibt dafür keine Spielpunkte.
 const portraits = (() => {
   const subjects = ['math', 'book', 'logic', 'world'];
+  // Reihenfolge entspricht der Bildtafel mit zwei Reihen à fünf Tiere.
+  const starRewards = [
+    ['katze', 'Katze', 50],
+    ['hund', 'Hund', 100],
+    ['koala', 'Koala', 150],
+    ['pinguin', 'Pinguin', 200],
+    ['tiger', 'Tiger', 300],
+    ['eichhoernchen', 'Eichhörnchen', 400],
+    ['waschbaer', 'Waschbär', 500],
+    ['schildkroete', 'Schildkröte', 650],
+    ['giraffe', 'Giraffe', 800],
+    ['roter-panda', 'Roter Panda', 1000]
+  ].map(([id, label, stars], tile) => ({id, label, stars, tile}));
+
   const choices = [
     { id: 'fox', label: 'Fuchs' },
     { id: 'owl', label: 'Eule' },
@@ -10,7 +24,8 @@ const portraits = (() => {
     { id: 'panda', label: 'Panda', goal: 'Besuche 3 Fächer', required: 3 },
     { id: 'elefant', label: 'Elefant', goal: 'Besuche alle 4 Fächer', required: 4 },
     { id: 'baer', label: 'Bär', goal: 'Löse 1 Aufgabe', solved: 1 },
-    { id: 'loewe', label: 'Löwe', goal: 'Löse 5 Aufgaben', solved: 5 }
+    { id: 'loewe', label: 'Löwe', goal: 'Löse 5 Aufgaben', solved: 5 },
+    ...starRewards
   ];
 
   function discoveries(child) {
@@ -21,20 +36,29 @@ const portraits = (() => {
     const choice = choices.find(item => item.id === id);
     if (!choice) return false;
     if (id === 'hase') return Boolean(child.chosePortrait);
+    if (choice.stars) return (child.stars || 0) >= choice.stars;
     if (choice.solved) return new Set(child.solvedTasks || []).size >= choice.solved;
     return discoveries(child).length >= (choice.required || 0);
   }
 
   function paint(element, id) {
     const img = element.querySelector('img');
+    const reward = starRewards.find(item => item.id === id);
+    if (reward) {
+      element.className = 'art animal star-animal';
+      element.style.setProperty('--column', reward.tile % 5);
+      element.style.setProperty('--row', Math.floor(reward.tile / 5));
+      img.src = 'assets/sterntiere.webp';
+      return;
+    }
     if (['hase', 'panda', 'baer', 'loewe'].includes(id)) {
       element.className = 'art animal ' + id;
-      img.src = 'assets/tiere.png';
+      img.src = 'assets/tiere.webp';
       return;
     }
     const original = id === 'fox' || id === 'owl';
     element.className = original ? 'art ' + id : 'motif-portrait';
-    img.src = original ? 'assets/profile.png' : 'assets/03-Spielmotive/' + id + '.png';
+    img.src = original ? 'assets/profile.webp' : 'assets/03-Spielmotive/' + id + '.png';
   }
 
   function choose(childId, id) {
@@ -64,5 +88,5 @@ const portraits = (() => {
     });
   }
 
-  return { recordSolvedTask, choices, subjects, discoveries, available, paint, choose, discover };
+  return { recordSolvedTask, choices, starRewards, subjects, discoveries, available, paint, choose, discover };
 })();
