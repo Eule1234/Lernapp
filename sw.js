@@ -1,5 +1,7 @@
-const version = 'entdeckerland-v6';
+const version = 'entdeckerland-v7';
 const files = [
+  "css/fuchs.css",
+  "js/fuchs.js",
   "js/weitermachen.js",
   "ueben.html",
   "js/ueben.js",

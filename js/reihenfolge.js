@@ -211,6 +211,7 @@ if (orderRound) {
       feedback.textContent = `Schau dir die Plätze ${positions} noch einmal an.`;
       saveOrder();
     } else {
+      foxMotion.celebrate(cardGroup.closest("main"), 1200);
       const stars = repeat ? null : orderRound.finish(firstTry, cards.length);
       feedback.textContent = 'Alles richtig!' + (stars === null ? '' : ' +' + stars + ' Sterne');
       checkButton.disabled = true;

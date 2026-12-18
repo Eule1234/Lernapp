@@ -116,6 +116,7 @@ function startExercise(task) {
         attempts.retry(list, () => button.classList.remove('miss'));
         return;
       }
+      foxMotion.celebrate(board, 1100);
       list.inert = true;
       const answer = [...list.querySelectorAll('button')].find(b => b.value === String(task.target));
       answer.classList.add('right');

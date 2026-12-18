@@ -129,6 +129,7 @@ function checkAnswer(key, button) {
       feedback.textContent = 'Versuch es noch einmal!';
       return;
     }
+    foxMotion.celebrate(game, 720);
     changing = true;
     sound.disabled = true;
     const target = round.questions[round.index - 1].key;
@@ -148,6 +149,7 @@ function checkAnswer(key, button) {
 function showResult(summary) {
   game.hidden = true;
   resultScreen.hidden = false;
+  foxMotion.celebrate(resultScreen, 1600);
   resultScreen.querySelector('h1').textContent = summary.stars === summary.total
     ? 'Alles richtig!' : summary.stars >= 5 ? 'Super gemacht!' : 'Gut durchgehalten!';
   resultScreen.querySelector('#first-try').textContent =

@@ -119,6 +119,7 @@ function choose(button) {
       feedback.textContent = 'Versuch’s noch mal!';
       return;
     }
+    foxMotion.celebrate(daily, 820);
     locked = true;
     const target = current.tasks[current.index - 1].target;
     const solution = [...button.parentElement.children].find(item => item.value === target);

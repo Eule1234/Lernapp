@@ -152,6 +152,7 @@ function checkAnswer(button) {
     showProgress(round.index);
     thinkingFox.hidden = result.correct;
     cheeringFox.hidden = !result.correct;
+    foxMotion.celebrate(quiz, 1300);
     pauseAfterAnswer(advanceRound);
   } catch {
     showError();

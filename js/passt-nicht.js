@@ -105,6 +105,7 @@ function checkAnswer(card, correct) {
     return;
   }
   waiting = true;
+  foxMotion.celebrate(game, 1200);
   if (!wrong.length) firstTry++;
   solved += 1;
   showProgress();
