@@ -125,7 +125,10 @@
     const correct = key === task.target;
     if (!correct) state.wrong.push(key);
     const lost = !review && attempts.count(round, correct);
-    attempts.logic(round.childId, task, state.wrong, correct || lost, lost);
+    // Wiederholungen in derselben Runde dürfen frühere Fehler nicht löschen.
+    state.mistakes ??= {};
+    if (!correct) (state.mistakes[task.id] ??= []).push(key);
+    attempts.logic(round.childId, task, state.mistakes[task.id] || [], correct || lost, lost);
     if (lost) {
       choices.inert = true;
       return attempts.gameOver(round.finish(state.firstTry, state.tasks.length));
