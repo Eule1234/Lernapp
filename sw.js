@@ -1,5 +1,6 @@
-const version = 'entdeckerland-v4';
+const version = 'entdeckerland-v5';
 const files = [
+  "js/weitermachen.js",
   "ueben.html",
   "js/ueben.js",
   "js/versuche.js",

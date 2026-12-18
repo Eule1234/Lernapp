@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Logikspiele · Entdeckerland</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/family.js" defer></script>
   <script src="js/logik-auswahl.js" defer></script>
   <meta name="theme-color" content="#7134b3">
   <link rel="manifest" href="app.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="css/geraete.css">
   <script src="js/pwa.js" defer></script>
+  <script src="js/weitermachen.js" defer></script>
 </head>
 <body>
   <main class="menu logic-menu" aria-labelledby="logic-menu-title">
@@ -27,8 +29,8 @@
     <a href="spielauswahl.html" class="round back" aria-label="Zurück zur Spielauswahl">←</a>
     <header><h1 class="pill" id="logic-menu-title">Logikspiele</h1><p>Was möchtest du spielen?</p></header>
     <nav class="subjects" aria-label="Logikspiele">
-      <a href="reihenfolge.html?von=logik" class="logic"><img src="assets/03-Spielmotive/puzzleteile.png" alt=""><strong>Reihenfolge</strong><b aria-hidden="true">›</b></a>
-      <a href="passt-nicht.html" class="book"><img src="assets/03-Spielmotive/formen.png" alt=""><strong>Was passt nicht dazu?</strong><b aria-hidden="true">›</b></a>
+      <a href="reihenfolge.html?von=logik" class="logic" data-game="order"><img src="assets/03-Spielmotive/puzzleteile.png" alt=""><strong>Reihenfolge</strong><b aria-hidden="true">›</b></a>
+      <a href="passt-nicht.html" class="book" data-game="odd"><img src="assets/03-Spielmotive/formen.png" alt=""><strong>Was passt nicht dazu?</strong><b aria-hidden="true">›</b></a>
     </nav>
   </main>
 </body>

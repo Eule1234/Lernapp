@@ -1,4 +1,4 @@
-const oddRound = startLogicRound();
+const oddRound = startLogicRound('odd');
 const questions = [
   { similar: ['kuh', 'elefant', 'clownfisch'], odd: 'auto' },
   { similar: ['apfel', 'banane', 'erdbeere'], odd: 'schluessel' },
@@ -24,8 +24,8 @@ const progress = game.querySelector('#odd-progress');
 const track = game.querySelector('.progress .track');
 const feedback = game.querySelector('.odd-feedback');
 const answerDelay = 2000;
-let solved = 0;
-let firstTry = 0;
+let solved = oddRound?.state.solved ?? 0;
+let firstTry = oddRound?.state.firstTry ?? 0;
 let wrong;
 let practiceTask;
 let waiting = false;
@@ -60,24 +60,30 @@ function makeCard(key, oddKey) {
   return card;
 }
 
-function showQuestion() {
+function saveQuestion() {
+  oddRound.save({solved, firstTry, wrong, options: practiceTask.options});
+}
+
+function showQuestion(saved = {}) {
   const { similar, odd } = questions[solved];
   const options = [...similar, odd];
   if (oddRound.skill === 1) options.splice(2, 1);
-  wrong = [];
+  wrong = saved.wrong || [];
   attempts.show(oddRound.lostHearts);
   for (let index = options.length - 1; index > 0; index -= 1) {
     const other = Math.floor(Math.random() * (index + 1));
     [options[index], options[other]] = [options[other], options[index]];
   }
 
+  if (saved.options) options.splice(0, options.length, ...saved.options);
   practiceTask = {
     id: 'logik:odd:' + odd + ':' + similar.join('-'), kind: 'odd',
     title: 'Was passt nicht dazu?', prompt: 'Was passt nicht dazu?',
     target: odd, solution: spielmotive.words[odd], options
   };
+  saveQuestion();
   waiting = false;
-  feedback.textContent = oddRound.skill <= 2 ? 'Tipp: ' + hints[solved] : '';
+  feedback.textContent = wrong.length ? 'Versuch’s noch mal!' : oddRound.skill <= 2 ? 'Tipp: ' + hints[solved] : '';
   answers.replaceChildren(...options.map(key => makeCard(key, odd)));
 }
 
@@ -93,6 +99,7 @@ function checkAnswer(card, correct) {
   attempts.show(oddRound.lostHearts);
   card.dataset.result = correct ? 'correct' : 'incorrect';
   if (!correct) {
+    saveQuestion();
     feedback.textContent = 'Versuch’s noch mal!';
     attempts.retry(answers, () => delete card.dataset.result);
     return;
@@ -101,6 +108,7 @@ function checkAnswer(card, correct) {
   if (!wrong.length) firstTry++;
   solved += 1;
   showProgress();
+  if (solved < questions.length) oddRound.save({solved, firstTry});
   const stars = solved === questions.length ? oddRound.finish(firstTry, questions.length) : null;
   feedback.textContent = 'Richtig!' + (stars === null ? '' : ' +' + stars + ' Sterne');
   for (const answer of answers.children) answer.setAttribute('aria-disabled', 'true');
@@ -118,5 +126,5 @@ function checkAnswer(card, correct) {
 
 if (oddRound) {
   showProgress();
-  showQuestion();
+  showQuestion(oddRound.state);
 }

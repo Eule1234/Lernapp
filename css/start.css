@@ -52,3 +52,10 @@
   padding:.5cqw 2cqw; border-radius:3cqw; font-size:2.2cqw;
   color:#52218b; background:#fffaf0; box-shadow:0 .3cqw .5cqw #51336545;
 }
+
+.menu .subjects a .resume {
+  position:absolute; top:-1.4cqw; right:.5cqw; z-index:1;
+  padding:.55cqw 1.2cqw; border:.23cqw solid white; border-radius:3cqw;
+  background:#572696; color:white; font-size:1.95cqw; line-height:1.15;
+  box-shadow:0 .3cqw .45cqw #51336545; pointer-events:none;
+}

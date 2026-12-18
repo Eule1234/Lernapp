@@ -1,6 +1,7 @@
-const orderRound = query.get('von') === 'logik' && startLogicRound();
+const orderRound = query.get('von') === 'logik' && startLogicRound('order', query.has('ueben'));
 if (orderRound) {
-  let firstTry;
+  const saved = orderRound.state;
+  let firstTry = saved.firstTry;
   const cardGroup = document.querySelector('.order .answers');
   cardGroup.setAttribute('aria-label', 'Bilder in der Reihenfolge von links nach rechts');
   const tasks = [...document.querySelectorAll('template[data-order-task]')];
@@ -9,7 +10,7 @@ if (orderRound) {
   if (repeat) document.querySelector('.back').href = 'ueben.html';
   const previousTask = query.get('vorher');
   const availableTasks = tasks.filter(task => task.dataset.orderTask !== previousTask);
-  const task = tasks.find(item => item.dataset.orderTask === repeat) || availableTasks[Math.floor(Math.random() * availableTasks.length)];
+  const task = tasks.find(item => item.dataset.orderTask === (repeat || saved.task)) || availableTasks[Math.floor(Math.random() * availableTasks.length)];
   const cards = [...task.content.querySelectorAll('.card')].map(card => card.cloneNode(true));
   const feedback = document.querySelector('.order-feedback');
   const checkButton = document.querySelector('.order-check');
@@ -48,6 +49,7 @@ if (orderRound) {
     cards.forEach(item => delete item.dataset.result);
     feedback.textContent = '';
     showCards();
+    saveOrder();
     card.focus({ preventScroll: true });
   }
 
@@ -68,17 +70,26 @@ if (orderRound) {
     ['3142', '2413', '3412'],
     ['4321', '4231', '4312', '3421']
   ][orderRound.skill - 1];
-  const order = savedTask?.order || arrangements[Math.floor(Math.random() * arrangements.length)];
-  cards.sort((a, b) => order.indexOf(a.dataset.order) - order.indexOf(b.dataset.order));
+  const order = saved.initial || savedTask?.order || arrangements[Math.floor(Math.random() * arrangements.length)];
+  const positions = saved.positions || order;
+  cards.sort((a, b) => positions.indexOf(a.dataset.order) - positions.indexOf(b.dataset.order));
 
-  const wrong = [];
+  const wrong = saved.wrong || [];
   const solution = [...cards].sort((a, b) => a.dataset.order - b.dataset.order);
   const names = items => items.map(item => cardNames.get(item)).join(' → ');
   const practiceTask = {
     id: 'logik:order:' + task.dataset.orderTask, kind: 'order', order,
     title: task.dataset.title, target: task.dataset.orderTask, solution: names(solution)
   };
-  if (!repeat) attempts.show();
+  if (!repeat) attempts.show(orderRound.lostHearts);
+
+  function saveOrder() {
+    orderRound.save({
+      task: task.dataset.orderTask, initial: order, firstTry, wrong,
+      positions: cards.map(card => card.dataset.order).join(''),
+      results: cards.map(card => card.dataset.result), feedback: feedback.textContent
+    });
+  }
 
   for (const card of cards) {
     card.disabled = false;
@@ -198,6 +209,7 @@ if (orderRound) {
       attempts.retry(checkButton);
       const positions = new Intl.ListFormat('de-CH').format(incorrectPositions.map(String));
       feedback.textContent = `Schau dir die Plätze ${positions} noch einmal an.`;
+      saveOrder();
     } else {
       const stars = repeat ? null : orderRound.finish(firstTry, cards.length);
       feedback.textContent = 'Alles richtig!' + (stars === null ? '' : ' +' + stars + ' Sterne');
@@ -218,6 +230,11 @@ if (orderRound) {
     cards.forEach(card => { card.disabled = false; });
   });
 
+  cards.forEach((card, index) => {
+    if (saved.results?.[index]) card.dataset.result = saved.results[index];
+  });
+  feedback.textContent = saved.feedback || '';
   showCards();
+  saveOrder();
   checkButton.disabled = false;
 }
